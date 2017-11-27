@@ -77,3 +77,51 @@ integer of the number of transactions in this block.
 ##### Example
 
 ----
+
+#### `net-listening`
+
+Returns `true` if client is actively listening for network connections.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`true` when listening, otherwise `false`.
+
+##### Example
+
+----
+
+#### `peer-count`
+
+Returns number of peers currently connected to the client.
+
+##### Parameters
+
+none
+
+##### Returns
+
+integer of the number of connected peers.
+
+##### Example
+
+----
+
+#### `net-syncing`
+
+Returns `true` if network is still syncing.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`true` when syncing, otherwise `false`.
+
+##### Example
+
+----
