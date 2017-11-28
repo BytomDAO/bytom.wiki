@@ -125,3 +125,35 @@ none
 ##### Example
 
 ----
+
+#### `block-hash`
+
+Returns hash of the most recent block.
+
+##### Parameters
+
+none
+
+##### Returns
+
+string of hash of the most recent block.
+
+##### Example
+
+----
+
+#### `block-height`
+
+Returns height of the most recent block.
+
+##### Parameters
+
+none
+
+##### Returns
+
+integer of height of the most recent block.
+
+##### Example
+
+----
