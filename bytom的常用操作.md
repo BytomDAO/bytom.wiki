@@ -38,4 +38,20 @@ $./bytomcli list-balances
 ```
 ![](/home/gavin/Desktop/list_somthing.png)
 ### 发布资产
+- 1.创建资产
+```bash
+$./bytomcli create-asset silver
+```
+![](/home/gavin/Desktop/create-asset.png)
+
+- 2.发布资产
+```bash
+$./bytomcli sub-create-issue-tx [account id] [asset id] [issue amount] [asset xprv] [account xprv]
+```
+![](/home/gavin/Desktop/isue-asset.png)
+查看资产
+```bash
+$./bytomcli list-assets
+```
+![](/home/gavin/Desktop/list-assets.png)
 
