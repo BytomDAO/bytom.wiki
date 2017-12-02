@@ -8,13 +8,13 @@ $./bytomd init --chain_id testnet
 ```bash
 $./bytomd node --wallet.enable
 ```
-![启动节点](http://upload-images.jianshu.io/upload_images/8388133-a431b51a8c126662.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![启动节点同步中](http://upload-images.jianshu.io/upload_images/8388133-baa089059aa4c878.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ### 使用bytomcli 查看当前信息
 ```bash
 $./bytomcli net-info
 ```
-![查看邻居节点信息](http://upload-images.jianshu.io/upload_images/8388133-e563e32c6f515121.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![查看邻居节点信息](http://upload-images.jianshu.io/upload_images/8388133-f6340a8a5810426a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 该图展示了当前节点的邻居节点的相关信息
 
 ### 创建账户
