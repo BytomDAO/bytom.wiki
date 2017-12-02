@@ -55,3 +55,4 @@ $./bytomcli list-assets
 ```
 ![](/home/gavin/Desktop/list-assets.png)
 
+**转移该资产类似于转移btm,只是asset id 不同**
