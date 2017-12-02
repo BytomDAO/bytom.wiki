@@ -42,7 +42,6 @@ $./bytomcli sub-control-receiver-tx [account xprv] [account id] [asset id] [spen
 $./bytomcli list-balances
 ```
 ![](/home/gavin/Desktop/list_somthing.png)
-```bash
 
 ### 发布资产
 
