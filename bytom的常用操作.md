@@ -44,7 +44,7 @@ $./bytomcli sub-control-receiver-tx [account xprv] [account id] [asset id] [spen
 ```bash
 $./bytomcli list-balances
 ```
-![list-balances](http://upload-images.jianshu.io/upload_images/8388133-35cc6e3b01ef5442.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+![list-balances](http://upload-images.jianshu.io/upload_images/8388133-35cc6e3b01ef5442.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ### 发布资产
 - 1.创建资产
