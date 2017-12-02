@@ -2,26 +2,26 @@
 ``` bash
 $./bytomd init --chain_id testnet
 ```
-![初始化测试网络配置文件](http://upload-images.jianshu.io/upload_images/8388133-7721b9a9087fa4e8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![初始化测试网络配置文件](http://upload-images.jianshu.io/upload_images/8388133-ab9630034a05854a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ### 启动节点
 ```bash
 $./bytomd node --wallet.enable
 ```
-![启动节点](http://upload-images.jianshu.io/upload_images/8388133-68d4c471820077c7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![启动节点](http://upload-images.jianshu.io/upload_images/8388133-a431b51a8c126662.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 ### 使用bytomcli 查看当前信息
 ```bash
 $./bytomcli net-info
 ```
-![查看邻居节点信息](http://upload-images.jianshu.io/upload_images/8388133-0d04a9875324c247.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![查看邻居节点信息](http://upload-images.jianshu.io/upload_images/8388133-e563e32c6f515121.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 该图展示了当前节点的邻居节点的相关信息
 
 ### 创建账户
 ```bash
 $./bytomcli create-account [account id]
 ```
-![创建账户](http://upload-images.jianshu.io/upload_images/8388133-8546e0fac92798a4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![创建账户](http://upload-images.jianshu.io/upload_images/8388133-4b0f5ca432a95939.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 这时一定要记住自己的私钥xprv, 和账户account id
 
@@ -29,7 +29,7 @@ $./bytomcli create-account [account id]
 ```bash
 $./bytomcli create-account-receiver [account id]
 ```
-![创建资产转移control program](http://upload-images.jianshu.io/upload_images/8388133-492a13817983ca16.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![创建资产转移control program](http://upload-images.jianshu.io/upload_images/8388133-f6aa07d1342eaa68.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 `注意：` 这时可以把你的control program 记下来， 以后有人给你转btm,或者其他资产， 都是通过这个control program转给你
 
@@ -44,14 +44,14 @@ $./bytomcli sub-control-receiver-tx [account xprv] [account id] [asset id] [spen
 ```bash
 $./bytomcli list-balances
 ```
-![list-balances](http://upload-images.jianshu.io/upload_images/8388133-da0fdefd23b6eec6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![list-balances](http://upload-images.jianshu.io/upload_images/8388133-35cc6e3b01ef5442.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
 
 ### 发布资产
 - 1.创建资产
 ```bash
 $./bytomcli create-asset silver
 ```
-![创建资产](http://upload-images.jianshu.io/upload_images/8388133-09e4fbc4d66e4392.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![创建资产](http://upload-images.jianshu.io/upload_images/8388133-916970be67bcde8e.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 - 2.发布资产
 ```bash
@@ -63,6 +63,6 @@ $./bytomcli sub-create-issue-tx [account id] [asset id] [issue amount] [asset xp
 ```bash
 $./bytomcli list-assets
 ```
-![查看资产](http://upload-images.jianshu.io/upload_images/8388133-4c3d26473ab0df6a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![查看资产](http://upload-images.jianshu.io/upload_images/8388133-d0b56189cb5987c6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 **转移其他资产类似于转移btm，只是asset-id 不同**
