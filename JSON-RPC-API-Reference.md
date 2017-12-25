@@ -1,15 +1,22 @@
 #### `create-key`
-##### `Parameters`
-- 1, Alias, string - Key name.
-- 2, Password, string - Key password.
-##### `Returns`
-- 1, alias, string - Key name.
-- 2, xpub, string - Key's pubkey.
-- 3, file, string - Where is key store?
-##### `Example`
-```bash
+
+##### Parameters
+
+- `String` - *alias*, name of the key.
+- `String` - *password*.
+
+##### Returns
+
+- `String` - *alias*, name of the key.
+- `String` - *xpub*, pubkey of the key.
+- `String` - *file*, file where the key is stored.
+
+##### Example
+
+```js
 // Request
-curl -d '{"Alias": "alice", "Password": "123456"}' -X POST http://localhost:9888/create-key
+curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password": "123456"}' 
+
 // Result
 {"alias":"alice","xpub":"2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a","file":"/home/gavin/work/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-39-25.129997483Z--0bc25047-8eb7-418f-8fdc-c95f622b1a38"}
 ```
