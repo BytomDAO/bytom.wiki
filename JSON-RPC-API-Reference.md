@@ -61,7 +61,7 @@ curl -X POST http://localhost:9888/create-account -d '[{"root_xpubs":["2d6c07cb1
 
 ```js
 // Request
-{"alias":"gold1","root_xpubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"quorum":1,"definition":null,"tags":null,"access_token":""}
+curl -X POST http://localhost:9888/create-asset -d '{"alias":"gold","root_xpubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"quorum":1,"definition":null,"tags":null,"access_token":""}'
 
 // Result
 {"id":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","alias":"gold2","issuance_program":"766baa20e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b1525151ad696c00c0","keys":[{"root_xpub":"48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88","asset
