@@ -2,6 +2,8 @@
 * [`list-keys`](#list-keys)
 * [`create-account`](#create-account)
 * [`list-accounts`](#list-accounts)
+* [`list-balances`](#list-balances)
+* [`list-unspent-outputs`](#list-unspent-outputs)
 * [`create-asset`](#create-asset)
 * [`list-assets`](#list-assets)
 * [`create-access-token`](#create-access-token)
@@ -107,6 +109,39 @@ curl -X POST http://localhost:9888/list-accounts
 
 // Result
 [{"alias":"alice","id":"086KQD75G0A02","quorum":1,"key_index":1,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]},{"alias":"bob","id":"086KQO67G0A04","quorum":1,"key_index":2,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]}]
+```
+
+----
+
+#### `list-balances`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/list-balances
+
+// Result
+[{"account_id":"086KQD75G0A02","alias":"alice","balances":[{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":87984000000000}]}]
+```
+
+----
+
+#### `list-unspent-outputs`
+##### Parameters
+##### Returns
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/list-unspent-outputs
+
+// Result
+[{"alias":"alice","output_id":"01c5d6da9136cb88f7d3ca3f258e0efb7dda07774dc728dbf477a14e6de9b7e0","asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000,"account_id":"086KQD75G0A02","program_index":5,"program":"cd027809a069766baa20ac8a4a9edff6e3bd3efe5ec6408d698b817702983b5554518709cdefe4094aa35151ad696c00c0","source_id":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","source_pos":0,"ref_data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a","change":false}]
 ```
 
 ----
