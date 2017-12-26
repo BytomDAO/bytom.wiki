@@ -49,6 +49,27 @@ curl -X POST http://localhost:9888/create-account -d '[{"root_xpubs":["2d6c07cb1
 [{"id":"085JTDL4G0A02","alias":"aa","keys":[{"root_xpub":"2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a","account_xpub":"af24927b8684443409bef31c951800161d718d2a25de62ec73e2cb75842ae63cd6e293467556cfe1d31b68b96a91623a60d07dd381e1b9499fe3bd0f65287c67","account_derivation_path":["010100000000000000"]}],"quorum":1,"tags":{"test_tag":"v0"}}]
 ```
 
+----
+
+#### `create-asset`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+{"alias":"gold1","root_xpubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"quorum":1,"definition":null,"tags":null,"access_token":""}
+
+// Result
+{"id":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","alias":"gold2","issuance_program":"766baa20e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b1525151ad696c00c0","keys":[{"root_xpub":"48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88","asset
+_pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3707fc2dfb1d39507f96c1b669d19211caf02b4e89ef81676086265e963","asset_derivation_path":["000200000000000000"]}],"quorum":1,"definition":{},"tags":{}}
+```
+
+----
+
 #### `peer-count`
 
 Returns number of peers currently connected to the client.
@@ -315,3 +336,13 @@ curl -X POST http://localhost:9888/get-block-by-hash -d '"b9fbbebf6e8f497067b99f
 "cbc1457d8700fba792faf2f65c0451af881add4b53519acc4c5e9e3db4037a02","nonce":3669881,"bits":2161727821137909566},"transactions":[{"inputs":null,"outputs":[{"source":{"ref":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","value":{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000}},"control_program":{"vm_version":1,
 "code":"zQKeCaBpdmuqIDbJ/mcK4VyU56AIGnmMM3p8s4F1gYGGJmgjWmp7dZNuUVGtaWwAwA=="},"data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"}]}]}
 ```
+
+----
+
+#### `get-block-transactions-by-hash`
+
+##### Parameters
+
+##### Returns
+
+##### Example
