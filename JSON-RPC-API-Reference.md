@@ -59,7 +59,7 @@ none
 
 ##### Returns
 
-integer of number connected peers.
+- `Integer` - number of connected peers.
 
 ##### Example
 
@@ -94,6 +94,14 @@ none
 returns `true` if the client is mining, otherwise `false`.
 
 ##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/is-mining
+
+// Result
+{"isMining":true}
+```
 
 ----
 
@@ -207,4 +215,59 @@ integer of height of the most recent block.
 
 ##### Example
 
+```js
+// Request
+curl -X POST http://localhost:9888/block-height
+
+// Result
+{"blockHeight":2384}
+```
+
+----
+
+#### `block-hash`
+
+Returns hash of the most recent block.
+
+##### Parameters
+
+none
+
+##### Returns
+
+string of hash of the most recent block.
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/block-hash
+
+// Result
+{"blockHash":"aca443936a906a6ae34a13c8a4719e5824f0ae44658429c887f8c0e710000000"}
+```
+----
+
+#### `get-block-header-by-hash`
+
+Returns the header of block matching the given hash.
+
+##### Parameters
+
+- `String` - block hash.
+
+##### Returns
+
+header of block.
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/get-block-header-by-hash -d '"b9fbbebf6e8f497067b99f72a6a6119a3232abdeadc402fe639c2e2df4000000"'
+
+// Result
+{"version":1,"serialized_size":97,"height":2456,"previous_block_id":"5a04caea41caa2b2c86b782989396ce0812363fd97a5b9293c248f61da000000","seed":"5a04caea41caa2b2c86b782989396ce0812363fd97a5b9293c248f61da000000","timestamp_ms":1514264054972,"transactions_root":"b203a04c3200ce2950f78df3f42710a654e250082a5dcb986aac7719ce61fec2","assets_root":"cbc1457d8700fba
+792faf2f65c0451af881add4b53519acc4c5e9e3db4037a02","nonce":3669881,"bits":2161727821137909566}
+```
 ----
