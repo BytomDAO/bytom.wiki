@@ -70,6 +70,22 @@ _pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3
 
 ----
 
+#### `create-access-token`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/create-access-token -d '{"id":"10","type":""}'
+
+// Result
+{"accessToken":"10:ad22d2ca50a1ecc174cab1d1f8288a3552b24b72ef53748f8d90b55c7d474302"}
+```
+
 #### `peer-count`
 
 Returns number of peers currently connected to the client.
