@@ -1,3 +1,27 @@
+* [`create-key`](#create-key)
+* [`list-keys`](#list-keys)
+* [`create-account`](#create-account)
+* [`list-accounts`](#list-accounts)
+* [`create-asset`](#create-asset)
+* [`list-assets`](#list-assets)
+* [`create-access-token`](#create-access-token)
+* [`peer-count`](#peer-count)
+* [`gas-rate`](#gas-rate)
+* [`is-mining`](#is-mining)
+* [`get-block-by-height`](#get-block-by-height)
+* [`get-block-transactions-count-by-height`](#get-block-transactions-count-by-height)
+* [`net-listening`](#net-listening)
+* [`net-info`](#net-info)
+* [`peer-count`](#peer-count-1)
+* [`net-syncing`](#net-syncing)
+* [`block-height`](#block-height)
+* [`block-hash`](#block-hash)
+* [`get-block-header-by-hash`](#get-block-header-by-hash)
+* [`get-block-by-hash`](#get-block-by-hash)
+* [`get-block-transactions-by-hash`](#get-block-transactions-by-hash)
+
+----
+
 #### `create-key`
 
 ##### Parameters
