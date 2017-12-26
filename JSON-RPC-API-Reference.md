@@ -79,6 +79,14 @@ integer of current gas rate.
 
 ##### Example
 
+```js
+// Request
+curl -X POST http://localhost:9888/gas-rate
+
+// Result
+{"gasRate":1000}
+```
+
 ----
 
 #### `is-mining`
@@ -119,6 +127,16 @@ returns block header as well as transactions in a block.
 
 ##### Example
 
+```js
+// Request
+curl -X POST http://localhost:9888/get-block-by-height -d 100
+
+// Result
+{"block_header":{"version":1,"serialized_size":53,"height":100,"previous_block_id":"ca4281bc18c66c510412317dba109fc1fd7d0afb40718bbc8ac3a485d80a0000","seed":"ca4281bc18c66c510412317dba109fc1fd7d0afb40718bbc8ac3a485d80a0000","timestamp_ms":1513924856967,"transactions_root":"a0216afa9c71993ea4d3d49fcd7134046863a453209221510a30ef0dc783ffad","assets_root":"
+5c1b7b129da5a98058cb30d6e8d7f31c47f30da3c32c5c6411bc0f224145774c","nonce":41131,"bits":2161727821138738707},"transactions":[{"inputs":null,"outputs":[{"source":{"ref":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","value":{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000}},"control_program":{"vm_version":1,"co
+de":"zQFqoGk="},"data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"}]}]}
+```
+
 ----
 
 #### `get-block-transactions-count-by-height`
@@ -134,6 +152,14 @@ Returns the count of transactions in a block matching the given block height.
 integer of the number of transactions in this block.
 
 ##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/get-block-transactions-count-by-height -d 100
+
+// Result
+{"count":1}
+```
 
 ----
 
@@ -152,6 +178,22 @@ none
 ##### Example
 
 ----
+
+#### `net-info`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/net-info
+
+// Result
+{"listening":true,"syncing":true,"peer_count":0}
+```
 
 #### `peer-count`
 
@@ -180,22 +222,6 @@ none
 ##### Returns
 
 `true` when syncing, otherwise `false`.
-
-##### Example
-
-----
-
-#### `block-hash`
-
-Returns hash of the most recent block.
-
-##### Parameters
-
-none
-
-##### Returns
-
-string of hash of the most recent block.
 
 ##### Example
 
@@ -271,3 +297,21 @@ curl -X POST http://localhost:9888/get-block-header-by-hash -d '"b9fbbebf6e8f497
 792faf2f65c0451af881add4b53519acc4c5e9e3db4037a02","nonce":3669881,"bits":2161727821137909566}
 ```
 ----
+
+#### `get-block-by-hash`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/get-block-by-hash -d '"b9fbbebf6e8f497067b99f72a6a6119a3232abdeadc402fe639c2e2df4000000"'
+
+// Result
+{"block_header":{"version":1,"serialized_size":97,"height":2456,"previous_block_id":"5a04caea41caa2b2c86b782989396ce0812363fd97a5b9293c248f61da000000","seed":"5a04caea41caa2b2c86b782989396ce0812363fd97a5b9293c248f61da000000","timestamp_ms":1514264054972,"transactions_root":"b203a04c3200ce2950f78df3f42710a654e250082a5dcb986aac7719ce61fec2","assets_root":
+"cbc1457d8700fba792faf2f65c0451af881add4b53519acc4c5e9e3db4037a02","nonce":3669881,"bits":2161727821137909566},"transactions":[{"inputs":null,"outputs":[{"source":{"ref":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","value":{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000}},"control_program":{"vm_version":1,
+"code":"zQKeCaBpdmuqIDbJ/mcK4VyU56AIGnmMM3p8s4F1gYGGJmgjWmp7dZNuUVGtaWwAwA=="},"data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"}]}]}
+```
