@@ -21,6 +21,24 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 {"alias":"alice","xpub":"2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a","file":"/home/gavin/work/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-39-25.129997483Z--0bc25047-8eb7-418f-8fdc-c95f622b1a38"}
 ```
 
+----
+
+#### `list-keys`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/list-keys
+
+// Result
+[{"alias":"alias1","xpub":"0e1b0e7913225b9c52628c2021aaf7654c0144eac4f75e3647f353afc5b0c9e0539d03a5ea9eac0ad3848ad53bb8844ae69fab7aa74f71cda767f1d1a2f1b50b","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-02-43.325561000Z--67bc9e8b-8b43-4fb4-adc3-dbf5482802c1"},{"alias":"alice","xpub":"48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-57-21.097552000Z--96b198f2-e02b-4691-8cb3-1068a6d8282d"},{"alias":"alice1","xpub":"7532ff48963fc8bc158c191b3267ab020a6573dae07719ffcaa1c3ed57bfa4d29d6ffb7bba526ebf9385c10f293ce2cd81ea2ec96196f362024302f2b44a7470","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-58-46.337724000Z--c8fe645d-9876-4c28-bd02-58262866b91b"},{"alias":"alice2","xpub":"180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T10-20-57.985434000Z--16f17396-6e0d-4cfe-b41f-03482abbe62e"}]
+```
+
 ****
 
 #### `create-account`
@@ -51,6 +69,24 @@ curl -X POST http://localhost:9888/create-account -d '[{"root_xpubs":["2d6c07cb1
 
 ----
 
+#### `list-accounts`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/list-accounts
+
+// Result
+[{"alias":"alice","id":"086KQD75G0A02","quorum":1,"key_index":1,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]},{"alias":"bob","id":"086KQO67G0A04","quorum":1,"key_index":2,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]}]
+```
+
+----
+
 #### `create-asset`
 
 ##### Parameters
@@ -70,6 +106,24 @@ _pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3
 
 ----
 
+#### `list-assets`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/list-assets
+
+// Result
+[{"AssetID":"11d06baec6bcb5275586695d989d60be0f5ce1449954d9ace5818646c1f6d019","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIPBZgCYvOLOoV6tC3Ea5U9imdesvbX/hUKQUOmn5WjXKUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIOSw1rpB+JdP/2IFUK/56Rr3eJVw0S7OCe3vDgg5lbFSUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"8bfa5012331675d496ff940982b4dfdb8639c3171ff78b86107445111ab18f9f","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIAe5JosaGPPiaVW0M2k91I3k3Sa9KGgVUzl7ZngxzXpcUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null}]
+```
+
+----
+
 #### `create-access-token`
 
 ##### Parameters
@@ -85,6 +139,9 @@ curl -X POST http://localhost:9888/create-access-token -d '{"id":"10","type":""}
 // Result
 {"accessToken":"10:ad22d2ca50a1ecc174cab1d1f8288a3552b24b72ef53748f8d90b55c7d474302"}
 ```
+
+
+----
 
 #### `peer-count`
 
