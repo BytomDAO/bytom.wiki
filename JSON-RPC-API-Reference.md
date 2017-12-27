@@ -1,28 +1,37 @@
+### JSON-RPC Endpoint
+
+Default JSON-RPC endpoints:
+
+Client | URL
+:----: | :----:
+Go     | http://localhost:9888
+
+A complete request example via `curl`:
+
+#### Go
+
+```js
+// curl -X POST url/method -d data
+curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password": "123456"}'
+```
+
+### JSON-RPC methods
+
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`create-account`](#create-account)
 * [`create-account-receiver`](#create-account-receiver)
+* [`create-access-token`](#create-access-token)
+* [`create-asset`](#create-asset)
 * [`list-accounts`](#list-accounts)
+* [`build-transaction`](#build-transaction)
+    * [`issue`](#issue)
+    * [`sign-submit-transaction`](#sign-submit-transaction)
+    * [`spend`](#spend)
+    * [`sign-submit-transaction`](#sign-submit-transaction-1)
 * [`list-balances`](#list-balances)
 * [`list-unspent-outputs`](#list-unspent-outputs)
-* [`create-asset`](#create-asset)
 * [`list-assets`](#list-assets)
-* [`create-access-token`](#create-access-token)
-* [`build-transaction`](#build-transaction)
-* [`peer-count`](#peer-count)
-* [`gas-rate`](#gas-rate)
-* [`is-mining`](#is-mining)
-* [`get-block-by-height`](#get-block-by-height)
-* [`get-block-transactions-count-by-height`](#get-block-transactions-count-by-height)
-* [`net-listening`](#net-listening)
-* [`net-info`](#net-info)
-* [`peer-count`](#peer-count-1)
-* [`net-syncing`](#net-syncing)
-* [`block-height`](#block-height)
-* [`block-hash`](#block-hash)
-* [`get-block-header-by-hash`](#get-block-header-by-hash)
-* [`get-block-by-hash`](#get-block-by-hash)
-* [`get-block-transactions-by-hash`](#get-block-transactions-by-hash)
 
 ----
 
@@ -43,7 +52,7 @@
 
 ```js
 // Request
-curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password": "123456"}' 
+curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password": "123456"}'
 
 // Result
 {"alias":"alice","xpub":"2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a","file":"/home/gavin/work/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-39-25.129997483Z--0bc25047-8eb7-418f-8fdc-c95f622b1a38"}
@@ -55,7 +64,11 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 ##### Parameters
 
+none
+
 ##### Returns
+
+`ARRAY of DATA` - keys owned by the client.
 
 ##### Example
 
@@ -74,10 +87,13 @@ curl -X POST http://localhost:9888/list-keys
 ##### Parameters
 
 - `[]String` - *root_xpubs*, pubkey array.
-- `Int` - *quorum*, the threshold of keys that must sign a transaction to spend asset units controlled by the account.
 - `String` - *alias*, name of the account.
-- `map[string][interface]` - *tags*.
-- `String` - *client_token*.
+
+Optional:
+
+- ``
+- `Int` - *quorum*, the default value is `1`, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+- `String` - *client_token* if optional when creating account locally. However, if you want to create account remotely, it's indispensable.
 
 ##### Returns
 
@@ -89,7 +105,7 @@ curl -X POST http://localhost:9888/list-keys
 
 ```js
 // Request
-curl -X POST http://localhost:9888/create-account -d '[{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a"],"Quorum":1,"Alias":"aa","Tags":{"test_tag":"v0"},"client_token":"test_token"}]'
+curl -X POST http://localhost:9888/create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a"],"Quorum":1,"Alias":"aa","Tags":{"test_tag":"v0"},"client_token":"test_token"}'
 
 // Result
 [{"id":"085JTDL4G0A02","alias":"aa","keys":[{"root_xpub":"2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a","account_xpub":"af24927b8684443409bef31c951800161d718d2a25de62ec73e2cb75842ae63cd6e293467556cfe1d31b68b96a91623a60d07dd381e1b9499fe3bd0f65287c67","account_derivation_path":["010100000000000000"]}],"quorum":1,"tags":{"test_tag":"v0"}}]
@@ -117,53 +133,26 @@ curl -X POST http://localhost:9888/create-account-receiver -d '{"account_info":"
 
 ----
 
-#### `list-accounts`
+#### `create-access-token`
 
 ##### Parameters
+
+- `String` - *id*, token ID.
+
+optional:
+
+- `String` - *created_at*.
 
 ##### Returns
 
 ##### Example
 
-```js
-// Request
-curl -X POST http://localhost:9888/list-accounts
-
-// Result
-[{"alias":"alice","id":"086KQD75G0A02","quorum":1,"key_index":1,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]},{"alias":"bob","id":"086KQO67G0A04","quorum":1,"key_index":2,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]}]
 ```
-
-----
-
-#### `list-balances`
-
-##### Parameters
-
-##### Returns
-
-##### Example
-
-```js
 // Request
-curl -X POST http://localhost:9888/list-balances
+curl -X POST http://localhost:9888/create-access-token -d '{"id":"14"}'
 
 // Result
-[{"account_id":"086KQD75G0A02","alias":"alice","balances":[{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":87984000000000}]}]
-```
-
-----
-
-#### `list-unspent-outputs`
-##### Parameters
-##### Returns
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/list-unspent-outputs
-
-// Result
-[{"alias":"alice","output_id":"01c5d6da9136cb88f7d3ca3f258e0efb7dda07774dc728dbf477a14e6de9b7e0","asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000,"account_id":"086KQD75G0A02","program_index":5,"program":"cd027809a069766baa20ac8a4a9edff6e3bd3efe5ec6408d698b817702983b5554518709cdefe4094aa35151ad696c00c0","source_id":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","source_pos":0,"ref_data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a","change":false}]
+{"accessToken":"14:1134965ef279d878cdaf7e36034ed4b16c2e0dfe9aaab6e8b01d36e0dc17d092"}
 ```
 
 ----
@@ -187,7 +176,7 @@ _pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3
 
 ----
 
-#### `list-assets`
+#### `list-accounts`
 
 ##### Parameters
 
@@ -197,10 +186,10 @@ _pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3
 
 ```js
 // Request
-curl -X POST http://localhost:9888/list-assets
+curl -X POST http://localhost:9888/list-accounts
 
 // Result
-[{"AssetID":"11d06baec6bcb5275586695d989d60be0f5ce1449954d9ace5818646c1f6d019","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIPBZgCYvOLOoV6tC3Ea5U9imdesvbX/hUKQUOmn5WjXKUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIOSw1rpB+JdP/2IFUK/56Rr3eJVw0S7OCe3vDgg5l
+[{"alias":"alice","id":"086KQD75G0A02","quorum":1,"key_index":1,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]},{"alias":"bob","id":"086KQO67G0A04","quorum":1,"key_index":2,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]}]
 ```
 
 ----
@@ -209,7 +198,7 @@ curl -X POST http://localhost:9888/list-assets
 
 There are two kinds of transactions, i.e., `issue` and `spend`. Every transaction requires two steps to complete:
 
-1. `build-transaction`, either issue or spend. The response 
+1. `build-transaction`, either issue or spend. The response
 2. `sign-submit-transaction`.
 
 ###### `issue`
@@ -245,3 +234,90 @@ curl -X POST http://localhost:9888/sign-submit-transaction -d '{"Auth":"123","tr
 {"txid":"e1fdacf77b5f2303049719c2bd359791916d640d517cdcc58199aeb292947536"}
 ```
 
+#### `spend`
+
+#####
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"086VU4KEG0A02","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"086VU4KEG0A02","amount":50,"asset_id":"8688ab76020123d14eb72ab1324e3a8d6a3cf1b431332c3235470dc764c647ab","type":"spend_account"},{"amount":50,"asset_id":"8688ab76020123d14eb72ab1324e3a8d6a3cf1b431332c3235470dc764c647ab","receiver":{"control_program":"766baa20be6dc3a33c6a8e3dc3a99db53f48e04421b25c8da36eb292414b20c1f3cb21135151ad696c00c0","expires_at":"2017-12-28T12:52:06.78309768+08:00"},"type":"control_receiver"}],"ttl":0}'
+
+// Result
+{"allow_additional_actions":false,"local":true,"raw_transaction":"07010002019d01019a01fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0beffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80c0b1ca9412000131cd020206a069766baa208aa4811152a4b863c0a40fb089d7f721df7f2a75d342f47201a4ca8cf2ffbad05151ad696c00c0a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a00010001930101900144625fb533bd595be2f38f37e4d5ef0a556673d5250d2eff4cf40b182bc5b52b8688ab76020123d14eb72ab1324e3a8d6a3cf1b431332c3235470dc764c647aba00601012b766baa208a9e5964c4169e3c1d7f60cf88705d670aee2309c436ff3581d338d09709bc4f5151ad696c00c0a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a000100030153ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80e6ecc09412012b766baa20b6f6b8bdf38a6228a67bcf8693e5abbef19b81e96e4a400afdd7c49ffe1b20dd5151ad696c00c00000014f8688ab76020123d14eb72ab1324e3a8d6a3cf1b431332c3235470dc764c647abee05012b766baa2060ee455c2f79f67a31116819bdb01582e61dde02ec38f907bf2cb05293ac37e15151ad696c00c00000014e8688ab76020123d14eb72ab1324e3a8d6a3cf1b431332c3235470dc764c647ab32012b766baa20be6dc3a33c6a8e3dc3a99db53f48e04421b25c8da36eb292414b20c1f3cb21135151ad696c00c0000000","signing_instructions":[{"position":0,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","9805000000000000"],"xpub":"bca618ec76a77a5227c1ef64809622200c210efec89f47ae92e923f57e04e387a1985f008c18055b82bc4c870a3e6a53565a7bae1675b188f9dc5437828f6757"}],"quorum":1,"signatures":null,"type":"signature"}]},{"position":1,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0300000000000000"],"xpub":"bca618ec76a77a5227c1ef64809622200c210efec89f47ae92e923f57e04e387a1985f008c18055b82bc4c870a3e6a53565a7bae1675b188f9dc5437828f6757"}],"quorum":1,"signatures":null,"type":"signature"}]}]}
+```
+
+##### `sign-submit-transaction`
+
+###### Parameters
+
+- `String` - *auth*, password.
+- `String` - *transaction*, the result of `spend` type of `build-transaction`.
+
+###### Returns
+
+- `String` - *txid*.
+
+###### Example
+
+```js
+// Request
+curl -X POST sign-submit-transaction -d '{"auth":"123","transaction":{"raw_transaction":"07010002019d01019a01fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0beffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80c0b1ca9412000131cd020206a069766baa208aa4811152a4b863c0a40fb089d7f721df7f2a75d342f47201a4ca8cf2ffbad05151ad696c00c0a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a00010001930101900144625fb533bd595be2f38f37e4d5ef0a556673d5250d2eff4cf40b182bc5b52b8688ab76020123d14eb72ab1324e3a8d6a3cf1b431332c3235470dc764c647aba00601012b766baa208a9e5964c4169e3c1d7f60cf88705d670aee2309c436ff3581d338d09709bc4f5151ad696c00c0a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a000100030153ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80e6ecc09412012b766baa20b6f6b8bdf38a6228a67bcf8693e5abbef19b81e96e4a400afdd7c49ffe1b20dd5151ad696c00c00000014f8688ab76020123d14eb72ab1324e3a8d6a3cf1b431332c3235470dc764c647abee05012b766baa2060ee455c2f79f67a31116819bdb01582e61dde02ec38f907bf2cb05293ac37e15151ad696c00c00000014e8688ab76020123d14eb72ab1324e3a8d6a3cf1b431332c3235470dc764c647ab32012b766baa20be6dc3a33c6a8e3dc3a99db53f48e04421b25c8da36eb292414b20c1f3cb21135151ad696c00c0000000","signing_instructions":[{"position":0,"witness_components":[{"type":"signature","quorum":1,"keys":[{"xpub":"bca618ec76a77a5227c1ef64809622200c210efec89f47ae92e923f57e04e387a1985f008c18055b82bc4c870a3e6a53565a7bae1675b188f9dc5437828f6757","derivation_path":["010100000000000000","9805000000000000"]}],"signatures":null}]},{"position":1,"witness_components":[{"type":"signature","quorum":1,"keys":[{"xpub":"bca618ec76a77a5227c1ef64809622200c210efec89f47ae92e923f57e04e387a1985f008c18055b82bc4c870a3e6a53565a7bae1675b188f9dc5437828f6757","derivation_path":["010100000000000000","0300000000000000"]}],"signatures":null}]}],"local":true,"allow_additional_actions":false}}'
+
+// Result
+{"txid":"872d58bfe04d247b126e18b183d9ff39dd6f04785b0f0ea12020b7008754ae79"}
+```
+----
+
+#### `list-balances`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/list-balances
+
+// Result
+[{"account_id":"086KQD75G0A02","alias":"alice","balances":[{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":87984000000000}]}]
+```
+
+----
+
+#### `list-unspent-outputs`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/list-unspent-outputs
+
+// Result
+[{"alias":"alice","output_id":"01c5d6da9136cb88f7d3ca3f258e0efb7dda07774dc728dbf477a14e6de9b7e0","asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000,"account_id":"086KQD75G0A02","program_index":5,"program":"cd027809a069766baa20ac8a4a9edff6e3bd3efe5ec6408d698b817702983b5554518709cdefe4094aa35151ad696c00c0","source_id":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","source_pos":0,"ref_data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a","change":false}]
+```
+
+----
+
+#### `list-assets`
+
+##### Parameters
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/list-assets
+
+// Result
+[{"AssetID":"11d06baec6bcb5275586695d989d60be0f5ce1449954d9ace5818646c1f6d019","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIPBZgCYvOLOoV6tC3Ea5U9imdesvbX/hUKQUOmn5WjXKUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIOSw1rpB+JdP/2IFUK/56Rr3eJVw0S7OCe3vDgg5l
+```
