@@ -1,6 +1,7 @@
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`create-account`](#create-account)
+* [`create-account-receiver`](#create-account-receiver)
 * [`list-accounts`](#list-accounts)
 * [`list-balances`](#list-balances)
 * [`list-unspent-outputs`](#list-unspent-outputs)
@@ -95,6 +96,26 @@ curl -X POST http://localhost:9888/create-account -d '[{"root_xpubs":["2d6c07cb1
 
 ----
 
+#### `create-account-receiver`
+
+##### Parameters
+
+- `String` - ID or alias of account.
+
+##### Returns
+
+##### Example
+
+```js
+//Request
+curl -X POST http://localhost:9888/create-account-receiver -d '{"account_info":"bob","expires_at":"0001-01-01T00:00:00Z"}'
+
+// Result
+{"control_program":"766baa20be6dc3a33c6a8e3dc3a99db53f48e04421b25c8da36eb292414b20c1f3cb21135151ad696c00c0","expires_at":"2018-01-26T10:13:53.554885+08:00"}
+```
+
+----
+
 #### `list-accounts`
 
 ##### Parameters
@@ -178,303 +199,4 @@ _pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3
 curl -X POST http://localhost:9888/list-assets
 
 // Result
-[{"AssetID":"11d06baec6bcb5275586695d989d60be0f5ce1449954d9ace5818646c1f6d019","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIPBZgCYvOLOoV6tC3Ea5U9imdesvbX/hUKQUOmn5WjXKUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIOSw1rpB+JdP/2IFUK/56Rr3eJVw0S7OCe3vDgg5lbFSUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"8bfa5012331675d496ff940982b4dfdb8639c3171ff78b86107445111ab18f9f","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIAe5JosaGPPiaVW0M2k91I3k3Sa9KGgVUzl7ZngxzXpcUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null}]
-```
-
-----
-
-#### `create-access-token`
-
-##### Parameters
-
-##### Returns
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/create-access-token -d '{"id":"10","type":""}'
-
-// Result
-{"accessToken":"10:ad22d2ca50a1ecc174cab1d1f8288a3552b24b72ef53748f8d90b55c7d474302"}
-```
-
-
-----
-
-#### `peer-count`
-
-Returns number of peers currently connected to the client.
-
-##### Parameters
-
-none
-
-##### Returns
-
-- `Integer` - number of connected peers.
-
-##### Example
-
-----
-
-#### `gas-rate`
-
-Returns the current gas rate.
-
-##### Parameters
-
-none
-
-##### Returns
-
-integer of current gas rate.
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/gas-rate
-
-// Result
-{"gasRate":1000}
-```
-
-----
-
-#### `is-mining`
-
-Return `true` if client is actively mining new blocks.
-
-##### Parameters
-
-none
-
-##### Returns
-
-returns `true` if the client is mining, otherwise `false`.
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/is-mining
-
-// Result
-{"isMining":true}
-```
-
-----
-
-#### `get-block-by-height`
-
-Returns information about a block by block height.
-
-##### Parameters
-
-`INTEGER`: integer of a block height.
-
-##### Returns
-
-returns block header as well as transactions in a block.
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/get-block-by-height -d 100
-
-// Result
-{"block_header":{"version":1,"serialized_size":53,"height":100,"previous_block_id":"ca4281bc18c66c510412317dba109fc1fd7d0afb40718bbc8ac3a485d80a0000","seed":"ca4281bc18c66c510412317dba109fc1fd7d0afb40718bbc8ac3a485d80a0000","timestamp_ms":1513924856967,"transactions_root":"a0216afa9c71993ea4d3d49fcd7134046863a453209221510a30ef0dc783ffad","assets_root":"
-5c1b7b129da5a98058cb30d6e8d7f31c47f30da3c32c5c6411bc0f224145774c","nonce":41131,"bits":2161727821138738707},"transactions":[{"inputs":null,"outputs":[{"source":{"ref":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","value":{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000}},"control_program":{"vm_version":1,"co
-de":"zQFqoGk="},"data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"}]}]}
-```
-
-----
-
-#### `get-block-transactions-count-by-height`
-
-Returns the count of transactions in a block matching the given block height.
-
-##### Parameters
-
-`INTEGER`: integer of a block height.
-
-##### Returns
-
-integer of the number of transactions in this block.
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/get-block-transactions-count-by-height -d 100
-
-// Result
-{"count":1}
-```
-
-----
-
-#### `net-listening`
-
-Returns `true` if client is actively listening for network connections.
-
-##### Parameters
-
-none
-
-##### Returns
-
-`true` when listening, otherwise `false`.
-
-##### Example
-
-----
-
-#### `net-info`
-
-##### Parameters
-
-##### Returns
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/net-info
-
-// Result
-{"listening":true,"syncing":true,"peer_count":0}
-```
-
-#### `peer-count`
-
-Returns number of peers currently connected to the client.
-
-##### Parameters
-
-none
-
-##### Returns
-
-integer of the number of connected peers.
-
-##### Example
-
-----
-
-#### `net-syncing`
-
-Returns `true` if network is still syncing.
-
-##### Parameters
-
-none
-
-##### Returns
-
-`true` when syncing, otherwise `false`.
-
-##### Example
-
-----
-
-#### `block-height`
-
-Returns height of the most recent block.
-
-##### Parameters
-
-none
-
-##### Returns
-
-integer of height of the most recent block.
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/block-height
-
-// Result
-{"blockHeight":2384}
-```
-
-----
-
-#### `block-hash`
-
-Returns hash of the most recent block.
-
-##### Parameters
-
-none
-
-##### Returns
-
-string of hash of the most recent block.
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/block-hash
-
-// Result
-{"blockHash":"aca443936a906a6ae34a13c8a4719e5824f0ae44658429c887f8c0e710000000"}
-```
-----
-
-#### `get-block-header-by-hash`
-
-Returns the header of block matching the given hash.
-
-##### Parameters
-
-- `String` - block hash.
-
-##### Returns
-
-header of block.
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/get-block-header-by-hash -d '"b9fbbebf6e8f497067b99f72a6a6119a3232abdeadc402fe639c2e2df4000000"'
-
-// Result
-{"version":1,"serialized_size":97,"height":2456,"previous_block_id":"5a04caea41caa2b2c86b782989396ce0812363fd97a5b9293c248f61da000000","seed":"5a04caea41caa2b2c86b782989396ce0812363fd97a5b9293c248f61da000000","timestamp_ms":1514264054972,"transactions_root":"b203a04c3200ce2950f78df3f42710a654e250082a5dcb986aac7719ce61fec2","assets_root":"cbc1457d8700fba
-792faf2f65c0451af881add4b53519acc4c5e9e3db4037a02","nonce":3669881,"bits":2161727821137909566}
-```
-----
-
-#### `get-block-by-hash`
-
-##### Parameters
-
-##### Returns
-
-##### Example
-
-```js
-// Request
-curl -X POST http://localhost:9888/get-block-by-hash -d '"b9fbbebf6e8f497067b99f72a6a6119a3232abdeadc402fe639c2e2df4000000"'
-
-// Result
-{"block_header":{"version":1,"serialized_size":97,"height":2456,"previous_block_id":"5a04caea41caa2b2c86b782989396ce0812363fd97a5b9293c248f61da000000","seed":"5a04caea41caa2b2c86b782989396ce0812363fd97a5b9293c248f61da000000","timestamp_ms":1514264054972,"transactions_root":"b203a04c3200ce2950f78df3f42710a654e250082a5dcb986aac7719ce61fec2","assets_root":
-"cbc1457d8700fba792faf2f65c0451af881add4b53519acc4c5e9e3db4037a02","nonce":3669881,"bits":2161727821137909566},"transactions":[{"inputs":null,"outputs":[{"source":{"ref":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","value":{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000}},"control_program":{"vm_version":1,
-"code":"zQKeCaBpdmuqIDbJ/mcK4VyU56AIGnmMM3p8s4F1gYGGJmgjWmp7dZNuUVGtaWwAwA=="},"data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"}]}]}
-```
-
-----
-
-#### `get-block-transactions-by-hash`
-
-##### Parameters
-
-##### Returns
-
-##### Example
+[{"AssetID":"11d06baec6bcb5275586695d989d60be0f5ce1449954d9ace5818646c1f6d019","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIPBZgCYvOLOoV6tC3Ea5U9imdesvbX/hUKQUOmn5WjXKUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIOSw1rpB+JdP/2IFUK/56Rr3eJVw0S7OCe3vDgg5l
