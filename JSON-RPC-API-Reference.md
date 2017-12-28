@@ -75,7 +75,7 @@ none
 
 ```js
 // Request
-curl -X POST list-keys
+curl -X POST list-keys -d {}
 
 // Result
 [{"alias":"alias1","xpub":"0e1b0e7913225b9c52628c2021aaf7654c0144eac4f75e3647f353afc5b0c9e0539d03a5ea9eac0ad3848ad53bb8844ae69fab7aa74f71cda767f1d1a2f1b50b","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-02-43.325561000Z--67bc9e8b-8b43-4fb4-adc3-dbf5482802c1"},{"alias":"alice","xpub":"48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-57-21.097552000Z--96b198f2-e02b-4691-8cb3-1068a6d8282d"},{"alias":"alice1","xpub":"7532ff48963fc8bc158c191b3267ab020a6573dae07719ffcaa1c3ed57bfa4d29d6ffb7bba526ebf9385c10f293ce2cd81ea2ec96196f362024302f2b44a7470","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-58-46.337724000Z--c8fe645d-9876-4c28-bd02-58262866b91b"},{"alias":"alice2","xpub":"180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T10-20-57.985434000Z--16f17396-6e0d-4cfe-b41f-03482abbe62e"}]
@@ -193,7 +193,7 @@ list all the available accounts:
 
 ```js
 // Request
-curl -X POST list-accounts
+curl -X POST list-accounts -d {}
 
 // Result
 [{"alias":"alice","id":"086KQD75G0A02","quorum":1,"key_index":1,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]},{"alias":"bob","id":"086KQO67G0A04","quorum":1,"key_index":2,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]}]
@@ -297,7 +297,7 @@ curl -X POST sign-submit-transaction -d '{"auth":"123","transaction":{"raw_trans
 
 ```js
 // Request
-curl -X POST list-balances
+curl -X POST list-balances -d {}
 
 // Result
 [{"account_id":"086KQD75G0A02","alias":"alice","balances":[{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":87984000000000}]}]
@@ -321,7 +321,7 @@ list all the available transactions:
 
 ```js
 // Request
-curl -X POST list-transactions
+curl -X POST list-transactions -d {}
 ```
 
 list the transaction matching the given id:
@@ -353,7 +353,7 @@ list all the available unspent outputs:
 
 ```js
 // Request
-curl -X POST list-unspent-outputs
+curl -X POST list-unspent-outputs -d {}
 
 // Result
 [{"alias":"alice","output_id":"01c5d6da9136cb88f7d3ca3f258e0efb7dda07774dc728dbf477a14e6de9b7e0","asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000,"account_id":"086KQD75G0A02","program_index":5,"program":"cd027809a069766baa20ac8a4a9edff6e3bd3efe5ec6408d698b817702983b5554518709cdefe4094aa35151ad696c00c0","source_id":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","source_pos":0,"ref_data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a","change":false}]
@@ -388,7 +388,7 @@ list all the available keys:
 
 ```js
 // Request
-curl -X POST list-assets
+curl -X POST list-assets -d {}
 
 // Result
 [{"AssetID":"11d06baec6bcb5275586695d989d60be0f5ce1449954d9ace5818646c1f6d019","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIPBZgCYvOLOoV6tC3Ea5U9imdesvbX/hUKQUOmn5WjXKUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIOSw1rpB+JdP/2IFUK/56Rr3eJVw0S7OCe3vDgg5l
