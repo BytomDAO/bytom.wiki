@@ -23,6 +23,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-account-receiver`](#create-account-receiver)
 * [`create-access-token`](#create-access-token)
 * [`create-asset`](#create-asset)
+* [`update-asset-tags`](#update-asset-tags)
 * [`list-accounts`](#list-accounts)
 * [`build-transaction`](#build-transaction)
     * [`issue`](#issue)
@@ -40,10 +41,14 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 ##### Parameters
 
+`Object`:
+
 - `String` - *alias*, name of the key.
 - `String` - *password*.
 
 ##### Returns
+
+`Object`:
 
 - `String` - *alias*, name of the key.
 - `String` - *xpub*, pubkey of the key.
@@ -69,19 +74,60 @@ none
 
 ##### Returns
 
-`ARRAY of DATA` - keys owned by the client.
+`ARRAY of Object` - keys owned by the client.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST list-keys -d {}
+curl -X POST list-keys
 
 // Result
 [{"alias":"alias1","xpub":"0e1b0e7913225b9c52628c2021aaf7654c0144eac4f75e3647f353afc5b0c9e0539d03a5ea9eac0ad3848ad53bb8844ae69fab7aa74f71cda767f1d1a2f1b50b","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-02-43.325561000Z--67bc9e8b-8b43-4fb4-adc3-dbf5482802c1"},{"alias":"alice","xpub":"48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-57-21.097552000Z--96b198f2-e02b-4691-8cb3-1068a6d8282d"},{"alias":"alice1","xpub":"7532ff48963fc8bc158c191b3267ab020a6573dae07719ffcaa1c3ed57bfa4d29d6ffb7bba526ebf9385c10f293ce2cd81ea2ec96196f362024302f2b44a7470","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-58-46.337724000Z--c8fe645d-9876-4c28-bd02-58262866b91b"},{"alias":"alice2","xpub":"180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T10-20-57.985434000Z--16f17396-6e0d-4cfe-b41f-03482abbe62e"}]
 ```
 
-****
+----
+
+#### `delete-key`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *xpub*.
+- `String` - *password*.
+
+##### Returns
+
+none if the key is deleted successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST http://localhost:9888/delete-key -d '{"xpub": "3a5a6e8af9175f77d5dfc341ec60c0753c06c9112b6c0933b7b6122c1b91682762184a6c38ef8225a984eb0520f5ee24d2e2aa1003eb2f475de9a975d9d3b6cd", "password": "123"}'
+
+// Result
+```
+
+----
+
+#### `export-private-key`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *xpub*.
+- `String` - *password*.
+
+##### Returns
+
+`Object`:
+
+
+
+----
 
 #### `create-account`
 
@@ -173,6 +219,28 @@ curl -X POST create-asset -d '{"alias":"gold","root_xpubs":["48139997409777f0e2d
 // Result
 {"id":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","alias":"gold2","issuance_program":"766baa20e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b1525151ad696c00c0","keys":[{"root_xpub":"48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88","asset
 _pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3707fc2dfb1d39507f96c1b669d19211caf02b4e89ef81676086265e963","asset_derivation_path":["000200000000000000"]}],"quorum":1,"definition":{},"tags":{}}
+```
+
+----
+
+#### `update-asset-tags`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *asset_info*, alias or ID of asset.
+- `Object` - `tags`
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST update-asset-tags -d '{"asset_info":"gold", "tags":{"xlc":"test2"}}'
+
+// Result
 ```
 
 ----
@@ -384,7 +452,7 @@ optional:
 
 ##### Example
 
-list all the available keys:
+list all the available keys if :
 
 ```js
 // Request
@@ -396,7 +464,7 @@ curl -X POST list-assets -d {}
 
 list the key matching the given id:
 
-```
+```js
 // Request
 curl -X POST list-assets -d '{"id": "245462f3cadfd18343f173415db7a5c76e438d09c8a307aca7b84697385d3190"}'
 
