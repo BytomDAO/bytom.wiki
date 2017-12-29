@@ -19,7 +19,9 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
+* [`delete-key`](#delete-key)
 * [`create-account`](#create-account)
+* [`update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
 * [`create-access-token`](#create-access-token)
 * [`create-asset`](#create-asset)
@@ -125,6 +127,8 @@ curl -X POST http://localhost:9888/delete-key -d '{"xpub": "3a5a6e8af9175f77d5df
 
 `Object`:
 
+##### Example
+
 
 
 ----
@@ -156,6 +160,28 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
 
 // Result
 [{"id":"085JTDL4G0A02","alias":"aa","keys":[{"root_xpub":"2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a","account_xpub":"af24927b8684443409bef31c951800161d718d2a25de62ec73e2cb75842ae63cd6e293467556cfe1d31b68b96a91623a60d07dd381e1b9499fe3bd0f65287c67","account_derivation_path":["010100000000000000"]}],"quorum":1,"tags":{"test_tag":"v0"}}]
+```
+
+----
+
+#### `update-account-tags`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *account_info*, alias or ID of account.
+- `Object` - *tags*.
+
+##### Returns
+
+##### Example
+
+```js
+// Request
+curl -X POST update-account-tags -d '{"account_info":"bob", "tags":{"xlc":"test2"}}'
+
+// Result
 ```
 
 ----
@@ -283,16 +309,24 @@ curl -X POST list-accounts -d '{"id": "0892BIVCG0A02"}'
 
 There are two kinds of transactions, i.e., `issue` and `spend`. Every transaction requires two steps to complete:
 
-1. `build-transaction`, either issue or spend. The response
+1. `build-transaction`, either issue or spend.
 2. `sign-submit-transaction`.
 
-###### `issue`
+- `issue`
 
-####### Parameters
+###### Parameters
 
-####### Returns
+`Object`:
 
-####### Example
+- `String` - *account_id*
+- `String` - *asset_id*
+- `Quantity` - *amount*
+
+###### Returns
+
+`Object`
+
+###### Example
 
 ```js
 // Request
@@ -306,6 +340,11 @@ curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account
 ###### `sign-submit-transaction`
 
 ####### Parameters
+
+`Object`:
+
+- `String` - *auth*, password.
+- `Object`, *transaction*, the result of `issue` type of transaction.
 
 ####### Returns
 
@@ -321,7 +360,9 @@ curl -X POST sign-submit-transaction -d '{"Auth":"123","transaction":{"raw_trans
 
 #### `spend`
 
-#####
+##### Parameters
+
+##### Returns
 
 ##### Example
 
@@ -337,10 +378,14 @@ curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account
 
 ###### Parameters
 
+`Object`:
+
 - `String` - *auth*, password.
-- `String` - *transaction*, the result of `spend` type of `build-transaction`.
+- `Object` - *transaction*, the result of `spend` type of `build-transaction`.
 
 ###### Returns
+
+`Object`:
 
 - `String` - *txid*.
 
@@ -353,6 +398,7 @@ curl -X POST sign-submit-transaction -d '{"auth":"123","transaction":{"raw_trans
 // Result
 {"txid":"872d58bfe04d247b126e18b183d9ff39dd6f04785b0f0ea12020b7008754ae79"}
 ```
+
 ----
 
 #### `list-balances`
@@ -452,7 +498,7 @@ optional:
 
 ##### Example
 
-list all the available keys if :
+list all the available keys:
 
 ```js
 // Request
