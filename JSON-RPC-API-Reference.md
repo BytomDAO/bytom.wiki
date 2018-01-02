@@ -20,6 +20,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`delete-key`](#delete-key)
+* [`export-private-key`](#export-private-key)
+* [`import-private-key`](#import-private-key)
 * [`create-account`](#create-account)
 * [`update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
@@ -53,17 +55,21 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 `Object`:
 
 - `String` - *alias*, name of the key.
-- `String` - *xpub*, pubkey of the key.
 - `String` - *file*, file where the key is stored.
+- `String` - *xpub*, pubkey of the key.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST create-key -d '{"alias": "alice", "password": "123456"}'
+curl -X POST create-key -d '{"alias": "alice", "password": "123"}'
 
 // Result
-{"alias":"alice","xpub":"2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a","file":"/home/gavin/work/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-39-25.129997483Z--0bc25047-8eb7-418f-8fdc-c95f622b1a38"}
+{
+  "alias": "alice",
+  "file": "/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2018-01-02T02-19-54.738565000Z--082f05df-f4cf-415f-bb5a-71f4dcec5757",
+  "xpub": "af1ce74d8f2722e3d2ee00045ac60313048a9772bd086c7d8fe73c554e95640f90d4a6893d1ab069044032096d5e1136730286f2c9d76558151d637d0b0cea4c"
+}
 ```
 
 ----
@@ -85,7 +91,18 @@ none
 curl -X POST list-keys
 
 // Result
-[{"alias":"alias1","xpub":"0e1b0e7913225b9c52628c2021aaf7654c0144eac4f75e3647f353afc5b0c9e0539d03a5ea9eac0ad3848ad53bb8844ae69fab7aa74f71cda767f1d1a2f1b50b","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-02-43.325561000Z--67bc9e8b-8b43-4fb4-adc3-dbf5482802c1"},{"alias":"alice","xpub":"48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-57-21.097552000Z--96b198f2-e02b-4691-8cb3-1068a6d8282d"},{"alias":"alice1","xpub":"7532ff48963fc8bc158c191b3267ab020a6573dae07719ffcaa1c3ed57bfa4d29d6ffb7bba526ebf9385c10f293ce2cd81ea2ec96196f362024302f2b44a7470","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T08-58-46.337724000Z--c8fe645d-9876-4c28-bd02-58262866b91b"},{"alias":"alice2","xpub":"180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e","file":"/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2017-12-25T10-20-57.985434000Z--16f17396-6e0d-4cfe-b41f-03482abbe62e"}]
+[
+  {
+    "alias": "alice",
+    "xpub": "af1ce74d8f2722e3d2ee00045ac60313048a9772bd086c7d8fe73c554e95640f90d4a6893d1ab069044032096d5e1136730286f2c9d76558151d637d0b0cea4c",
+    "file": "/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2018-01-02T02-19-54.738565000Z--082f05df-f4cf-415f-bb5a-71f4dcec5757"
+  },
+  {
+    "alias": "bob",
+    "xpub": "ab91693ce4a0096929267ea57fd6f9692687b941f79f46c2fe2d57891c23746df19abad214e2c47398284f4dd540922a45470f30e6492515519582c88e9 00b99",
+    "file": "/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2018-01-02T02-21-15.172985000Z--1eb8a685-03a2-4cfd-a175-975250ca3aee"
+  }
+]
 ```
 
 ----
@@ -107,7 +124,7 @@ none if the key is deleted successfully.
 
 ```js
 // Request
-curl -X POST http://localhost:9888/delete-key -d '{"xpub": "3a5a6e8af9175f77d5dfc341ec60c0753c06c9112b6c0933b7b6122c1b91682762184a6c38ef8225a984eb0520f5ee24d2e2aa1003eb2f475de9a975d9d3b6cd", "password": "123"}'
+curl -X POST delete-key -d '{"xpub": "3a5a6e8af9175f77d5dfc341ec60c0753c06c9112b6c0933b7b6122c1b91682762184a6c38ef8225a984eb0520f5ee24d2e2aa1003eb2f475de9a975d9d3b6cd", "password": "123"}'
 
 // Result
 ```
@@ -126,10 +143,36 @@ curl -X POST http://localhost:9888/delete-key -d '{"xpub": "3a5a6e8af9175f77d5df
 ##### Returns
 
 `Object`:
+- `String` - *private_key*.
 
 ##### Example
 
+```js
+// Request
+curl -X POST export-private-key -d '{"xpub":"02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6", "password":"123"}'
 
+// Result
+{
+  "private_key": "2AxwqaoXGbFZ2Vqc3Pjc5zZabxBXutvn89c7TFEtpWtTU5hfbmpg9MSzhMTsQwD5Ark61s3vszKfzcZwJ6r52cVcTxUuT"
+}
+```
+
+----
+
+#### `import-private-key`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *alias*.
+- `String` - *private_key*.
+- `String` - *index*.
+- `String` - *password*.
+
+##### Returns
+
+##### Example
 
 ----
 
@@ -137,29 +180,50 @@ curl -X POST http://localhost:9888/delete-key -d '{"xpub": "3a5a6e8af9175f77d5df
 
 ##### Parameters
 
-- `[]String` - *root_xpubs*, pubkey array.
+`Object`:
+
+- `Array of String` - *root_xpubs*, pubkey array.
 - `String` - *alias*, name of the account.
+- `Integer` - *quorum*, the default value is `1`, threshold of keys that must sign a transaction to spend asset units controlled by the account.
 
 Optional:
 
-- ``
-- `Int` - *quorum*, the default value is `1`, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+- `String` - *tags*.
 - `String` - *client_token* if optional when creating account locally. However, if you want to create account remotely, it's indispensable.
 
 ##### Returns
 
+`Object`:
+
 - `String` - *id*, account id.
 - `String` - *alias*.
-- `[]` - *keys*.
+- `Array of Object` - *keys*.
+- `Integer` - *quorom*.
+- `Object` - *tags*.
+- `String` - *client_token*.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a"],"Quorum":1,"Alias":"aa","Tags":{"test_tag":"v0"},"client_token":"test_token"}'
+curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a"],"Quorum":1,"Alias":"alice"}'
 
 // Result
-[{"id":"085JTDL4G0A02","alias":"aa","keys":[{"root_xpub":"2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a","account_xpub":"af24927b8684443409bef31c951800161d718d2a25de62ec73e2cb75842ae63cd6e293467556cfe1d31b68b96a91623a60d07dd381e1b9499fe3bd0f65287c67","account_derivation_path":["010100000000000000"]}],"quorum":1,"tags":{"test_tag":"v0"}}]
+{
+  "id": "08FO663C00A02",
+  "alias": "alice",
+  "keys": [
+    {
+      "root_xpub": "02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6",
+      "account_xpub": "c8e2de53818c96a30e7990fe102c6c088ae798d5a6d4624f85ed9be7b692fd71bdc787c265dd9d89a606513be04dd8323eb35156aee463f42ee22596d1675a8d",
+      "account_derivation _path": [
+        "010100000000000000"
+      ]
+    }
+  ],
+  "quorum": 1,
+  "tags": null
+}
 ```
 
 ----
@@ -174,6 +238,8 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
 - `Object` - *tags*.
 
 ##### Returns
+
+none if the `update-account-tags` action is successful.
 
 ##### Example
 
@@ -190,9 +256,20 @@ curl -X POST update-account-tags -d '{"account_info":"bob", "tags":{"xlc":"test2
 
 ##### Parameters
 
-- `String` - ID or alias of account.
+`Object`:
+
+- `String` - *account_info*, ID or alias of account.
+
+optional:
+
+- `String` - *expires_at*.
 
 ##### Returns
+
+`Object`:
+
+- `String` - *control_program*.
+- `String` - *expires_at*.
 
 ##### Example
 
@@ -201,7 +278,10 @@ curl -X POST update-account-tags -d '{"account_info":"bob", "tags":{"xlc":"test2
 curl -X POST create-account-receiver -d '{"account_info":"bob","expires_at":"0001-01-01T00:00:00Z"}'
 
 // Result
-{"control_program":"766baa20be6dc3a33c6a8e3dc3a99db53f48e04421b25c8da36eb292414b20c1f3cb21135151ad696c00c0","expires_at":"2018-01-26T10:13:53.554885+08:00"}
+{
+  "control_program": "766baa205e8aed31ff62d09b4eb3ba254595c8ff5e22b258801a95a14b85891a59591cf65151ad696c00c0",
+  "expires_at": "2018-02-01T14:06:03.456014+08:00"
+}
 ```
 
 ----
@@ -526,6 +606,8 @@ curl -X POST sign-submit-transaction -d '{"auth":"123","transaction":{"raw_trans
 ##### Parameters
 
 ##### Returns
+
+`Array of Object`
 
 ##### Example
 
