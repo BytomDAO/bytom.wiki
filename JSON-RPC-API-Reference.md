@@ -48,7 +48,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 `Object`:
 
 - `String` - *alias*, name of the key.
-- `String` - *password*.
+- `String` - *password*, currently, it is unchangable, the default password is 123456.
 
 ##### Returns
 
@@ -228,6 +228,42 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
 
 ----
 
+#### `list-accounts`
+
+##### Parameters
+
+optional:
+
+- `String` - *id*.
+
+##### Returns
+
+`Array of Object`.
+
+##### Example
+
+list all the available accounts:
+
+```js
+// Request
+curl -X POST list-accounts -d {}
+
+// Result
+[{"alias":"alice","id":"086KQD75G0A02","quorum":1,"key_index":1,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]},{"alias":"bob","id":"086KQO67G0A04","quorum":1,"key_index":2,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]}]
+```
+
+list the account matching the given id:
+
+```js
+// Request
+curl -X POST list-accounts -d '{"id": "0892BIVCG0A02"}'
+
+// Result
+[{"alias":"alice","id":"0892BIVCG0A02","quorum":1,"key_index":1,"xpubs":["64960a7affe454fac9f4f4640a88817ff0a4dd7dd79fd83f8ad2d70c5eaca57af96cda1f42b628d1bdc914f5d00e28cd21f11df9c5d65c40806e755d3c2ff7d7"]}]
+```
+
+----
+
 #### `update-account-tags`
 
 ##### Parameters
@@ -282,6 +318,7 @@ curl -X POST create-account-receiver -d '{"account_info":"bob","expires_at":"000
   "control_program": "766baa205e8aed31ff62d09b4eb3ba254595c8ff5e22b258801a95a14b85891a59591cf65151ad696c00c0",
   "expires_at": "2018-02-01T14:06:03.456014+08:00"
 }
+{"control_program":"766baa20be6dc3a33c6a8e3dc3a99db53f48e04421b25c8da36eb292414b20c1f3cb21135151ad696c00c0","expires_at":"2018-01-26T10:13:53.554885+08:00"}
 ```
 
 ----
@@ -298,14 +335,20 @@ optional:
 
 ##### Returns
 
+`Object`:
+
+- `String` - *accessToken*.
+
 ##### Example
 
-```
+```js
 // Request
-curl -X POST create-access-token -d '{"id":"14"}'
+curl -X POST create-access-token -d '{"id":"token1"}'
 
 // Result
-{"accessToken":"14:1134965ef279d878cdaf7e36034ed4b16c2e0dfe9aaab6e8b01d36e0dc17d092"}
+{
+  "accessToken": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3"
+}
 ```
 
 ----
@@ -347,40 +390,6 @@ _pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3
 curl -X POST update-asset-tags -d '{"asset_info":"gold", "tags":{"xlc":"test2"}}'
 
 // Result
-```
-
-----
-
-#### `list-accounts`
-
-##### Parameters
-
-optional:
-
-- `String` - *id*.
-
-##### Returns
-
-##### Example
-
-list all the available accounts:
-
-```js
-// Request
-curl -X POST list-accounts -d {}
-
-// Result
-[{"alias":"alice","id":"086KQD75G0A02","quorum":1,"key_index":1,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]},{"alias":"bob","id":"086KQO67G0A04","quorum":1,"key_index":2,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]}]
-```
-
-list the account matching the given id:
-
-```js
-// Request
-curl -X POST list-accounts -d '{"id": "0892BIVCG0A02"}'
-
-// Result
-[{"alias":"alice","id":"0892BIVCG0A02","quorum":1,"key_index":1,"xpubs":["64960a7affe454fac9f4f4640a88817ff0a4dd7dd79fd83f8ad2d70c5eaca57af96cda1f42b628d1bdc914f5d00e28cd21f11df9c5d65c40806e755d3c2ff7d7"]}]
 ```
 
 ----
