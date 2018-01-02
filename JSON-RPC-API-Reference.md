@@ -318,7 +318,6 @@ curl -X POST create-account-receiver -d '{"account_info":"bob","expires_at":"000
   "control_program": "766baa205e8aed31ff62d09b4eb3ba254595c8ff5e22b258801a95a14b85891a59591cf65151ad696c00c0",
   "expires_at": "2018-02-01T14:06:03.456014+08:00"
 }
-{"control_program":"766baa20be6dc3a33c6a8e3dc3a99db53f48e04421b25c8da36eb292414b20c1f3cb21135151ad696c00c0","expires_at":"2018-01-26T10:13:53.554885+08:00"}
 ```
 
 ----
