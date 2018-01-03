@@ -624,7 +624,18 @@ curl -X POST sign-submit-transaction -d '{"auth":"123","transaction":{"raw_trans
 curl -X POST list-balances -d {}
 
 // Result
-[{"account_id":"086KQD75G0A02","alias":"alice","balances":[{"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":87984000000000}]}]
+[
+  {
+    "account_id": "086KQD75G0A02",
+    "alias": "alice",
+    "balances": [
+      {
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "amount": 87984000000000
+      }
+    ]
+  }
+]
 ```
 
 ----
@@ -638,6 +649,8 @@ optional:
 - `String` - *id*, id of transaction.
 
 ##### Returns
+
+`Array of Object`
 
 ##### Example
 
@@ -655,8 +668,43 @@ list the transaction matching the given id:
 curl -X POST list-transactions -d '{"id": "b3d6a917604d58d84957ca088931ba628df42b90fa68f616460521ebf42424af"}'
 
 // Result
-[{"id":"b3d6a917604d58d84957ca088931ba628df42b90fa68f616460521ebf42424af","timestamp":"2017-12-28T01:29:16.915Z","block_id":"cff662938c8a1ecfca3dc5ed397fdbf7e62b77a01ff6af223472263a6a050000","block_height":4,"position":0,"block_transactions_count":1,"reference_data":{},"inputs":[],"outputs":[{"type":"control","id":"651739b8f94a4cdd45e44b19aa50baf6f8a6f3
-f3ef5d87a5a2442c9361712e4d","position":0,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","asset_definition":{},"asset_tags":{},"amount":624000000000,"account_id":"0892BIVCG0A02","account_alias":"alice","control_program":"cd5aa069766baa20b9b465509c2c8032e71873871d50050cc572c79b764f0d62c2b52bb63923ab7c5151ad696c00c0","reference_data":{}}]}]
+[
+  {
+    "id": "b3d6a917604d58d84957ca088931ba628df42b90fa68f616460521ebf42424af",
+    "timestamp": "2017-12-28T01:29:16.915Z",
+    "block_id": "cff662938c8a1ecfca3dc5ed397fdbf7e62b77a01ff6af223472263a6a050000",
+    "block_height": 4,
+    "position": 0,
+    "block_transactions_count": 1,
+    "reference_data": {
+
+    },
+    "inputs": [
+
+    ],
+    "outputs": [
+      {
+        "type": "control",
+        "id": "651739b8f94a4cdd45e44b19aa50baf6f8a6f3 f3ef5d87a5a2442c9361712e4d",
+        "position": 0,
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "asset_definition": {
+
+        },
+        "asset_tags": {
+
+        },
+        "amount": 624000000000,
+        "account_id": "0892BIVCG0A02",
+        "account_alias": "alice",
+        "control_program": "cd5aa069766baa20b9b465509c2c8032e71873871d50050cc572c79b764f0d62c2b52bb63923ab7c5151ad696c00c0",
+        "reference_data": {
+
+        }
+      }
+    ]
+  }
+]
 ```
 
 ----
@@ -671,6 +719,8 @@ optional:
 
 ##### Returns
 
+- `Array of Object`
+
 ##### Example
 
 list all the available unspent outputs:
@@ -680,7 +730,21 @@ list all the available unspent outputs:
 curl -X POST list-unspent-outputs -d {}
 
 // Result
-[{"alias":"alice","output_id":"01c5d6da9136cb88f7d3ca3f258e0efb7dda07774dc728dbf477a14e6de9b7e0","asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000,"account_id":"086KQD75G0A02","program_index":5,"program":"cd027809a069766baa20ac8a4a9edff6e3bd3efe5ec6408d698b817702983b5554518709cdefe4094aa35151ad696c00c0","source_id":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","source_pos":0,"ref_data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a","change":false}]
+[
+  {
+    "alias": "alice",
+    "output_id": "01c5d6da9136cb88f7d3ca3f258e0efb7dda07774dc728dbf477a14e6de9b7e0",
+    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "amount": 624000000000,
+    "account_id": "086KQD75G0A02",
+    "program_index": 5,
+    "program": "cd027809a069766baa20ac8a4a9edff6e3bd3efe5ec6408d698b817702983b5554518709cdefe4094aa35151ad696c00c0",
+    "source_id": "fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be",
+    "source_pos": 0,
+    "ref_data": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+    "change": false
+  }
+]
 ```
 
 list the unspent output matching the output id:
@@ -690,8 +754,21 @@ list the unspent output matching the output id:
 curl -X POST list-unspent-outputs -d '{"id": "651739b8f94a4cdd45e44b19aa50baf6f8a6f3f3ef5d87a5a2442c9361712e4d"}'
 
 // Result
-[{"alias":"alice","output_id":"651739b8f94a4cdd45e44b19aa50baf6f8a6f3f3ef5d87a5a2442c9361712e4d","asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","amount":624000000000,"account_id":"0892BIVCG0A02","program_index":1,"program":"cd5aa069766baa20b9b465509c2c8032e71873871d50050cc572c79b764f0d62c2b52bb63923ab7c5151ad696c00c0","sou
-rce_id":"fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be","source_pos":0,"ref_data":"a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a","change":false}]
+[
+  {
+    "alias": "alice",
+    "output_id": "651739b8f94a4cdd45e44b19aa50baf6f8a6f3f3ef5d87a5a2442c9361712e4d",
+    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "amount": 624000000000,
+    "account_id": "0892BIVCG0A02",
+    "program_index": 1,
+    "program": "cd5aa069766baa20b9b465509c2c8032e71873871d50050cc572c79b764f0d62c2b52bb63923ab7c5151ad696c00c0",
+    "sou rce_id": "fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be",
+    "source_pos": 0,
+    "ref_data": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+    "change": false
+  }
+]
 ```
 
 ----
@@ -706,6 +783,8 @@ optional:
 
 ##### Returns
 
+- `Object of Object`
+
 ##### Example
 
 list all the available keys:
@@ -715,16 +794,53 @@ list all the available keys:
 curl -X POST list-assets -d {}
 
 // Result
-[{"AssetID":"11d06baec6bcb5275586695d989d60be0f5ce1449954d9ace5818646c1f6d019","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIPBZgCYvOLOoV6tC3Ea5U9imdesvbX/hUKQUOmn5WjXKUVGtaWwAwA==","InitialBlockHash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","ID":"086P0ESVG0A02","Type":"asset","XPubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"Quorum":1,"KeyIndex":1,"Tags":null,"RawDefinitionByte":"","DefinitionMap":null},{"AssetID":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","Alias":"gold1","VMVersion":1,"IssuanceProgram":"dmuqIOSw1rpB+JdP/2IFUK/56Rr3eJVw0S7OCe3vDgg5l
+[
+  {
+    "id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f861a7486c24c73589b8df",
+    "alias": "gold",
+    "vm_version": 1,
+    "issue_program": "766baa203fd2f566ebfcb9bb329d902f82ef93721acebe3697a7268ab2daf988c60772365151ad696c00c0",
+    "init_blockhash": "64eaa1cae4cf14f775251c5eb786376d2cf218e488dcea79826b9ce56d0a0000",
+    "xpubs": [
+      "87ee62ab20818bfb9fa66e62cfb3d0cc95b17ff92db7fd13f81774be656c1e618a3b66c8f832254f786d65f6ae91df2268b6acae228892cae340174399fa45b8"
+    ],
+    "quorum": 1,
+    "key_index": 1,
+    "definition": {
+
+    },
+    "tags": {
+
+    }
+  }
+]
 ```
 
-list the key matching the given id:
+list the asset matching the given id:
 
 ```js
 // Request
-curl -X POST list-assets -d '{"id": "245462f3cadfd18343f173415db7a5c76e438d09c8a307aca7b84697385d3190"}'
+curl -X POST list-assets -d '{"id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f861a7486c24c73589b8df"}'
 
 // Result
-[{"asset_id":"245462f3cadfd18343f173415db7a5c76e438d09c8a307aca7b84697385d3190","alias":"gold","vm_version":1,"issue_program":"766baa20e44c7fd7d120d107b1136c63bbb5a739bf6078c4be876043e675a2b5cd26d2e85151ad696c00c0","init_blockhash":"5745f2f3c6b5cf99e874e9d002c6d62fb8bc717461de1b95b6b6b69412010000","xpubs":["64960a7affe454fac9f4f4640a88817ff0a4dd7dd79fd8
-3f8ad2d70c5eaca57af96cda1f42b628d1bdc914f5d00e28cd21f11df9c5d65c40806e755d3c2ff7d7"],"quorum":1,"key_index":2}]
+[
+  {
+    "id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f861a7486c24c73589b8df",
+    "alias": "gold",
+    "vm_version": 1,
+    "issue_program": "766baa203fd2f566ebfcb9bb329d902f82ef93721acebe3697a7268ab2daf988c60772365151ad696c00c0",
+    "init_blockhash": "64eaa1cae4cf14f775251c5eb786376d2cf218e488dcea79826b9ce56d0a0000",
+    "xpubs": [
+      "87ee62ab20818bfb9fa66e62cfb3d0cc95b17ff92db7fd13f81774be656c1e618a3b66c8f832254f786d65f6ae91df2268b6acae228892cae340174399fa45b8"
+    ],
+    "quorum": 1,
+    "key_index": 1,
+    "definition": {
+
+    },
+    "tags": {
+
+    }
+  }
+]
 ```
