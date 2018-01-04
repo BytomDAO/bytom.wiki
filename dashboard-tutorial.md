@@ -1,0 +1,80 @@
+## Download
+
+Download [the latest release](https://github.com/Bytom/bytom/releases/tag/v0.3.0) according to your system:
+
+![download](http://upload-images.jianshu.io/upload_images/127313-1008ae62a5219782.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+## Initialize
+
+Open *terminal* for macOS and Linux users. If using windows, you could use *cmd* or *powershell*.
+
+enter the directory where the latest bytom application are downloaded, run the following command:
+
+```bash
+$ ./bytomd node --chain_id testnet
+```
+![bytomd init --chain_id testnet](http://upload-images.jianshu.io/upload_images/127313-0a5610cd630d46a4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+`--chain_id testnet` means to connect to the public testnet. If you use `--chain_id mainnet`, it would be standalone mode.
+
+##  Launch the node
+
+```bash
+$ ./bytomd node --wallet.enable --mining
+```
+
+![bytomd node --wallet.enable --mining](http://upload-images.jianshu.io/upload_images/127313-97693a07ac82c06c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+Then you could access the dashboard by visiting `http://localhost:9888` via your brower.
+
+## New key
+
+![new key](http://upload-images.jianshu.io/upload_images/127313-4f333e8e172b7be7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+Let's say, new a key naming `alice`:
+
+![key alias: alice](http://upload-images.jianshu.io/upload_images/127313-b0af950643a847bd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![alice](http://upload-images.jianshu.io/upload_images/127313-822c3ecff0a29938.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+## New account
+
+*Accounts* -> *New*, account alias
+
+![account alias: alice](http://upload-images.jianshu.io/upload_images/127313-d3e49eb21b053b81.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+Select the key for account:
+
+![choose the key for account alice](http://upload-images.jianshu.io/upload_images/127313-a62b4b964c4153d9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![created account alice](http://upload-images.jianshu.io/upload_images/127313-dd925471a390bf93.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+## New asset
+
+![asset alias](http://upload-images.jianshu.io/upload_images/127313-2d87c9bf7dd66092.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![choose key for asset gold](http://upload-images.jianshu.io/upload_images/127313-7d14d6eb052fc909.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![created asset gold](http://upload-images.jianshu.io/upload_images/127313-f054c81879f857d9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+## Send Transaction
+
+### Transfer BTM
+
+Before sending a transaction, ensure you have enough balances:
+
+- every transaction needs to consume 20,000,000 BTM gas.
+
+![balances](http://upload-images.jianshu.io/upload_images/127313-e7f0c07680c19a1a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![new transaction](http://upload-images.jianshu.io/upload_images/127313-f3c766ff82f633c5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![spend from account](http://upload-images.jianshu.io/upload_images/127313-41187e1ad4b18fe5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![spend from account: BTM gas](http://upload-images.jianshu.io/upload_images/127313-b806fad17294d557.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![spend from account: alice, btm, 100000000](http://upload-images.jianshu.io/upload_images/127313-e5b9a766e3dc7551.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![control with account: bob, btm, 100000000](http://upload-images.jianshu.io/upload_images/127313-bf9428b1e2c2ec2d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+![check out the balances](http://upload-images.jianshu.io/upload_images/127313-4993027a878eece0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
