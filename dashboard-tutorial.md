@@ -90,7 +90,7 @@ Sender(*alice*) pays the BTM as transaction fee:
 
 ![spend from account: BTM gas](http://upload-images.jianshu.io/upload_images/127313-b806fad17294d557.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
-Sende(*alice*) wants transfer 100000000 to receiver:
+Sender(*alice*) wants transfer 100000000 BTM to receiver:
 
 ![spend from account: alice, btm, 100000000](http://upload-images.jianshu.io/upload_images/127313-e5b9a766e3dc7551.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
@@ -101,3 +101,9 @@ Configure receiver(*bob*) accordingly:
 Now, bob should have 100000000 BTM.
 
 ![check out the balances](http://upload-images.jianshu.io/upload_images/127313-4993027a878eece0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+### Issue and Spend Other Assets
+
+Aside from transferring BTM, which is a native asset in the system, you can issue some new assets in Bytom, e.g., gold. Whether issuing or spending an asset, you have to build a transaction to complete, which is similar to the above instruction.
+
+ 
