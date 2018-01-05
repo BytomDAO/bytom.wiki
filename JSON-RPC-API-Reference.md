@@ -25,6 +25,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-account`](#create-account)
 * [`update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
+* [`create-account-address`](#create-account-address)
 * [`create-access-token`](#create-access-token)
 * [`create-asset`](#create-asset)
 * [`update-asset-tags`](#update-asset-tags)
@@ -250,7 +251,26 @@ list all the available accounts:
 curl -X POST list-accounts -d {}
 
 // Result
-[{"alias":"alice","id":"086KQD75G0A02","quorum":1,"key_index":1,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]},{"alias":"bob","id":"086KQO67G0A04","quorum":1,"key_index":2,"xpubs":["180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"]}]
+[
+  {
+    "alias": "alice",
+    "id": "086KQD75G0A02",
+    "quorum": 1,
+    "key_index": 1,
+    "xpubs": [
+      "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
+    ]
+  },
+  {
+    "alias": "bob",
+    "id": "086KQO67G0A04",
+    "quorum": 1,
+    "key_index": 2,
+    "xpubs": [
+      "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
+    ]
+  }
+]
 ```
 
 list the account matching the given id:
@@ -260,7 +280,17 @@ list the account matching the given id:
 curl -X POST list-accounts -d '{"id": "0892BIVCG0A02"}'
 
 // Result
-[{"alias":"alice","id":"0892BIVCG0A02","quorum":1,"key_index":1,"xpubs":["64960a7affe454fac9f4f4640a88817ff0a4dd7dd79fd83f8ad2d70c5eaca57af96cda1f42b628d1bdc914f5d00e28cd21f11df9c5d65c40806e755d3c2ff7d7"]}]
+[
+  {
+    "alias": "alice",
+    "id": "0892BIVCG0A02",
+    "quorum": 1,
+    "key_index": 1,
+    "xpubs": [
+      "64960a7affe454fac9f4f4640a88817ff0a4dd7dd79fd83f8ad2d70c5eaca57af96cda1f42b628d1bdc914f5d00e28cd21f11df9c5d65c40806e755d3c2ff7d7"
+    ]
+  }
+]
 ```
 
 ----
@@ -323,6 +353,42 @@ curl -X POST create-account-receiver -d '{"account_info":"bob","expires_at":"000
 
 ----
 
+#### `create-account-address`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *account_info*, ID or alias of account.
+
+optional:
+
+- `String` - *expires_at*.
+
+##### Returns
+
+`Object`:
+
+- `String` - *control_program*.
+- `String` - *address*.
+- `String` - *expires_at*.
+
+##### Example
+
+```js
+//Request
+curl -X POST create-account-address -d '{"account_info":"bob","expires_at":"0001-01-01T00:00:00Z"}'
+
+// Result
+{
+  "control_program":"76ab147552f41b234a311bd219dae9f6e456faace4912088ae7cac",
+  "address":"bm1qw4f0gxerfgc3h5semt5ldezkl2kwfyfqle79m7",
+  "expires_at":"2018-02-04T14:23:20.233839+08:00"}
+}
+```
+
+----
+
 #### `create-access-token`
 
 ##### Parameters
@@ -357,17 +423,59 @@ curl -X POST create-access-token -d '{"id":"token1"}'
 
 ##### Parameters
 
+`Object`:
+
+- `Array of String` - *root_xpubs*, pubkey array.
+- `String` - *alias*, name of the account.
+- `Integer` - *quorum*, the default value is `1`, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+
+Optional:
+
+- `String` - *tags*.
+- `String` - *definition*.
+- `String` - *access_token* if optional when creating account locally. However, if you want to create account remotely, it's indispensable.
+
 ##### Returns
+
+`Object`:
+
+- `String` - *id*, account id.
+- `String` - *alias*.
+- `String` - *issue_program*.
+- `Array of Object` - *keys*.
+- `String` - *definition*.
+- `Integer` - *quorom*.
+- `Object` - *tags*.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST create-asset -d '{"alias":"gold","root_xpubs":["48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88"],"quorum":1,"definition":null,"tags":null,"access_token":""}'
+curl -X POST create-asset -d '{"alias": "test-asset1", "root_xpubs": ["f6a16704f745a168642712060e6c5a69866147e21ec2447ae628f87d756bb68cc9b91405ad0a95f004090e864fde472f62ba97053ea109837bc89d63a64040d5"], "quorum":1, "access_token": ""}'
 
 // Result
-{"id":"71241722f62d0d1cf33c9ace66a5883b4c07cf6177f4b10487d561b5abbae518","alias":"gold2","issuance_program":"766baa20e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b1525151ad696c00c0","keys":[{"root_xpub":"48139997409777f0e2d97f38cd4a6e81a5f81ea50c46cbb395d0dfd41ecc6855153fe28a0d1b379c1cda9f8b4f6f4fe4bec7f73ad2b18af63c0674ef62dfdf88","asset
-_pubkey":"e4b0d6ba41f8974fff620550aff9e91af7789570d12ece09edef0e083995b152f0b6b3707fc2dfb1d39507f96c1b669d19211caf02b4e89ef81676086265e963","asset_derivation_path":["000200000000000000"]}],"quorum":1,"definition":{},"tags":{}}
+{
+  "id": "3c1cf4c9436e3f942cb2f1d70a584f1c61df3697698dacccdc89e46f46a003d0",
+  "alias": "test-asset1",
+  "issuance_program": "766baa209683b893483c0a5a317bf9868a8e2a09691f8aa8c1f3e2a7bb62b157e76712e05151ad696c00c0",
+  "keys": [
+    {
+      "root_xpub": "f6a16704f745a168642712060e6c5a69866147e21ec2447ae628f87d756bb68cc9b91405ad0a95f004090e864fde472f62ba97053ea109837bc89d63a64040d5",
+      "asset_pubkey": "9683b893483c0a5a317bf9868a8e2a09691f8aa8c1f3e2a7bb62b157e76712e012bd443fa7d56a0627df0a29dffcdc52641672a0f5cba54d104ad76ebeb8dfc3",
+      "asset_derivation_path": [
+        "000200000000000000"
+      ]
+    }
+  ],
+  "quorum": 1,
+  "definition": {
+
+  },
+  "tags": {
+
+  }
+}
+}
 ```
 
 ----
