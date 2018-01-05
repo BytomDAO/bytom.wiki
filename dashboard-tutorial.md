@@ -11,7 +11,7 @@ Open *terminal* for macOS and Linux users. If using windows, you could use *cmd*
 enter the directory where the latest bytom application are downloaded, run the following command:
 
 ```bash
-$ ./bytomd node --chain_id testnet
+$ ./bytomd init --chain_id testnet
 ```
 ![bytomd init --chain_id testnet](http://upload-images.jianshu.io/upload_images/127313-0a5610cd630d46a4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
