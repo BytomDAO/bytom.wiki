@@ -381,7 +381,7 @@ Result:
 {
   "control_program":"76ab147552f41b234a311bd219dae9f6e456faace4912088ae7cac",
   "address":"bm1qw4f0gxerfgc3h5semt5ldezkl2kwfyfqle79m7",
-  "expires_at":"2018-02-04T14:23:20.233839+08:00"}
+  "expires_at":"2018-02-04T14:23:20.233839+08:00"
 }
 ```
 
