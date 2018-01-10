@@ -361,10 +361,6 @@ curl -X POST create-account-receiver -d '{"account_info":"bob","expires_at":"000
 
 - `String` - *account_info*, ID or alias of account.
 
-optional:
-
-- `String` - *expires_at*.
-
 ##### Returns
 
 `Object`:
@@ -375,11 +371,13 @@ optional:
 
 ##### Example
 
-```js
+```shell
 //Request
-curl -X POST create-account-address -d '{"account_info":"bob","expires_at":"0001-01-01T00:00:00Z"}'
+curl -X POST create-account-address -d '{"account_info":"bob"}'
+```
 
 // Result
+```javascript
 {
   "control_program":"76ab147552f41b234a311bd219dae9f6e456faace4912088ae7cac",
   "address":"bm1qw4f0gxerfgc3h5semt5ldezkl2kwfyfqle79m7",
