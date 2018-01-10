@@ -327,10 +327,6 @@ curl -X POST update-account-tags -d '{"account_info":"bob", "tags":{"xlc":"test2
 
 - `String` - *account_info*, ID or alias of account.
 
-optional:
-
-- `String` - *expires_at*.
-
 ##### Returns
 
 `Object`:
@@ -340,11 +336,12 @@ optional:
 
 ##### Example
 
-```js
 //Request
-curl -X POST create-account-receiver -d '{"account_info":"bob","expires_at":"0001-01-01T00:00:00Z"}'
-
+```bash
+curl -X POST create-account-receiver -d '{"account_info":"bob"}'
+```
 // Result
+```json
 {
   "control_program": "766baa205e8aed31ff62d09b4eb3ba254595c8ff5e22b258801a95a14b85891a59591cf65151ad696c00c0",
   "expires_at": "2018-02-01T14:06:03.456014+08:00"
