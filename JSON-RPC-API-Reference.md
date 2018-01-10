@@ -372,12 +372,12 @@ curl -X POST create-account-receiver -d '{"account_info":"bob","expires_at":"000
 ##### Example
 
 Request:
-```shell
+```bash
 curl -X POST create-account-address -d '{"account_info":"bob"}'
 ```
 
 Result:
-```javascript
+```json
 {
   "control_program":"76ab147552f41b234a311bd219dae9f6e456faace4912088ae7cac",
   "address":"bm1qw4f0gxerfgc3h5semt5ldezkl2kwfyfqle79m7",
