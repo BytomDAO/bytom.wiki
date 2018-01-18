@@ -7,7 +7,7 @@
 - [FAQ in Testnet testing // 产品测试中的常见问题](https://github.com/Bytom/bytom/wiki/FAQ-in-Testnet-testing-(%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E4%B8%AD%E7%9A%84%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98))
 
 ## Join us:
-####  1) If you are an English speaker and want to ask some questions about Bytom, you can join in our [official Slack](https://join.slack.com/t/bytom-official/shared_invite/enQtMjQxNzY2MzI5OTc0LWY1MWMxZjlkYjViNjNiNjhkYzBlN2U5MGY0NGUwMGJhNjdkNzg3NjQwODY3OTdhMDhmMTNiNGJkY2EwZmJkODA) channel [#develop](https://bytom-official.slack.com/messages/C898GHSK1)
+####  1) If you are an English speaker and want to ask some questions about Bytom, you can join in our [official Discord](https://discord.gg/wNy6edY) channel [#develop](https://discord.gg/zukpkkX)
 
 
 #### 2) If you are a Chinese blockchain developer, welcome to join in our WeChat group for Testnet testing:
