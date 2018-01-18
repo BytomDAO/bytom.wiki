@@ -12,5 +12,5 @@
 
 #### 2) If you are a Chinese blockchain developer, welcome to join in our WeChat group for Testnet testing:
 欢迎中国区块链开发者加入Bytom开发者社区！
-微信添加：_<u>xx398427780</u>_
+微信添加：_<u>honhosing</u>_
 ***
