@@ -774,6 +774,7 @@ curl -X POST list-balances -d {}
 optional:
 
 - `String` - *id*, id of transaction.
+- `Bool`   - *detail* , flag of required transactions data ,default false (only return transaction summary) 
 
 ##### Returns
 
@@ -792,46 +793,53 @@ list the transaction matching the given id:
 
 ```js
 // Request
-curl -X POST list-transactions -d '{"id": "b3d6a917604d58d84957ca088931ba628df42b90fa68f616460521ebf42424af"}'
+curl -X POST list-transactions -d '{"id": "31b33cefeac572a2c2a6ae233fc1f1cbb6c5c4ed1cb569909a97286d30824a5a","detail":true}'
 
 // Result
-[
-  {
-    "id": "b3d6a917604d58d84957ca088931ba628df42b90fa68f616460521ebf42424af",
-    "timestamp": "2017-12-28T01:29:16.915Z",
-    "block_id": "cff662938c8a1ecfca3dc5ed397fdbf7e62b77a01ff6af223472263a6a050000",
-    "block_height": 4,
-    "position": 0,
-    "block_transactions_count": 1,
-    "reference_data": {
-
-    },
-    "inputs": [
-
-    ],
-    "outputs": [
-      {
-        "type": "control",
-        "id": "651739b8f94a4cdd45e44b19aa50baf6f8a6f3 f3ef5d87a5a2442c9361712e4d",
-        "position": 0,
-        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "asset_definition": {
-
-        },
-        "asset_tags": {
-
-        },
-        "amount": 624000000000,
-        "account_id": "0892BIVCG0A02",
-        "account_alias": "alice",
-        "control_program": "cd5aa069766baa20b9b465509c2c8032e71873871d50050cc572c79b764f0d62c2b52bb63923ab7c5151ad696c00c0",
-        "reference_data": {
-
+{
+    "status": "success",
+    "data": [
+        {
+            "id": "31b33cefeac572a2c2a6ae233fc1f1cbb6c5c4ed1cb569909a97286d30824a5a",
+            "timestamp": "2018-01-22T07:36:46.08Z",
+            "block_id": "2741033a9e1c00f74b02f6d9b90bd9f8d4a694e787326bbad2a3ca57cd030000",
+            "block_height": 397,
+            "position": 0,
+            "block_transactions_count": 1,
+            "reference_data": {},
+            "inputs": [
+                {
+                    "type": "coinbase",
+                    "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
+                    "asset_definition": {},
+                    "amount": 0,
+                    "reference_data": {},
+                    "arbitrary": "c68d"
+                }
+            ],
+            "outputs": [
+                {
+                    "type": "control",
+                    "id": "991b5e689cc2ab20945018623fadbd3e6a3979cccc567f4dee76d4317694a960",
+                    "position": 0,
+                    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+                    "asset_alias": "btm",
+                    "asset_definition": {
+                        "decimals": 8,
+                        "description": "Bytom Official Issue",
+                        "name": "btm",
+                        "symbol": "btm"
+                    },
+                    "amount": 624000000000,
+                    "account_id": "095S8HFP00A02",
+                    "account_alias": "alice",
+                    "control_program": "00142936749173328eb71e1b98ac6b4240fbcfd3e056",
+                    "reference_data": {}
+                }
+            ]
         }
-      }
     ]
-  }
-]
+}
 ```
 
 ----
