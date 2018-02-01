@@ -1014,7 +1014,7 @@ optional:
 
 ##### Returns
 - null
-** legacy.BlockHeader **
+##### legacy.BlockHeader
 ```go
 // BlockHeader describes necessary data of the block.
 type BlockHeader struct {
