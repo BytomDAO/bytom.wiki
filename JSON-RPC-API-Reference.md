@@ -985,8 +985,6 @@ curl -X POST list-assets -d '{"id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f
 
 ##### Parameters
 
-optional:
-
 - null
 
 ##### Returns
@@ -1007,8 +1005,6 @@ curl -X POST get-work -d '{}'
 #### `submit-work`
 
 ##### Parameters
-
-optional:
 
 - `header` - `legacy.BlockHeader`
 
