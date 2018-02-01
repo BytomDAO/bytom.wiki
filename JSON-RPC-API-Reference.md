@@ -40,6 +40,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-transactions`](#list-transactions)
 * [`list-unspent-outputs`](#list-unspent-outputs)
 * [`list-assets`](#list-assets)
+* [`get-work`](#get-work)
+* [`submit-work`](#submit-work)
 
 ----
 
