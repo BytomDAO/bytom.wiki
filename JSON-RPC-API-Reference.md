@@ -1014,3 +1014,30 @@ optional:
 
 ##### Returns
 - null
+** legacy.BlockHeader **
+```go
+// BlockHeader describes necessary data of the block.
+type BlockHeader struct {
+    // Version of the block.
+    Version uint64
+
+    // Height of the block in the block chain.
+    // Initial block has height 1.
+    Height uint64
+
+    // Hash of the previous block in the block chain.
+    PreviousBlockHash bc.Hash
+
+    Seed bc.Hash
+
+    // Time of the block in seconds.
+    Timestamp uint64
+
+    TransactionStatus bc.TransactionStatus
+
+    BlockCommitment
+
+    Nonce uint64
+    Bits  uint64
+}
+```
