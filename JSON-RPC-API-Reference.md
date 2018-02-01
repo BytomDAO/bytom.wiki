@@ -981,7 +981,23 @@ curl -X POST list-assets -d '{"id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f
   }
 ]
 ```
+#### `get-work`
 
+##### Parameters
+
+optional:
+
+- null
+
+##### Returns
+
+- `WorkResp`
+```go
+type WorkResp struct {
+    Header legacy.BlockHeader
+}
+```
+##### Example
 ```js
 // Request
 curl -X POST get-work -d '{}'
