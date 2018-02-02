@@ -1,4 +1,4 @@
-## JSON-RPC Endpoint
+## API Endpoint
 
 Default JSON-RPC endpoints:
 
@@ -15,7 +15,7 @@ A complete request example via `curl`:
 curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password": "123456"}'
 ```
 
-## JSON-RPC methods
+## API methods
 
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
