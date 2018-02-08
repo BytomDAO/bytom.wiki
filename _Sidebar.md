@@ -1,4 +1,4 @@
-[[home]]
+[[Home]]
 
 [[API-Reference]]
 
