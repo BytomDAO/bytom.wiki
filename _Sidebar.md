@@ -1,6 +1,3 @@
-[[[https://avatars0.githubusercontent.com/u/28505705?s=200&v=4|alt=space-vim home]]](Home)
---
-
 [[home]]
 
 [[API-Reference]]
