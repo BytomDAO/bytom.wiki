@@ -1,14 +1,8 @@
-# Welcome to the Bytom wiki!
+# Bytom
 
-## Content:
+Bytom is software designed to operate and connect to highly scalable blockchain networks confirming to the Bytom Blockchain Protocol, which allows partipicants to define, issue and transfer digitial assets on a multi-asset shared ledger.
 
-- [Home (首页)](https://github.com/Bytom/bytom/wiki)
-- [Common Commands of Bytom (Bytom的常用操作) ](https://github.com/Bytom/bytom/wiki/Common-Commands-of-Bytom-(bytom%E7%9A%84%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C))
-- [API Reference (API 参考手册)](https://github.com/Bytom/bytom/wiki/API-Reference)
-- [How to create account for assets/ordinary (资产账户和普通账户的创建步骤) ](https://github.com/Bytom/bytom/wiki/%E8%B5%84%E4%BA%A7%E8%B4%A6%E6%88%B7%E5%92%8C%E6%99%AE%E9%80%9A%E8%B4%A6%E6%88%B7%E7%9A%84%E5%88%9B%E5%BB%BA%E6%AD%A5%E9%AA%A4)
-- [FAQ in Testnet testing (产品测试中的常见问题)](https://github.com/Bytom/bytom/wiki/FAQ-in-Testnet-testing-(%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E4%B8%AD%E7%9A%84%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98))
-
-## Join us
+### Join us
 
 1. If you are an English speaker and want to ask some questions about Bytom, you can join in our [official Discord](https://discord.gg/wNy6edY) channel [#develop](https://discord.gg/zukpkkX).
 
