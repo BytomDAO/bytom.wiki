@@ -1,4 +1,5 @@
-[[Home]]
+[Bytom](https://github.com/Bytom/bytom/wiki)
+============================================
 
 [[API-Reference]]
 
