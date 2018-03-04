@@ -20,7 +20,7 @@ $ ./bytomd init --chain_id testnet
 ##  Launch the node
 
 ```bash
-$ ./bytomd node --wallet.enable --mining
+$ ./bytomd node --mining
 ```
 
 ![bytomd node --wallet.enable --mining](http://upload-images.jianshu.io/upload_images/127313-97693a07ac82c06c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
