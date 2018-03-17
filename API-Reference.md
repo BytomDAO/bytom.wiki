@@ -1196,8 +1196,12 @@ curl -X POST list-assets -d '{"id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f
 #### `get-block`
 
 ##### Parameters
-
 block_height | block_hash
+
+optional:
+
+- `String` - *block_hash*, hash of block.
+- `int`    - *block_height*, height of block.
 
 ##### Example
 
