@@ -840,6 +840,16 @@ curl -X POST list-balances -d {}
 
 ##### Parameters
 
+- `String` - *base_transaction*, base data for the transaction.
+- `Integer` - *ttl*, integer of the time to live in seconds.
+- `Arrary of Object` - *actions*:
+  - `Object`:
+    - `String` - *account_id* | *account_alias*, alias or ID of account.
+    - `String` - *asset_id* | *asset_alias*, alias or ID of asset.
+    - `Integer` - *amount*, the specified asset of the amount sent with this transaction.
+    - `String`- *type*, type of transaction, valid types: 'issue', 'spend'.
+    - `String` - *address* | *receiver*, address or program of receiver.
+
 ##### Returns
 
 `Array of Object`
