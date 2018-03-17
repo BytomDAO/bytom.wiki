@@ -346,6 +346,7 @@ curl -X POST list-addresses -d {}
     "address": [
         "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55",
         "bm1qfkf3tyc95m0axv2mfnjsnu7l0h5tyfnpgpud4lsz5m0xkqmhgy9sd4x24h"
+    ]
   }
 ]
 ```
