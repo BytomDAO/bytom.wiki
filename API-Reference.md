@@ -61,7 +61,7 @@ curl -X POST block-height
 // Result
 {
     "block_height": 519
-  }
+}
 ```
 
 ----
