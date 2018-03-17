@@ -992,7 +992,6 @@ curl -X POST get-transaction -d {"tx_id":"277aa67c2f9b1d340c0be53e81952706a444e1
 {
   "block_height": 30,
   "block_hash": "0693cb1408d38e2df5a5e1302a51218a7f58b790367f610b028b7a0a931909f3",
-  "block_transactions_count": 2,
   "tx_id": "277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e",
   "inputs": [
     {
