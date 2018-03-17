@@ -391,14 +391,15 @@ curl -X POST update-account-tags -d '{"account_info":"bob", "tags":{"xlc":"test2
 
 `Object`:
 
-- `String` - *control_program*.
-- `String` - *address*.
+- `String` - *account_id*.
+OR
+- `String` - *account_alias*.
 
 ##### Example
 
 //Request
 ```bash
-curl -X POST create-account-receiver -d '{"account_info":"bob"}'
+curl -X POST create-account-receiver -d '{"account_id":"0BDQARM800A04", "account_alias": "bob"}'
 ```
 // Result
 ```json
