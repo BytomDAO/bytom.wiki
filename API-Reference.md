@@ -385,7 +385,7 @@ curl -X POST update-account-tags -d '{"account_info":"bob", "tags":{"xlc":"test2
 
 `Object`:
 
-- `String` - *account_id* or *account_alias*
+- `String` - *account_id* | *account_alias*
 
 ##### Returns
 
