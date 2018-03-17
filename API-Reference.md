@@ -1104,6 +1104,7 @@ type BlockHeader struct {
 #### `validate-address`
 
 ##### Parameters
+- `address` - `string`
 
 ##### Example
 
