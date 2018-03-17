@@ -60,7 +60,7 @@ curl -X POST get-block-count
 
 // Result
 {
-    "block_height": 519
+    "block_count": 519
 }
 ```
 
