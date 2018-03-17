@@ -39,6 +39,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
     * [`$sign-submit-transaction`](#sign-submit-transaction-1)
     * [`$address`](#address)
 * [`list-balances`](#list-balances)
+* [`get-transaction`](#get-transaction)
 * [`$list-transactions`](#list-transactions)
 * [`$list-unspent-outputs`](#list-unspent-outputs)
 * [`$list-assets`](#list-assets)
