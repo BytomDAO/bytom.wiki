@@ -32,12 +32,6 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`$update-asset-tags`](#update-asset-tags)
 * [`$list-accounts`](#list-accounts)
 * [`list-addresses`](#list-addresses)
-* [`$build-transaction`](#build-transaction)
-    * [`$issue`](#issue)
-    * [`$sign-submit-transaction`](#sign-submit-transaction)
-    * [`$spend`](#spend)
-    * [`$sign-submit-transaction`](#sign-submit-transaction-1)
-    * [`$address`](#address)
 * [`list-balances`](#list-balances)
 * [`build-transaction`](#build-transaction)
 * [`sign-transaction`](#sign-transaction)
@@ -561,14 +555,6 @@ curl -X POST update-asset-tags -d '{"asset_info":"gold", "tags":{"xlc":"test2"}}
 ```
 
 ----
-
-#### `build-transaction`
-
-There are two kinds of transactions, i.e., `issue` and `spend`. Every transaction requires two steps to complete:
-
-1. `build-transaction`, either issue or spend.
-2. `sign-submit-transaction`.
-
 ##### `issue`
 
 1. `build-transaction` with `-t issue`.
