@@ -754,16 +754,20 @@ curl -X POST list-balances -d {}
 
 // Result
 [
-  {
-    "account_id": "086KQD75G0A02",
-    "alias": "alice",
-    "balances": [
-      {
-        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "amount": 87984000000000
-      }
-    ]
-  }
+    {
+      "account_alias": "default",
+      "account_id": "0BDQ9AP100A02",
+      "amount": 35508000000000,
+      "asset_alias": "btm",
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "account_alias": "alice",
+      "account_id": "0BDQARM800A04",
+      "amount": 60000000000,
+      "asset_alias": "btm",
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
 ]
 ```
 
