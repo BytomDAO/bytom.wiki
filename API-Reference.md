@@ -31,6 +31,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`$create-asset`](#create-asset)
 * [`$update-asset-tags`](#update-asset-tags)
 * [`$list-accounts`](#list-accounts)
+* [`list-addresses`](#list-addresses)
 * [`$build-transaction`](#build-transaction)
     * [`$issue`](#issue)
     * [`$sign-submit-transaction`](#sign-submit-transaction)
@@ -312,6 +313,41 @@ curl -X POST list-accounts -d '{"id": "0892BIVCG0A02"}'
     "xpubs": [
       "64960a7affe454fac9f4f4640a88817ff0a4dd7dd79fd83f8ad2d70c5eaca57af96cda1f42b628d1bdc914f5d00e28cd21f11df9c5d65c40806e755d3c2ff7d7"
     ]
+  }
+]
+```
+
+----
+
+#### `list-addresses`
+
+##### Parameters
+
+optional:
+
+none
+
+##### Returns
+
+`Array of Object`.
+
+##### Example
+
+list all the list-addresses:
+
+```js
+// Request
+curl -X POST list-addresses -d {}
+
+// Result
+[
+  {
+    "account_id": "086KQD75G0A02",
+    "address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"
+  },
+  {
+    "account_id": "086KQO67G0A04",
+    "address": "bm1qfkf3tyc95m0axv2mfnjsnu7l0h5tyfnpgpud4lsz5m0xkqmhgy9sd4x24h"
   }
 ]
 ```
