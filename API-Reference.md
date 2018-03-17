@@ -836,7 +836,16 @@ curl -X POST list-balances -d {}
 
 ##### Parameters
 
+`Object`:
+
+- `String` - *txhash*, hash of the transaction.
+
 ##### Returns
+
+`Object`:
+
+- `String` - *alias*, name of the key.
+- `String` - *password*, currently, it is unchangable, the default password is 123456.
 
 `Array of Object`
 
