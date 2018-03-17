@@ -831,6 +831,72 @@ curl -X POST list-balances -d {}
 
 ----
 
+#### `get-transaction`
+
+##### Parameters
+
+##### Returns
+
+`Array of Object`
+
+##### Example
+
+```js
+// Request
+curl -X POST get-transaction -d {"tx_hash":"277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e"}
+
+// Result
+{
+  "block_height": 30,
+  "block_id": "0693cb1408d38e2df5a5e1302a51218a7f58b790367f610b028b7a0a931909f3",
+  "block_transactions_count": 2,
+  "id": "277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e",
+  "inputs": [
+    {
+      "account_alias": "default",
+      "account_id": "0BF1J9LCG0A02",
+      "amount": 624000000000,
+      "asset_alias": "btm",
+      "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "spent_output_id": "2072edd06054d7cd27b2f120d0b1a21d4cc3f8077dc5f495ece0fea833ad09d7",
+      "type": "spend"
+    }
+  ],
+  "outputs": [
+    {
+      "account_alias": "default",
+      "account_id": "0BF1J9LCG0A02",
+      "amount": 563980000000,
+      "asset_alias": "btm",
+      "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "0014e9d07f9fe967a962596e44ee6504fb08df45c3c4",
+      "id": "be671f65247dfdc0a71f38e90017eca00759f1b3940905ef4415522f31917911",
+      "position": 0,
+      "type": "control"
+    },
+    {
+      "account_alias": "alice",
+      "account_id": "0BF1JGC9G0A04",
+      "amount": 60000000000,
+      "asset_alias": "btm",
+      "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "0014bfdaf76c1b853ce435ee7454acfbef873d487523",
+      "id": "63bcfec365913ef980ab95ad2bef5eba9bd8637723af138a695b5e9a0a5a571e",
+      "position": 1,
+      "type": "control"
+    }
+  ],
+  "position": 1,
+  "status_fail": false,
+  "timestamp": "2018-03-17T06:19:48Z"
+}
+```
+
+----
+
 #### `list-transactions`
 
 ##### Parameters
