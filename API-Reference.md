@@ -25,7 +25,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`$import-private-key`](#import-private-key)
 * [`$create-account`](#create-account)
 * [`$update-account-tags`](#update-account-tags)
-* [`$create-account-receiver`](#create-account-receiver)
+* [`create-account-receiver`](#create-account-receiver)
 * [`$create-account-address`](#create-account-address)
 * [`$create-access-token`](#create-access-token)
 * [`$create-asset`](#create-asset)
@@ -355,7 +355,7 @@ curl -X POST update-account-tags -d '{"account_info":"bob", "tags":{"xlc":"test2
 `Object`:
 
 - `String` - *control_program*.
-- `String` - *expires_at*.
+- `String` - *address*.
 
 ##### Example
 
@@ -366,8 +366,8 @@ curl -X POST create-account-receiver -d '{"account_info":"bob"}'
 // Result
 ```json
 {
-  "control_program": "766baa205e8aed31ff62d09b4eb3ba254595c8ff5e22b258801a95a14b85891a59591cf65151ad696c00c0",
-  "expires_at": "2018-02-01T14:06:03.456014+08:00"
+    "address": "bm1q5u8u4eldhjf3lvnkmyl78jj8a75neuryzlknk0",
+    "control_program": "0014a70fcae7edbc931fb276d93fe3ca47efa93cf064"
 }
 ```
 
