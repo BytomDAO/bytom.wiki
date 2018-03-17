@@ -37,7 +37,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
     * [`$spend`](#spend)
     * [`$sign-submit-transaction`](#sign-submit-transaction-1)
     * [`$address`](#address)
-* [`get-balance`](#get-balance)
+* [`list-balances`](#list-balances)
 * [`$list-transactions`](#list-transactions)
 * [`$list-unspent-outputs`](#list-unspent-outputs)
 * [`$list-assets`](#list-assets)
@@ -759,7 +759,7 @@ curl -X POST sign-submit-transaction -d '{"auth":"123", "transaction":{"raw_tran
 
 ----
 
-#### `get-balance`
+#### `list-balances`
 
 ##### Parameters
 
@@ -771,7 +771,7 @@ curl -X POST sign-submit-transaction -d '{"auth":"123", "transaction":{"raw_tran
 
 ```js
 // Request
-curl -X POST get-balance -d {}
+curl -X POST list-balances -d {}
 
 // Result
 [
