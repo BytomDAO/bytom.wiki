@@ -44,6 +44,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`$list-assets`](#list-assets)
 * [`$get-work`](#get-work)
 * [`$submit-work`](#submit-work)
+* [`$validate-address`](#validate-address)
 
 ----
 
@@ -1096,5 +1097,25 @@ type BlockHeader struct {
 
     Nonce uint64
     Bits  uint64
+}
+```
+
+----
+#### `validate-address`
+
+##### Parameters
+
+##### Example
+
+list all the list-addresses:
+
+```js
+// Request
+curl -X POST validate-address -d {"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"}
+
+// Result
+{
+   "vaild": true,
+   "is_local": true,
 }
 ```
