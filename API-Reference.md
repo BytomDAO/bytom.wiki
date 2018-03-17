@@ -46,6 +46,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`$list-transactions`](#list-transactions)
 * [`$list-unspent-outputs`](#list-unspent-outputs)
 * [`$list-assets`](#list-assets)
+* [`get-block`](#get-block)
 * [`$get-work`](#get-work)
 * [`$submit-work`](#submit-work)
 * [`validate-address`](#validate-address)
@@ -1190,6 +1191,50 @@ curl -X POST list-assets -d '{"id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f
   }
 ]
 ```
+
+----
+#### `get-block`
+
+##### Parameters
+
+block_height | block_hash
+
+##### Example
+
+get-block:
+
+```js
+// Request
+curl -X POST get-block -d {"block_height": 43, "block_hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9"}
+
+// Result
+{  
+  "hash":"886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9",
+  "size":23432,
+  "version":1,
+  "height":43,
+  "previous_block_hash":"9e6291970cb44dd94008c79bcaf9d86f18b4b49ba5b2a04781db7199ed3b9e4e",
+  "timestamp":1516788453,
+  "transaction_merkle_root":"81756fdab39a17163b0ce582ee4ee256fb4d1e156c692b997d608a42ecb38d47",
+  "transaction_status_hash":"53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
+  "nonce":4532453,
+  "bits":2305843009222082559,
+  "Transactions":[  
+    {  
+      "version":1,
+      "size":2342,
+      "common_fields_suffix":"ab896cb7a2b7c44f5c",
+      "common_witness_suffix":"d9917ab7c44b896cb7a2b7c4bb0784f5c",
+      "time_range":1526788453,
+      "inputs":[  
+      ],
+      "outputs":[ 
+      ]
+    }
+  ]
+}
+```
+
 #### `get-work`
 
 ##### Parameters
