@@ -1283,6 +1283,7 @@ curl -X POST get-block -d {"block_height": 43, "block_hash": "886a8e85b275e7d65b
   "transaction_status_hash":"53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
   "nonce":4532453,
   "bits":2305843009222082559,
+  "difficulty": "57896037716911750921221705069588091649609539881711309849342236841432341020672",
   "Transactions":[  
     {  
       "version":1,
