@@ -44,7 +44,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`$list-assets`](#list-assets)
 * [`$get-work`](#get-work)
 * [`$submit-work`](#submit-work)
-* [`$validate-address`](#validate-address)
+* [`validate-address`](#validate-address)
 
 ----
 
