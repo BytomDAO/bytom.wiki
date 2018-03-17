@@ -838,14 +838,19 @@ curl -X POST list-balances -d {}
 
 `Object`:
 
-- `String` - *txhash*, hash of the transaction.
+- `String` - *txid*, transaction id, hash of transaction.
 
 ##### Returns
 
 `Object`:
 
-- `String` - *alias*, name of the key.
-- `String` - *password*, currently, it is unchangable, the default password is 123456.
+- `Integer` - *block_height*, block height where this transaction was in.
+- `String` - *block_id*, hash of the block where this transaction was in.
+- `String` - *block_transactions_count*, transaction count where this transaction was in the block.
+- `String` - *id*, transaction id, hash of the transaction.
+- `Integer` - *position*, position of the transaction in the block.
+- `Boolean` - *status_fail*, whether the state of the request has failed.
+- `String` - *timestamp*, the unix timestamp for when the requst was responsed.
 
 `Array of Object`
 
@@ -853,7 +858,7 @@ curl -X POST list-balances -d {}
 
 ```js
 // Request
-curl -X POST get-transaction -d {"tx_hash":"277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e"}
+curl -X POST get-transaction -d {"txid":"277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e"}
 
 // Result
 {
