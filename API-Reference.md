@@ -862,6 +862,57 @@ curl -X POST build-transaction -d {}
 
 // Result
 {
+  "allow_additional_actions": false,
+  "local": true,
+  "raw_transaction": "07010000020161015f414ed23a32466e845f6e8bd9cffa798c93ee75bfe6cee7feb58ad10988e11023ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80fc93afdf0100011600141c78c7b346c5c949983f484acc0ab50779424f8c0100015d015b414ed23a32466e845f6e8bd9cffa798c93ee75bfe6cee7feb58ad10988e11023d61edfefeb02d061750cf401c627da46d2065247b4d62c863e518674102e4397c03e0101160014b51d302b5047e9c77dee14382ea715cd43af8517010003013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80a2cfa5df0101160014c0468ea699b567d081c5cee8473e9dc1cc93de2700013ad61edfefeb02d061750cf401c627da46d2065247b4d62c863e518674102e4397dd3d011600144b6a966a07e6bb02ae90f5d65e98806004e630c5000139d61edfefeb02d061750cf401c627da46d2065247b4d62c863e518674102e43976301160014fe13f32ca703e7471800331836498cd5ba9f14c800",
+  "signing_instructions": [
+    {
+      "position": 0,
+      "witness_components": [
+        {
+          "keys": [
+            {
+              "derivation_path": [
+                "010100000000000000",
+                "0500000000000000"
+              ],
+              "xpub": "fd48675b0a36c4cf8891b87de101689cd8af48ae8991e703db4cd4733c2ca3c034740a6e32e608187cff668d9196fa4a3d11cfa907c87116214ae68048d37546"
+            }
+          ],
+          "quorum": 1,
+          "signatures": null,
+          "type": "raw_tx_signature"
+        },
+        {
+          "type": "data",
+          "value": "c60e690c5140dc7ef6e5c91becf425e2427a75ebf724702dd55e7a5d504cec1e"
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "witness_components": [
+        {
+          "keys": [
+            {
+              "derivation_path": [
+                "010100000000000000",
+                "0600000000000000"
+              ],
+              "xpub": "fd48675b0a36c4cf8891b87de101689cd8af48ae8991e703db4cd4733c2ca3c034740a6e32e608187cff668d9196fa4a3d11cfa907c87116214ae68048d37546"
+            }
+          ],
+          "quorum": 1,
+          "signatures": null,
+          "type": "raw_tx_signature"
+        },
+        {
+          "type": "data",
+          "value": "d3c161469c85fd4d2996930497c0af3f2d5627eb0e5f15e18e72f66d5f0455c2"
+        }
+      ]
+    }
+  ]
 }
 ```
 
