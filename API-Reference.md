@@ -1018,7 +1018,7 @@ curl -X POST get-transaction -d {"tx_id":"277aa67c2f9b1d340c0be53e81952706a444e1
   ],
   "block_index": 1,
   "status_fail": false,
-  "block_time": "1516788453"
+  "block_time": 1516788453
 }
 ```
 
