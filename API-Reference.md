@@ -39,6 +39,9 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
     * [`$sign-submit-transaction`](#sign-submit-transaction-1)
     * [`$address`](#address)
 * [`list-balances`](#list-balances)
+* [`build-transaction`](#build-transaction)
+* [`sign-transaction`](#sign-transaction)
+* [`submit-transaction`](#submit-transaction)
 * [`get-transaction`](#get-transaction)
 * [`$list-transactions`](#list-transactions)
 * [`$list-unspent-outputs`](#list-unspent-outputs)
@@ -828,6 +831,69 @@ curl -X POST list-balances -d {}
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
     }
 ]
+```
+
+----
+
+#### `build-transaction`
+
+##### Parameters
+
+##### Returns
+
+`Array of Object`
+
+##### Example
+
+```js
+// Request
+curl -X POST build-transaction -d {}
+
+// Result
+{
+}
+```
+
+----
+
+#### `sign-transaction`
+
+##### Parameters
+
+##### Returns
+
+`Array of Object`
+
+##### Example
+
+```js
+// Request
+curl -X POST sign-transaction -d {}
+
+// Result
+{
+}
+```
+
+----
+
+#### `submit-transaction`
+
+##### Parameters
+
+##### Returns
+
+`Array of Object`
+
+##### Example
+
+```js
+// Request
+curl -X POST submit-transaction -d {}
+
+// Result
+{
+}
 ```
 
 ----
