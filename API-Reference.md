@@ -17,6 +17,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 ## API methods
 
+* [`block-height`](#block-height)
 * [`$create-key`](#create-key)
 * [`$list-keys`](#list-keys)
 * [`$delete-key`](#delete-key)
@@ -42,6 +43,26 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`$list-assets`](#list-assets)
 * [`$get-work`](#get-work)
 * [`$submit-work`](#submit-work)
+
+----
+
+#### `block-height`
+
+##### Parameters
+
+none
+
+##### Example
+
+```js
+// Request
+curl -X POST block-height
+
+// Result
+{
+    "block_height": 519
+  }
+```
 
 ----
 
