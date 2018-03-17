@@ -851,8 +851,8 @@ curl -X POST list-balances -d {}
 - `Integer` - *position*, position of the transaction in the block.
 - `Boolean` - *status_fail*, whether the state of the request has failed.
 - `String` - *timestamp*, the unix timestamp for when the requst was responsed.
-
-`Array of Object`
+- `Array of Object` - *inputs*, object of inputs for the transaction.
+- `Array of Object` - *outputs*, object of outputs for the transaction.
 
 ##### Example
 
