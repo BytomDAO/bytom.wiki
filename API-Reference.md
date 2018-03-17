@@ -1301,8 +1301,8 @@ curl -X POST get-block -d {"block_height": 43, "block_hash": "886a8e85b275e7d65b
           "amount":2423423424,
           "vm_version":1,
           "control_program":"4008c79bca970cbb2a04781db71db7199ed3b9e",
-          "common_fields_suffix":"ab896cb7a2b7c44f5c",
-          "common_witness_suffix":"d9917ab7c44b896cb7a2b7c4bb0784f5c"
+          "commitment_suffix":"ab896cb7a2b7c44f5c",
+          "witness_suffix":"d9917ab7c44b896cb7a2b7c4bb0784f5c"
         }
       ]
     }
