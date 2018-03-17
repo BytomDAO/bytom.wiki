@@ -847,7 +847,7 @@ curl -X POST list-balances -d {}
     - `String` - *account_id* | *account_alias*, alias or ID of account.
     - `String` - *asset_id* | *asset_alias*, alias or ID of asset.
     - `Integer` - *amount*, the specified asset of the amount sent with this transaction.
-    - `String`- *type*, type of transaction, valid types: 'issue', 'spend'.
+    - `String`- *type*, type of transaction, valid types: 'issue', 'spend', 'address'.
     - `String` - *address* | *receiver*, address or program of receiver.
 
 ##### Returns
@@ -858,7 +858,7 @@ curl -X POST list-balances -d {}
 
 ```js
 // Request
-curl -X POST build-transaction -d {}
+curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF1JGC9G0A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0BF1JGC9G0A04","amount":99,"asset_id":"d61edfefeb02d061750cf401c627da46d2065247b4d62c863e518674102e4397","type":"spend_account"},{"amount":99,"asset_id":"d61edfefeb02d061750cf401c627da46d2065247b4d62c863e518674102e4397","receiver":{"control_program":"0014fe13f32ca703e7471800331836498cd5ba9f14c8","expires_at":"2017-12-28T12:52:06.78309768+08:00"},"type":"control_receiver"}],"ttl":0}'
 
 // Result
 {
