@@ -1002,12 +1002,12 @@ curl -X POST submit-transaction -d '{"transaction":{"allow_additional_actions":f
 `Object`:
 
 - `Integer` - *block_height*, block height where this transaction was in.
-- `String` - *block_id*, hash of the block where this transaction was in.
+- `String` - *block_hash*, hash of the block where this transaction was in.
 - `String` - *block_transactions_count*, transaction count where this transaction was in the block.
-- `String` - *id*, transaction id, hash of the transaction.
-- `Integer` - *position*, position of the transaction in the block.
+- `String` - *tx_id*, transaction id, hash of the transaction.
+- `Integer` - *block_index*, position of the transaction in the block.
 - `Boolean` - *status_fail*, whether the state of the request has failed.
-- `String` - *timestamp*, the unix timestamp for when the requst was responsed.
+- `String` - *block_time*, the unix timestamp for when the requst was responsed.
 - `Array of Object` - *inputs*, object of inputs for the transaction.
 - `Array of Object` - *outputs*, object of outputs for the transaction.
 
