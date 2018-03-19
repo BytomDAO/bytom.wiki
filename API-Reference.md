@@ -26,7 +26,6 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`$create-account`](#create-account)
 * [`$update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
-* [`$create-account-address`](#create-account-address)
 * [`$create-access-token`](#create-access-token)
 * [`$create-asset`](#create-asset)
 * [`$update-asset-tags`](#update-asset-tags)
@@ -404,40 +403,6 @@ curl -X POST create-account-receiver -d '{"account_id":"0BDQARM800A04", "account
 {
     "address": "bm1q5u8u4eldhjf3lvnkmyl78jj8a75neuryzlknk0",
     "control_program": "0014a70fcae7edbc931fb276d93fe3ca47efa93cf064"
-}
-```
-
-----
-
-#### `create-account-address`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *account_info*, ID or alias of account.
-
-##### Returns
-
-`Object`:
-
-- `String` - *control_program*.
-- `String` - *address*.
-- `String` - *expires_at*.
-
-##### Example
-
-Request:
-```bash
-curl -X POST create-account-address -d '{"account_info":"bob"}'
-```
-
-Result:
-```json
-{
-  "control_program":"76ab147552f41b234a311bd219dae9f6e456faace4912088ae7cac",
-  "address":"bm1qw4f0gxerfgc3h5semt5ldezkl2kwfyfqle79m7",
-  "expires_at":"2018-02-04T14:23:20.233839+08:00"
 }
 ```
 
