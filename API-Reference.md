@@ -824,7 +824,7 @@ curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account
 ```
 
 ```js
-// Result
+// Result(this type is spend, the other types are similar.)
 {
   "allow_additional_actions": false,
   "local": true,
