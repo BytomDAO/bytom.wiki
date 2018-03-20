@@ -18,9 +18,9 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 ## API methods
 
 * [`get-block-count`](#get-block-count)
-* [`$create-key`](#create-key)
-* [`$list-keys`](#list-keys)
-* [`$delete-key`](#delete-key)
+* [`create-key`](#create-key)
+* [`list-keys`](#list-keys)
+* [`delete-key`](#delete-key)
 * [`$export-private-key`](#export-private-key)
 * [`$import-private-key`](#import-private-key)
 * [`$create-account`](#create-account)
@@ -80,7 +80,6 @@ curl -X POST get-block-count
 `Object`:
 
 - `String` - *alias*, name of the key.
-- `String` - *file*, file where the key is stored.
 - `String` - *xpub*, pubkey of the key.
 
 ##### Example
@@ -92,8 +91,7 @@ curl -X POST create-key -d '{"alias": "alice", "password": "123"}'
 // Result
 {
   "alias": "alice",
-  "file": "/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2018-01-02T02-19-54.738565000Z--082f05df-f4cf-415f-bb5a-71f4dcec5757",
-  "xpub": "af1ce74d8f2722e3d2ee00045ac60313048a9772bd086c7d8fe73c554e95640f90d4a6893d1ab069044032096d5e1136730286f2c9d76558151d637d0b0cea4c"
+  "xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea"
 }
 ```
 
@@ -119,13 +117,11 @@ curl -X POST list-keys
 [
   {
     "alias": "alice",
-    "xpub": "af1ce74d8f2722e3d2ee00045ac60313048a9772bd086c7d8fe73c554e95640f90d4a6893d1ab069044032096d5e1136730286f2c9d76558151d637d0b0cea4c",
-    "file": "/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2018-01-02T02-19-54.738565000Z--082f05df-f4cf-415f-bb5a-71f4dcec5757"
+    "xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea"
   },
   {
     "alias": "bob",
-    "xpub": "ab91693ce4a0096929267ea57fd6f9692687b941f79f46c2fe2d57891c23746df19abad214e2c47398284f4dd540922a45470f30e6492515519582c88e9 00b99",
-    "file": "/Users/xlc/go/src/github.com/bytom/cmd/bytomd/.bytomd/keystore/UTC--2018-01-02T02-21-15.172985000Z--1eb8a685-03a2-4cfd-a175-975250ca3aee"
+    "xpub": "d30a810e88532f73816b7b5007d413cbd21e526ae9159023e5262511893adc1526b8eacd691b27c080201d7d79336a4f3d2cb4c167d997821cad445765916254"
   }
 ]
 ```
@@ -149,7 +145,7 @@ none if the key is deleted successfully.
 
 ```js
 // Request
-curl -X POST delete-key -d '{"xpub": "3a5a6e8af9175f77d5dfc341ec60c0753c06c9112b6c0933b7b6122c1b91682762184a6c38ef8225a984eb0520f5ee24d2e2aa1003eb2f475de9a975d9d3b6cd", "password": "123"}'
+curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "password": "123"}'
 
 // Result
 ```
