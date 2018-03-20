@@ -21,8 +21,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`delete-key`](#delete-key)
-* [`$export-private-key`](#export-private-key)
-* [`$import-private-key`](#import-private-key)
+* [`export-private-key`](#export-private-key)
+* [`import-private-key`](#import-private-key)
 * [`$create-account`](#create-account)
 * [`$update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
@@ -52,6 +52,12 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 none
 
+##### Returns
+
+`Object`:
+
+- `Integer` - *block_count*, block height of the blockchain.
+
 ##### Example
 
 ```js
@@ -73,7 +79,7 @@ curl -X POST get-block-count
 `Object`:
 
 - `String` - *alias*, name of the key.
-- `String` - *password*, currently, it is unchangable, the default password is 123456.
+- `String` - *password*, password of the key.
 
 ##### Returns
 
@@ -134,8 +140,8 @@ curl -X POST list-keys
 
 `Object`:
 
-- `String` - *xpub*.
-- `String` - *password*.
+- `String` - *xpub*, pubkey of the key.
+- `String` - *password*, password of the key.
 
 ##### Returns
 
@@ -158,13 +164,13 @@ curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51
 
 `Object`:
 
-- `String` - *xpub*.
-- `String` - *password*.
+- `String` - *xpub*, pubkey of the key.
+- `String` - *password*, password of the key.
 
 ##### Returns
 
 `Object`:
-- `String` - *private_key*.
+- `String` - *private_key*, private key.
 
 ##### Example
 
@@ -186,14 +192,31 @@ curl -X POST export-private-key -d '{"xpub":"02581f1a2099e1696c498901c0049a22cc3
 
 `Object`:
 
-- `String` - *alias*.
-- `String` - *private_key*.
-- `String` - *index*.
-- `String` - *password*.
+- `String` - *alias*, name of the key.
+- `String` - *private_key*, private key.
+- `Integer` - *index*, number of account address to be created.
+- `String` - *password*, password of the key.
+- `String` - *account_alias*, name of account.
 
 ##### Returns
 
+`Object`:
+
+- `String` - *alias*, name of the key.
+- `String` - *xpub*, pubkey of the key.
+
 ##### Example
+
+```js
+// Request
+curl -X POST import-private-key -d '{"alias":"alice", "private_key":"2AxwqaoXGbFZ2Vqc3Pjc5zZabxBXutvn89c7TFEtpWtTU5hfbmpg9MSzhMTsQwD5Ark61s3vszKfzcZwJ6r52cVcTxUuT", "index":1, "password":"123", "account_alias":"alice"}'
+
+// Result
+{
+  "alias": "alice",
+  "xpub": "02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6"
+}
+```
 
 ----
 
