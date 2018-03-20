@@ -24,15 +24,15 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`export-private-key`](#export-private-key)
 * [`import-private-key`](#import-private-key)
 * [`create-account`](#create-account)
-* [`delete-account`](#delete-account)
 * [`list-accounts`](#list-accounts)
-* [`$update-account-tags`](#update-account-tags)
+* [`delete-account`](#delete-account)
+* [`update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
+* [`list-addresses`](#list-addresses)
 * [`$create-access-token`](#create-access-token)
 * [`$create-asset`](#create-asset)
 * [`$update-asset-tags`](#update-asset-tags)
 * [`$list-accounts`](#list-accounts)
-* [`list-addresses`](#list-addresses)
 * [`list-balances`](#list-balances)
 * [`build-transaction`](#build-transaction)
 * [`sign-transaction`](#sign-transaction)
@@ -269,31 +269,6 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
 
 ----
 
-#### `delete-account`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *account_info*, alias or ID of account.
-
-##### Returns
-
-none if the account is deleted successfully.
-
-##### Example
-
-```js
-// Request
-curl -X POST create-account -d '{"account_info": "alice"}'
-or
-curl -X POST create-account -d '{"account_info": "08FO663C00A02"}'
-
-// Result
-```
-
-----
-
 #### `list-accounts`
 
 ##### Parameters
@@ -304,7 +279,7 @@ optional:
 
 ##### Returns
 
-`Array of Object`, account array.
+- `Array of Object`, account array.
 
 ##### Example
 
@@ -360,6 +335,90 @@ curl -X POST list-accounts -d '{"id": "086KQD75G0A02"}'
 
 ----
 
+#### `delete-account`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *account_info*, alias or ID of account.
+
+##### Returns
+
+none if the account is deleted successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST delete-account -d '{"account_info": "alice"}'
+or
+curl -X POST delete-account -d '{"account_info": "08FO663C00A02"}'
+
+// Result
+```
+
+----
+
+#### `update-account-tags`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *account_info*, alias or ID of account.
+- `Object` - *tags*, account tags.
+
+##### Returns
+
+none if the `update-account-tags` action is successful.
+
+##### Example
+
+```js
+// Request
+curl -X POST update-account-tags -d '{"account_info":"alice", "tags":{"xlc":"test2"}}'
+or
+curl -X POST update-account-tags -d '{"account_info":"08FO663C00A02", "tags":{"xlc":"test2"}}'
+
+// Result
+```
+
+----
+
+#### `create-account-receiver`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *account_info*, alias or ID of account.
+
+##### Returns
+
+`Object`:
+
+- `String` - *address*, address of account.
+- `String` - *control_program*, control program of account.
+
+##### Example
+
+//Request
+```bash
+curl -X POST create-account-receiver -d '{"account_info": "alice"}'
+or
+curl -X POST create-account-receiver -d '{"account_info": "0BDQARM800A02"}'
+```
+// Result
+```json
+{
+    "address": "bm1q5u8u4eldhjf3lvnkmyl78jj8a75neuryzlknk0",
+    "control_program": "0014a70fcae7edbc931fb276d93fe3ca47efa93cf064"
+}
+```
+
+----
+
 #### `list-addresses`
 
 ##### Parameters
@@ -370,11 +429,11 @@ none
 
 ##### Returns
 
-`Array of Object`.
+- `Array of Object`, account address array.
 
 ##### Example
 
-list all the list-addresses:
+list all the addresses:
 
 ```js
 // Request
@@ -391,61 +450,6 @@ curl -X POST list-addresses -d {}
     "address": "bm1qfkf3tyc95m0axv2mfnjsnu7l0h5tyfnpgpud4lsz5m0xkqmhgy9sd4x24h"
   }
 ]
-```
-
-----
-
-#### `update-account-tags`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *account_info*, alias or ID of account.
-- `Object` - *tags*.
-
-##### Returns
-
-none if the `update-account-tags` action is successful.
-
-##### Example
-
-```js
-// Request
-curl -X POST update-account-tags -d '{"account_info":"bob", "tags":{"xlc":"test2"}}'
-
-// Result
-```
-
-----
-
-#### `create-account-receiver`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *account_id* | *account_alias*
-
-##### Returns
-
-`Object`:
-
-- `String` - *address*.
-- `String` - *control_program*.
-
-##### Example
-
-//Request
-```bash
-curl -X POST create-account-receiver -d '{"account_id":"0BDQARM800A04", "account_alias": "bob"}'
-```
-// Result
-```json
-{
-    "address": "bm1q5u8u4eldhjf3lvnkmyl78jj8a75neuryzlknk0",
-    "control_program": "0014a70fcae7edbc931fb276d93fe3ca47efa93cf064"
-}
 ```
 
 ----
