@@ -29,7 +29,10 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
-* [`$create-access-token`](#create-access-token)
+* [`create-access-token`](#create-access-token)
+* [`list-access-tokens`](#list-access-tokens)
+* [`delete-access-token`](#delete-access-token)
+* [`check-access-token`](#check-access-token)
 * [`$create-asset`](#create-asset)
 * [`$update-asset-tags`](#update-asset-tags)
 * [`$list-accounts`](#list-accounts)
@@ -462,13 +465,16 @@ curl -X POST list-addresses -d {}
 
 optional:
 
-- `String` - *created_at*.
+- `String` - *type*, type of token.
 
 ##### Returns
 
 `Object`:
 
-- `String` - *accessToken*.
+- `String` - *token*, access token.
+- `String` - *id*, token ID.
+- `String` - *type*, type of token.
+- `Object` - *created_at*, time to create token.
 
 ##### Example
 
@@ -478,8 +484,92 @@ curl -X POST create-access-token -d '{"id":"token1"}'
 
 // Result
 {
-  "accessToken": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3"
+  "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
+  "id": "token1",
+  "created_at": "2018-03-20T18:56:01.043919771+08:00"
 }
+```
+
+----
+
+#### `list-access-tokens`
+
+##### Parameters
+
+none
+
+##### Returns
+
+- `Array of Object`, access token array.
+
+##### Example
+
+list all the available access tokens:
+
+```js
+// Request
+curl -X POST list-access-tokens -d {}
+
+// Result
+[
+  {
+    "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
+    "id": "token1",
+    "created_at": "2018-03-20T18:56:01.043919771+08:00"
+  },
+  {
+    "token": "alice:78598c6d9fb9e3258d01f78005d4e5725ad0d45e20af90a30b577b407d4a2edd",
+    "id": "alice",
+    "created_at": "2018-03-20T18:56:01.043919771+08:00"
+  }
+]
+```
+
+----
+
+#### `delete-access-token`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *id*, token ID.
+
+##### Returns
+
+none if the access token is deleted successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST delete-access-token -d '{"id": "token1"}'
+
+// Result
+```
+
+----
+
+#### `check-access-token`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *id*, token ID.
+- `String` - *secret*, secret of token.
+
+##### Returns
+
+none if the access token is checked valid.
+
+##### Example
+
+```js
+// Request
+curl -X POST check-access-token -d '{"id": "token1", "secret": "1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3"}'
+
+// Result
 ```
 
 ----
