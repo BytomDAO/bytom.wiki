@@ -23,7 +23,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`delete-key`](#delete-key)
 * [`export-private-key`](#export-private-key)
 * [`import-private-key`](#import-private-key)
-* [`$create-account`](#create-account)
+* [`create-account`](#create-account)
+* [`list-accounts`](#list-accounts)
 * [`$update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
 * [`$create-access-token`](#create-access-token)
@@ -232,41 +233,36 @@ curl -X POST import-private-key -d '{"alias":"alice", "private_key":"2AxwqaoXGbF
 
 Optional:
 
-- `String` - *tags*.
-- `String` - *client_token* if optional when creating account locally. However, if you want to create account remotely, it's indispensable.
+- `Object` - *tags*, account tags.
+- `String` - *access_token*, if optional when creating account locally. However, if you want to create account remotely, it's indispensable.
 
 ##### Returns
 
 `Object`:
 
 - `String` - *id*, account id.
-- `String` - *alias*.
-- `Array of Object` - *keys*.
-- `Integer` - *quorom*.
-- `Object` - *tags*.
-- `String` - *client_token*.
+- `String` - *alias*, name of account.
+- `Array of Object` - *xpubs*, pubkey array.
+- `Integer` - *quorom*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+- `Object` - *tags*, account tags.
+- `String` - *key_index*, index of account.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a"],"Quorum":1,"Alias":"alice"}'
+curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec5c0943d308799427615be451ef09c0304bee5dd492c6b13aaa854d303dc4f1dcb229f9578786e19c52d860803efa3b9a"],"quorum":1,"alias":"alice"}'
 
 // Result
 {
-  "id": "08FO663C00A02",
   "alias": "alice",
-  "keys": [
-    {
-      "root_xpub": "02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6",
-      "account_xpub": "c8e2de53818c96a30e7990fe102c6c088ae798d5a6d4624f85ed9be7b692fd71bdc787c265dd9d89a606513be04dd8323eb35156aee463f42ee22596d1675a8d",
-      "account_derivation _path": [
-        "010100000000000000"
-      ]
-    }
-  ],
+  "id": "08FO663C00A02",
+  "key_index": 1,
   "quorum": 1,
-  "tags": null
+  "tags": null,
+  "xpubs": [
+    "02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6"
+  ]
 }
 ```
 
@@ -278,11 +274,11 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
 
 optional:
 
-- `String` - *id*.
+- `String` - *id*, account id.
 
 ##### Returns
 
-`Array of Object`.
+`Array of Object`, account array.
 
 ##### Example
 
@@ -297,8 +293,9 @@ curl -X POST list-accounts -d {}
   {
     "alias": "alice",
     "id": "086KQD75G0A02",
-    "quorum": 1,
     "key_index": 1,
+    "quorum": 1,
+    "tags": null,
     "xpubs": [
       "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
     ]
@@ -306,8 +303,9 @@ curl -X POST list-accounts -d {}
   {
     "alias": "bob",
     "id": "086KQO67G0A04",
-    "quorum": 1,
     "key_index": 2,
+    "quorum": 1,
+    "tags": null,
     "xpubs": [
       "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
     ]
@@ -319,20 +317,19 @@ list the account matching the given id:
 
 ```js
 // Request
-curl -X POST list-accounts -d '{"id": "0892BIVCG0A02"}'
+curl -X POST list-accounts -d '{"id": "086KQD75G0A02"}'
 
 // Result
-[
-  {
-    "alias": "alice",
-    "id": "0892BIVCG0A02",
-    "quorum": 1,
-    "key_index": 1,
-    "xpubs": [
-      "64960a7affe454fac9f4f4640a88817ff0a4dd7dd79fd83f8ad2d70c5eaca57af96cda1f42b628d1bdc914f5d00e28cd21f11df9c5d65c40806e755d3c2ff7d7"
-    ]
-  }
-]
+{
+  "alias": "alice",
+  "id": "086KQD75G0A02",
+  "key_index": 1,
+  "quorum": 1,
+  "tags": null,
+  "xpubs": [
+    "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
+  ]
+}
 ```
 
 ----
