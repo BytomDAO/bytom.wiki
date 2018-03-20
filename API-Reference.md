@@ -24,6 +24,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`export-private-key`](#export-private-key)
 * [`import-private-key`](#import-private-key)
 * [`create-account`](#create-account)
+* [`delete-account`](#delete-account)
 * [`list-accounts`](#list-accounts)
 * [`$update-account-tags`](#update-account-tags)
 * [`create-account-receiver`](#create-account-receiver)
@@ -264,6 +265,31 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
     "02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6"
   ]
 }
+```
+
+----
+
+#### `delete-account`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *account_info*, alias or ID of account.
+
+##### Returns
+
+none if the account is deleted successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST create-account -d '{"account_info": "alice"}'
+or
+curl -X POST create-account -d '{"account_info": "08FO663C00A02"}'
+
+// Result
 ```
 
 ----
