@@ -35,8 +35,9 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`*delete-access-token`](#delete-access-token)
 * [`*check-access-token`](#check-access-token)
 * [`*create-asset`](#create-asset)
-* [`$update-asset-tags`](#update-asset-tags)
-* [`$list-accounts`](#list-accounts)
+* [`*list-assets`](#list-assets)
+* [`*update-asset-alias`](#update-asset-alias)
+* [`*update-asset-tags`](#update-asset-tags)
 * [`list-balances`](#list-balances)
 * [`build-transaction`](#build-transaction)
 * [`sign-transaction`](#sign-transaction)
@@ -672,6 +673,118 @@ curl -X POST create-asset -d '{"alias": "gold", "root_xpubs": ["f6a16704f745a168
 
 ----
 
+#### `list-assets`
+
+##### Parameters
+
+`Object`:
+
+optional:
+
+- `String` - *id*, id of asset.
+
+##### Returns
+
+- `Array of Object`, asset array.
+
+##### Example
+
+list all the available assets:
+
+```js
+// Request
+curl -X POST list-assets -d {}
+
+// Result
+[
+  {
+    "alias": "btm",
+    "definition": {
+      "decimals": 8,
+      "description": "Bytom Official Issue",
+      "name": "btm",
+      "symbol": "btm"
+    },
+    "id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "issue_program": "",
+    "key_index": 0,
+    "quorum": 0,
+    "raw_definition_byte": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+    "tags": null,
+    "type": "internal",
+    "vm_version": 1,
+    "xpubs": null
+  },
+  {
+    "alias": "silver",
+    "definition": null,
+    "id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730",
+    "issue_program": "ae2029cd61d9ef31d40af7541f9a50831d6317fdb0870249d0564fcfa9a8f843589c5151ad",
+    "key_index": 1,
+    "quorum": 1,
+    "raw_definition_byte": "",
+    "tags": null,
+    "type": "asset",
+    "vm_version": 1,
+    "xpubs": [
+      "34b16ee500615cd325f8b84099f83c1ebecaca67977c5dc9b71ae32ceaf18207f996b0a9725b901d3792689b2babcb60febe3b81a684d9b56b65f67f307d453d"
+    ]
+  }
+]
+```
+
+list the asset matching the given id:
+
+```js
+// Request
+curl -X POST list-assets -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730"}'
+
+// Result
+{
+  "alias": "silver",
+  "definition": null,
+  "id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730",
+  "issue_program": "ae2029cd61d9ef31d40af7541f9a50831d6317fdb0870249d0564fcfa9a8f843589c5151ad",
+  "key_index": 1,
+  "quorum": 1,
+  "raw_definition_byte": "",
+  "tags": null,
+  "type": "asset",
+  "vm_version": 1,
+  "xpubs": [
+    "34b16ee500615cd325f8b84099f83c1ebecaca67977c5dc9b71ae32ceaf18207f996b0a9725b901d3792689b2babcb60febe3b81a684d9b56b65f67f307d453d"
+  ]
+}
+```
+
+----
+
+#### `update-asset-alias`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *old_alias*, old alias of asset.
+- `String` - *new_alias*, new alias of asset.
+
+##### Returns
+
+none if the asset alias is updated success.
+
+##### Example
+
+update asset alias.
+
+```js
+// Request
+curl -X POST update-asset-alias -d '{"old_alias":"gold", "new_alias":"silver"}'
+
+// Result
+```
+
+----
+
 #### `update-asset-tags`
 
 ##### Parameters
@@ -679,7 +792,7 @@ curl -X POST create-asset -d '{"alias": "gold", "root_xpubs": ["f6a16704f745a168
 `Object`:
 
 - `String` - *asset_info*, alias or ID of asset.
-- `Object` - `tags`
+- `Object` - *tags*, tags of asset.
 
 ##### Returns
 
@@ -982,9 +1095,10 @@ curl -X POST get-transaction -d {"tx_id":"277aa67c2f9b1d340c0be53e81952706a444e1
 
 // Result
 {
-  "block_height": 30,
   "block_hash": "0693cb1408d38e2df5a5e1302a51218a7f58b790367f610b028b7a0a931909f3",
-  "tx_id": "277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e",
+  "block_height": 30,
+  "block_index": 1,
+  "block_time": 1516788453,
   "inputs": [
     {
       "account_alias": "default",
@@ -1023,9 +1137,8 @@ curl -X POST get-transaction -d {"tx_id":"277aa67c2f9b1d340c0be53e81952706a444e1
       "type": "control"
     }
   ],
-  "block_index": 1,
   "status_fail": false,
-  "block_time": 1516788453
+  "tx_id": "277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e"
 }
 ```
 
@@ -1170,82 +1283,6 @@ curl -X POST list-unspent-outputs -d '{"id": "651739b8f94a4cdd45e44b19aa50baf6f8
     "source_pos": 0,
     "ref_data": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
     "change": false
-  }
-]
-```
-
-----
-
-#### `list-assets`
-
-##### Parameters
-
-`Object`:
-
-optional:
-
-- `String` - *id*, id of asset.
-
-##### Returns
-
-- `Object of Object`
-
-##### Example
-
-list all the available keys:
-
-```js
-// Request
-curl -X POST list-assets -d {}
-
-// Result
-[
-  {
-    "id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f861a7486c24c73589b8df",
-    "alias": "gold",
-    "vm_version": 1,
-    "issue_program": "766baa203fd2f566ebfcb9bb329d902f82ef93721acebe3697a7268ab2daf988c60772365151ad696c00c0",
-    "init_blockhash": "64eaa1cae4cf14f775251c5eb786376d2cf218e488dcea79826b9ce56d0a0000",
-    "xpubs": [
-      "87ee62ab20818bfb9fa66e62cfb3d0cc95b17ff92db7fd13f81774be656c1e618a3b66c8f832254f786d65f6ae91df2268b6acae228892cae340174399fa45b8"
-    ],
-    "quorum": 1,
-    "key_index": 1,
-    "definition": {
-
-    },
-    "tags": {
-
-    }
-  }
-]
-```
-
-list the asset matching the given id:
-
-```js
-// Request
-curl -X POST list-assets -d '{"id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f861a7486c24c73589b8df"}'
-
-// Result
-[
-  {
-    "id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f861a7486c24c73589b8df",
-    "alias": "gold",
-    "vm_version": 1,
-    "issue_program": "766baa203fd2f566ebfcb9bb329d902f82ef93721acebe3697a7268ab2daf988c60772365151ad696c00c0",
-    "init_blockhash": "64eaa1cae4cf14f775251c5eb786376d2cf218e488dcea79826b9ce56d0a0000",
-    "xpubs": [
-      "87ee62ab20818bfb9fa66e62cfb3d0cc95b17ff92db7fd13f81774be656c1e618a3b66c8f832254f786d65f6ae91df2268b6acae228892cae340174399fa45b8"
-    ],
-    "quorum": 1,
-    "key_index": 1,
-    "definition": {
-
-    },
-    "tags": {
-
-    }
   }
 ]
 ```
