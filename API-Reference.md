@@ -396,9 +396,12 @@ curl -X POST update-account-tags -d '{"account_info":"08FO663C00A02", "tags":{"x
 
 ##### Parameters
 
-`Object`:
+`Object`: account_alias | account_id
 
-- `String` - account_alias | account_id
+optional:
+
+- `String` - *account_alias*, alias of account.
+- `String` - *account_id*, id of account.
 
 ##### Returns
 
@@ -1120,7 +1123,7 @@ curl -X POST sign-transaction -d '{"password":"123456","transaction":{"allow_add
 
 `Object`:
 
-- `Object` - *transaction*, signed transaction.
+- `Object` - *raw_transaction*, raw_transaction of signed transaction.
 
 ##### Returns
 
