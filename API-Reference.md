@@ -45,7 +45,6 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`submit-transaction`](#submit-transaction)
 * [`get-transaction`](#get-transaction)
 * [`$list-transactions`](#list-transactions)
-* [`$list-unspent-outputs`](#list-unspent-outputs)
 * [`$list-assets`](#list-assets)
 * [`get-block`](#get-block)
 * [`$get-work`](#get-work)
@@ -1300,72 +1299,6 @@ curl -X POST list-transactions -d '{"id": "31b33cefeac572a2c2a6ae233fc1f1cbb6c5c
         }
     ]
 }
-```
-
-----
-
-#### `list-unspent-outputs`
-
-##### Parameters
-
-`Object`:
-
-optional:
-
-- `String` - *id*, id of output.
-
-##### Returns
-
-- `Array of Object`
-
-##### Example
-
-list all the available unspent outputs:
-
-```js
-// Request
-curl -X POST list-unspent-outputs -d {}
-
-// Result
-[
-  {
-    "alias": "alice",
-    "output_id": "01c5d6da9136cb88f7d3ca3f258e0efb7dda07774dc728dbf477a14e6de9b7e0",
-    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-    "amount": 624000000000,
-    "account_id": "086KQD75G0A02",
-    "program_index": 5,
-    "program": "cd027809a069766baa20ac8a4a9edff6e3bd3efe5ec6408d698b817702983b5554518709cdefe4094aa35151ad696c00c0",
-    "source_id": "fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be",
-    "source_pos": 0,
-    "ref_data": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
-    "change": false
-  }
-]
-```
-
-list the unspent output matching the output id:
-
-```js
-// Request
-curl -X POST list-unspent-outputs -d '{"id": "651739b8f94a4cdd45e44b19aa50baf6f8a6f3f3ef5d87a5a2442c9361712e4d"}'
-
-// Result
-[
-  {
-    "alias": "alice",
-    "output_id": "651739b8f94a4cdd45e44b19aa50baf6f8a6f3f3ef5d87a5a2442c9361712e4d",
-    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-    "amount": 624000000000,
-    "account_id": "0892BIVCG0A02",
-    "program_index": 1,
-    "program": "cd5aa069766baa20b9b465509c2c8032e71873871d50050cc572c79b764f0d62c2b52bb63923ab7c5151ad696c00c0",
-    "sou rce_id": "fb77ab11fafc5cf0446d552724aed272b71cfc7ac7d032d2b1de8890e482d0be",
-    "source_pos": 0,
-    "ref_data": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
-    "change": false
-  }
-]
 ```
 
 ----
