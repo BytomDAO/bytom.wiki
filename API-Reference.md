@@ -27,8 +27,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`*list-accounts`](#list-accounts)
 * [`*delete-account`](#delete-account)
 * [`*update-account-tags`](#update-account-tags)
-* [`*create-account-receiver`](#create-account-receiver)
-* [`$list-addresses`](#list-addresses)
+* [`create-account-receiver`](#create-account-receiver)
+* [`list-addresses`](#list-addresses)
 * [`*create-access-token`](#create-access-token)
 * [`*list-access-tokens`](#list-access-tokens)
 * [`*delete-access-token`](#delete-access-token)
@@ -425,8 +425,6 @@ curl -X POST create-account-receiver -d '{"account_info": "0BDQARM800A02"}'
 #### `list-addresses`
 
 ##### Parameters
-
-optional:
 
 none
 
@@ -886,6 +884,8 @@ curl -X POST sign-submit-transaction -d '{"auth":"123", "transaction":{"raw_tran
 #### `list-balances`
 
 ##### Parameters
+
+none
 
 ##### Returns
 
