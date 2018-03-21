@@ -398,7 +398,7 @@ curl -X POST update-account-tags -d '{"account_info":"08FO663C00A02", "tags":{"x
 
 `Object`:
 
-- `String` - *account_info*, alias or ID of account.
+- `String` - account_alias | account_id
 
 ##### Returns
 
@@ -411,9 +411,7 @@ curl -X POST update-account-tags -d '{"account_info":"08FO663C00A02", "tags":{"x
 
 //Request
 ```bash
-curl -X POST create-account-receiver -d '{"account_info": "alice"}'
-or
-curl -X POST create-account-receiver -d '{"account_info": "0BDQARM800A02"}'
+curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id": "0BDQARM800A02"}'
 ```
 // Result
 ```json
