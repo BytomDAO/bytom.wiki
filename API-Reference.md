@@ -1416,109 +1416,68 @@ curl -X POST list-assets -d '{"id": "675f24dcb4f196a67da889aa376ee84e2d028e7771f
 #### `get-block`
 
 ##### Parameters
-block_height | block_hash
+
+`Object`: block_height | block_hash
 
 optional:
 
 - `String` - *block_hash*, hash of block.
 - `int`    - *block_height*, height of block.
 
+##### Returns
+
+`Object`:
+
 ##### Example
 
-get-block:
+get specified block information by block_hash or block_height, if both exists, the block result is querying by hash.
 
 ```js
 // Request
 curl -X POST get-block -d {"block_height": 43, "block_hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9"}
 
 // Result
-{  
-  "status":"success",
-  "data":{  
-    "hash":"0047d8d9c13be3f26d505a557ba47b38ef4c964401e6d70f09f0509cad8d2218",
-    "size":1354,
-    "version":1,
-    "height":49,
-    "previous_block_hash":"fd4d9ab04364414b4c7229f414322dd27b6f35fb124349770e76e5574b4edae2",
-    "timestamp":1521530725,
-    "nonce":0,
-    "bits":2305843009222082559,
-    "difficulty":"57896037716911750921221705069588091649609539881711309849342236841432341020672",
-    "transaction_merkle_root":"00247d504d7dcd51644169b8cec906ebda4c80d0e14f7a314e76ea049855d0b5",
-    "transaction_status_hash":"53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
-    "transactions":[  
-      {  
-        "id":"30b94951c1916f68a8bcdcd82100e215bcdfa4997e11fcb1f850eec199001cba",
-        "version":1,
-        "size":561,
-        "time_range":0,
-        "inputs":[  
-          {  
-            "type":"coinbase",
-            "asset_id":"0000000000000000000000000000000000000000000000000000000000000000",
-            "asset_definition":"7b7d",
-            "amount":0,
-            "arbitrary":"31"
-          }
-        ],
-        "outputs":[  
-          {  
-            "type":"control",
-            "id":"4ee9e53fd973ed9f75d9cd30c499bf8404d6ee45e043a674bc0ba0f449708be3",
-            "position":0,
-            "asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-            "asset_definition":"7b7d",
-            "amount":625000000000,
-            "control_program":"001481da2ddb774dfc805d6c06eeaec66fa2cbb1e61e"
-          }
-        ],
-        "status_fail":false
-      },
-      {  
-        "id":"b7413317e60a04a81d5e91d6710ee4db787c85b8089d947b8853c0cae3985abf",
-        "version":1,
-        "size":484,
-        "time_range":0,
-        "inputs":[  
-          {  
-            "type":"issue",
-            "asset_id":"fd18326738c3b521ed41800f5fbc45ac5659f3656348e0435cccea09e7dfd80d",
-            "asset_definition":"7b7d",
-            "amount":100,
-            "issuance_program":"ae20b43301138ab44f6fc524a9f941ddbab89010cdf9d9b305d5072e0b99239b322d5151ad"
-          },
-          {  
-            "type":"spend",
-            "asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-            "asset_definition":"7b7d",
-            "amount":624000000000,
-            "spent_output_id":"02cd0ccfcb805dd6276b66ea1dfa730c6e455002c92983aa11569a5857b5331d"
-          }
-        ],
-        "outputs":[  
-          {  
-            "type":"control",
-            "id":"31e5b071bcb95c08d2487b8c556dded1c1ddbd2d715ea368565c6557cd5b1ff1",
-            "position":0,
-            "asset_id":"fd18326738c3b521ed41800f5fbc45ac5659f3656348e0435cccea09e7dfd80d",
-            "asset_definition":"7b7d",
-            "amount":100,
-            "control_program":"0014dcecda53e4fa5702981d18c99e85f064ea7e57bc"
-          },
-          {  
-            "type":"control",
-            "id":"a7869293d75c7eee43c35c33ed40afec39beece09c4405d3de1a68048f91c0e2",
-            "position":1,
-            "asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-            "asset_definition":"7b7d",
-            "amount":623000000000,
-            "control_program":"001406c37e3e37cee3fd3f0b2b18596d691eb1290199"
-          }
-        ],
-        "status_fail":false
-      }
-    ]
-  }
+{
+  "bits": 2305843009222082600,
+  "difficulty": "57896037716911750921221705069588091649609539881711309849342236841432341020672",
+  "hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9",
+  "height": 43,
+  "nonce": 3,
+  "previous_block_hash": "2c72ccbd53b92a4f9423c5b610b4e106bbe8fbf3ecf2e16a1266b17ee323ff9d",
+  "size": 386,
+  "timestamp": 1521614189,
+  "transaction_merkle_root": "77d40262cfeca3a16d4587132974552ef00951e43ce567a26801ebc3dbdb4d96",
+  "transaction_status_hash": "53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
+  "transactions": [
+    {
+      "id": "4576b1b1ec251da3263dbdd5486bcbf9a1cd1f712172dbe7a7a5fe46ab194629",
+      "inputs": [
+        {
+          "amount": 0,
+          "arbitrary": "09",
+          "asset_definition": "7b7d",
+          "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "type": "coinbase"
+        }
+      ],
+      "outputs": [
+        {
+          "amount": 624000000000,
+          "asset_definition": "7b7d",
+          "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "control_program": "0014f3403bcd8b443d03882a280b50f6f98986e1a255",
+          "id": "da87b40854a9b93be72ecdc24fe7bb03986ea3530e344b0f918f0788c3d83717",
+          "position": 0,
+          "type": "control"
+        }
+      ],
+      "size": 77,
+      "status_fail": false,
+      "time_range": 0,
+      "version": 1
+    }
+  ],
+  "version": 1
 }
 ```
 
