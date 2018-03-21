@@ -434,7 +434,7 @@ none
 
 ##### Example
 
-list all the addresses:
+list all the addresses.
 
 ```js
 // Request
@@ -451,6 +451,37 @@ curl -X POST list-addresses -d {}
     "address": "bm1qfkf3tyc95m0axv2mfnjsnu7l0h5tyfnpgpud4lsz5m0xkqmhgy9sd4x24h"
   }
 ]
+```
+
+----
+#### `validate-address`
+
+##### Parameters
+
+`Object`:
+
+- `string` - *address*, address of account.
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *vaild*, whether the account address is vaild.
+- `Boolean` - *is_local*, whether the account address is local.
+
+##### Example
+
+check whether the address is vaild or not.
+
+```js
+// Request
+curl -X POST validate-address -d {"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"}
+
+// Result
+{
+   "vaild": true,
+   "is_local": true,
+}
 ```
 
 ----
@@ -1535,26 +1566,5 @@ type BlockHeader struct {
 
     Nonce uint64
     Bits  uint64
-}
-```
-
-----
-#### `validate-address`
-
-##### Parameters
-- `address` - `string`
-
-##### Example
-
-list all the list-addresses:
-
-```js
-// Request
-curl -X POST validate-address -d {"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"}
-
-// Result
-{
-   "vaild": true,
-   "is_local": true,
 }
 ```
