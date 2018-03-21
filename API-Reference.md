@@ -18,22 +18,22 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 ## API methods
 
 * [`get-block-count`](#get-block-count)
-* [`create-key`](#create-key)
-* [`list-keys`](#list-keys)
-* [`delete-key`](#delete-key)
-* [`export-private-key`](#export-private-key)
-* [`import-private-key`](#import-private-key)
-* [`create-account`](#create-account)
-* [`list-accounts`](#list-accounts)
-* [`delete-account`](#delete-account)
-* [`update-account-tags`](#update-account-tags)
-* [`create-account-receiver`](#create-account-receiver)
-* [`list-addresses`](#list-addresses)
-* [`create-access-token`](#create-access-token)
-* [`list-access-tokens`](#list-access-tokens)
-* [`delete-access-token`](#delete-access-token)
-* [`check-access-token`](#check-access-token)
-* [`$create-asset`](#create-asset)
+* [`*create-key`](#create-key)
+* [`*list-keys`](#list-keys)
+* [`*delete-key`](#delete-key)
+* [`*export-private-key`](#export-private-key)
+* [`*import-private-key`](#import-private-key)
+* [`*create-account`](#create-account)
+* [`*list-accounts`](#list-accounts)
+* [`*delete-account`](#delete-account)
+* [`*update-account-tags`](#update-account-tags)
+* [`*create-account-receiver`](#create-account-receiver)
+* [`$list-addresses`](#list-addresses)
+* [`*create-access-token`](#create-access-token)
+* [`*list-access-tokens`](#list-access-tokens)
+* [`*delete-access-token`](#delete-access-token)
+* [`*check-access-token`](#check-access-token)
+* [`*create-asset`](#create-asset)
 * [`$update-asset-tags`](#update-asset-tags)
 * [`$list-accounts`](#list-accounts)
 * [`list-balances`](#list-balances)
@@ -581,37 +581,37 @@ curl -X POST check-access-token -d '{"id": "token1", "secret": "1fee70f537128a20
 `Object`:
 
 - `Array of String` - *root_xpubs*, pubkey array.
-- `String` - *alias*, name of the account.
+- `String` - *alias*, name of the asset.
 - `Integer` - *quorum*, the default value is `1`, threshold of keys that must sign a transaction to spend asset units controlled by the account.
 
 Optional:
 
-- `String` - *tags*.
-- `String` - *definition*.
-- `String` - *access_token* if optional when creating account locally. However, if you want to create account remotely, it's indispensable.
+- `Object` - *tags*, asset tags.
+- `Object` - *definition*, definition of asset.
+- `String` - *access_token*, if optional when creating asset locally. However, if you want to create asset remotely, it's indispensable.
 
 ##### Returns
 
 `Object`:
 
-- `String` - *id*, account id.
-- `String` - *alias*.
-- `String` - *issue_program*.
-- `Array of Object` - *keys*.
-- `String` - *definition*.
-- `Integer` - *quorom*.
-- `Object` - *tags*.
+- `String` - *id*, asset id.
+- `String` - *alias*, name of the asset.
+- `String` - *issuance_program*, control program of the issuance of asset.
+- `Array of Object` - *keys*, information of asset pubkey.
+- `String` - *definition*, definition of asset.
+- `Integer` - *quorum*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+- `Object` - *tags*, asset tags.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST create-asset -d '{"alias": "test-asset1", "root_xpubs": ["f6a16704f745a168642712060e6c5a69866147e21ec2447ae628f87d756bb68cc9b91405ad0a95f004090e864fde472f62ba97053ea109837bc89d63a64040d5"], "quorum":1, "access_token": ""}'
+curl -X POST create-asset -d '{"alias": "gold", "root_xpubs": ["f6a16704f745a168642712060e6c5a69866147e21ec2447ae628f87d756bb68cc9b91405ad0a95f004090e864fde472f62ba97053ea109837bc89d63a64040d5"], "quorum":1}'
 
 // Result
 {
   "id": "3c1cf4c9436e3f942cb2f1d70a584f1c61df3697698dacccdc89e46f46a003d0",
-  "alias": "test-asset1",
+  "alias": "gold",
   "issuance_program": "766baa209683b893483c0a5a317bf9868a8e2a09691f8aa8c1f3e2a7bb62b157e76712e05151ad696c00c0",
   "keys": [
     {
@@ -623,13 +623,8 @@ curl -X POST create-asset -d '{"alias": "test-asset1", "root_xpubs": ["f6a16704f
     }
   ],
   "quorum": 1,
-  "definition": {
-
-  },
-  "tags": {
-
-  }
-}
+  "definition": {},
+  "tags": {}
 }
 ```
 
