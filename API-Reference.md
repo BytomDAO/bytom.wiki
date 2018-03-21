@@ -39,6 +39,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`*update-asset-alias`](#update-asset-alias)
 * [`*update-asset-tags`](#update-asset-tags)
 * [`list-balances`](#list-balances)
+* [`*list-unspent-outputs`](#list-unspent-outputs)
 * [`build-transaction`](#build-transaction)
 * [`sign-transaction`](#sign-transaction)
 * [`submit-transaction`](#submit-transaction)
@@ -846,6 +847,86 @@ curl -X POST list-balances -d {}
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
     }
 ]
+```
+
+----
+
+#### `list-unspent-outputs`
+
+##### Parameters
+
+`Object`:
+
+optional:
+
+- `String` - *id*, id of unspent output.
+
+##### Returns
+
+- `Array of Object`, unspent output array.
+
+##### Example
+
+list all the available unspent outputs:
+
+```js
+// Request
+curl -X POST list-unspent-outputs -d {}
+
+// Result
+[
+  {
+    "account_alias": "alice",
+    "account_id": "0BKBR6VR00A06",
+    "address": "bm1qv3htuvug7qdv46ywcvvzytrwrsyg0swltfa0dm",
+    "amount": 2000,
+    "asset_alias": "gold",
+    "asset_id": "1883cce6aab82cf9af8cd085a3115dd4a92cdb8e6a9152acd73d7ae4adb9030a",
+    "control_program_index": 2,
+    "id": "58f29f0f85f7bd2a91088bcbe536dee41cd0642dfb1480d3a88589bdbfd642d9",
+    "program": "0014646ebe3388f01acae88ec318222c6e1c0887c1df",
+    "source_id": "5988c1630c1f325e69bb92cb4b19af14286aa107311bc64b8f1a54629a33e0f4",
+    "source_pos": 2,
+    "valid_height": 0
+  },
+  {
+    "account_alias": "default",
+    "account_id": "0BKBR2D2G0A02",
+    "address": "bm1qx7ylnhszg24995d5e0nftu9e87kt9vnxcn633r",
+    "amount": 624000000000,
+    "asset_alias": "btm",
+    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "control_program_index": 12,
+    "id": "5af9d3c9b69470983377c1fc0c9125c4ac3bfd32c8d505f2a6042aade8503bc9",
+    "program": "00143789f9de0242aa52d1b4cbe695f0b93facb2b266",
+    "source_id": "233d1dd49e591980f98e11f333c6c28a867e78448e272011f045131df5aa260b",
+    "source_pos": 0,
+    "valid_height": 12
+  }
+]
+```
+
+list the unspent output matching the given id:
+
+```js
+// Request
+curl -X POST list-unspent-outputs -d '{"id": "58f29f0f85f7bd2a91088bcbe536dee41cd0642dfb1480d3a88589bdbfd642d9"}'
+
+// Result
+{
+  "account_alias": "alice",
+  "account_id": "0BKBR6VR00A06",
+  "address": "bm1qv3htuvug7qdv46ywcvvzytrwrsyg0swltfa0dm",
+  "amount": 2000,
+  "asset_alias": "gold",
+  "asset_id": "1883cce6aab82cf9af8cd085a3115dd4a92cdb8e6a9152acd73d7ae4adb9030a",
+  "control_program_index": 2,
+  "id": "58f29f0f85f7bd2a91088bcbe536dee41cd0642dfb1480d3a88589bdbfd642d9",
+  "program": "0014646ebe3388f01acae88ec318222c6e1c0887c1df",
+  "source_id": "5988c1630c1f325e69bb92cb4b19af14286aa107311bc64b8f1a54629a33e0f4",
+  "source_pos": 2,
+  "valid_height": 0
+}
 ```
 
 ----
