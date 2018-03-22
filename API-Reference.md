@@ -461,6 +461,10 @@ none
 ##### Returns
 
 - `Array of Object`, account address array.
+  - `Object`:
+    - `String` - *account_alias*, alias of account.
+    - `String` - *account_id*, id of account.
+    - `String` - *address*, address of account.
 
 ##### Example
 
@@ -473,10 +477,12 @@ curl -X POST list-addresses -d {}
 // Result
 [
   {
+    "account_alias": "alice",
     "account_id": "086KQD75G0A02",
     "address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"
   },
   {
+    "account_alias": "bob",
     "account_id": "086KQD75G0A04",
     "address": "bm1qfkf3tyc95m0axv2mfnjsnu7l0h5tyfnpgpud4lsz5m0xkqmhgy9sd4x24h"
   }
