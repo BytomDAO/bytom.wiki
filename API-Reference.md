@@ -117,7 +117,10 @@ none
 
 ##### Returns
 
-`ARRAY of Object` - keys owned by the client.
+- `Array of Object`, keys owned by the client.
+  - `Object`:
+    - `String` - *alias*, name of the key.
+    - `String` - *xpub*, pubkey of the key.
 
 ##### Example
 
@@ -273,10 +276,10 @@ Optional:
 
 - `String` - *id*, account id.
 - `String` - *alias*, name of account.
-- `Array of Object` - *xpubs*, pubkey array.
+- `Integer` - *key_index*, key index of account.
 - `Integer` - *quorom*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
 - `Object` - *tags*, account tags.
-- `String` - *key_index*, index of account.
+- `Array of Object` - *xpubs*, pubkey array.
 
 ##### Example
 
@@ -312,6 +315,13 @@ optional:
 ##### Returns
 
 - `Array of Object`, account array.
+  - `Object`:
+    - `String` - *id*, account id.
+    - `String` - *alias*, name of account.
+    - `Integer` - *key_index*, key index of account.
+    - `Integer` - *quorom*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+    - `Object` - *tags*, account tags.
+    - `Array of Object` - *xpubs*, pubkey array.
 
 ##### Example
 
@@ -570,6 +580,11 @@ none
 ##### Returns
 
 - `Array of Object`, access token array.
+  - `Object`:
+    - `String` - *token*, access token.
+    - `String` - *id*, token ID.
+    - `String` - *type*, type of token.
+    - `Object` - *created_at*, time to create token.
 
 ##### Example
 
@@ -718,6 +733,10 @@ optional:
 ##### Returns
 
 - `Array of Object`, asset array.
+  - `Object`:
+    - `String` - *id*, asset id.
+    - `String` - *alias*, name of the asset.
+    - `String` - *issuance_program*, control program of the issuance of asset.
 
 ##### Example
 
@@ -851,7 +870,13 @@ none
 
 ##### Returns
 
-`Array of Object`
+- `Array of Object`, balances owned by the account.
+  - `Object`:
+    - `String` - *account_id*, account id.
+    - `String` - *account_alias*, name of account.
+    - `String` - *asset_id*, asset id.
+    - `String` - *asset_alias*, name of asset.
+    - `Integer` - *amount*, specified asset balance of account.
 
 ##### Example
 
