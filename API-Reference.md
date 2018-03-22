@@ -21,7 +21,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`*create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`*delete-key`](#delete-key)
-* [`*reset-key-password`](#reset-key-password)
+* [`reset-key-password`](#reset-key-password)
 * [`*export-private-key`](#export-private-key)
 * [`*import-private-key`](#import-private-key)
 * [`*create-account`](#create-account)
