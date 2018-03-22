@@ -19,7 +19,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 * [`get-block-count`](#get-block-count)
 * [`*create-key`](#create-key)
-* [`*list-keys`](#list-keys)
+* [`list-keys`](#list-keys)
 * [`*delete-key`](#delete-key)
 * [`*reset-key-password`](#reset-key-password)
 * [`*export-private-key`](#export-private-key)
