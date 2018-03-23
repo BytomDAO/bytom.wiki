@@ -45,7 +45,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`sign-transaction`](#sign-transaction)
 * [`submit-transaction`](#submit-transaction)
 * [`get-transaction`](#get-transaction)
-* [`$list-transactions`](#list-transactions)
+* [`*list-transactions`](#list-transactions)
 * [`get-block`](#get-block)
 * [`$get-work`](#get-work)
 * [`$submit-work`](#submit-work)
@@ -1289,12 +1289,32 @@ curl -X POST get-transaction -d {"tx_id":"277aa67c2f9b1d340c0be53e81952706a444e1
 
 optional:
 
-- `String` - *id*, id of transaction.
+- `String` - *tx_id*, transaction id, hash of transaction.
+- `String` - *account_id*, id of account.
 - `Bool`   - *detail* , flag of required transactions data ,default false (only return transaction summary) 
 
 ##### Returns
 
-`Array of Object`
+`Array of Object`, transaction array.
+
+optional:
+
+  - `Object`:(summary transaction)
+    - `String` - *tx_id*, transaction id, hash of the transaction.
+    - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+    - `Array of Object` - *inputs*, object of inputs for the transaction.
+    - `Array of Object` - *outputs*, object of outputs for the transaction.
+
+  - `Object`:(detail transaction)
+    - `Integer` - *block_height*, block height where this transaction was in.
+    - `String` - *block_hash*, hash of the block where this transaction was in.
+    - `String` - *block_transactions_count*, transaction count where this transaction was in the block.
+    - `String` - *tx_id*, transaction id, hash of the transaction.
+    - `Integer` - *block_index*, position of the transaction in the block.
+    - `Boolean` - *status_fail*, whether the state of the request has failed.
+    - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+    - `Array of Object` - *inputs*, object of inputs for the transaction.
+    - `Array of Object` - *outputs*, object of outputs for the transaction.
 
 ##### Example
 
@@ -1303,59 +1323,170 @@ list all the available transactions:
 ```js
 // Request
 curl -X POST list-transactions -d {}
+
+// Result
+[
+  {
+    "block_time": 1521771059,
+    "inputs": [
+      {
+        "arbitrary": "c4a4",
+        "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "type": "coinbase"
+      }
+    ],
+    "outputs": [
+      {
+        "account_alias": "default",
+        "account_id": "0BMHBOBVG0A02",
+        "amount": 624000000000,
+        "asset_alias": "btm",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "type": "control"
+      }
+    ],
+    "tx_id": "c631a8de401913a512c338bcf4a61cb2de6cede12a7385d9d11637eaa6578f33"
+  },
+  {
+    "block_time": 1521770515,
+    "inputs": [
+      {
+        "account_alias": "default",
+        "account_id": "0BMHBOBVG0A02",
+        "amount": 624000000000,
+        "asset_alias": "btm",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "type": "spend"
+      }
+    ],
+    "outputs": [
+      {
+        "account_alias": "default",
+        "account_id": "0BMHBOBVG0A02",
+        "amount": 563980000000,
+        "asset_alias": "btm",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "type": "control"
+      },
+      {
+        "account_alias": "alice",
+        "account_id": "0BMHDI1P00A04",
+        "amount": 60000000000,
+        "asset_alias": "btm",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "type": "control"
+      }
+    ],
+    "tx_id": "1151ce5c7b32b8755b5e48109ec7ed956fb1783eaea9558bf5a2ad957825e4b7"
+  }
+]
 ```
 
-list the transaction matching the given id:
+list the transaction matching the given tx_id with detail:
 
 ```js
 // Request
-curl -X POST list-transactions -d '{"id": "31b33cefeac572a2c2a6ae233fc1f1cbb6c5c4ed1cb569909a97286d30824a5a","detail":true}'
+curl -X POST list-transactions -d '{"tx_id": "1151ce5c7b32b8755b5e48109ec7ed956fb1783eaea9558bf5a2ad957825e4b7","detail": true}'
 
 // Result
-{
-    "status": "success",
-    "data": [
-        {
-            "id": "31b33cefeac572a2c2a6ae233fc1f1cbb6c5c4ed1cb569909a97286d30824a5a",
-            "timestamp": "2018-01-22T07:36:46.08Z",
-            "block_id": "2741033a9e1c00f74b02f6d9b90bd9f8d4a694e787326bbad2a3ca57cd030000",
-            "block_height": 397,
-            "position": 0,
-            "block_transactions_count": 1,
-            "reference_data": {},
-            "inputs": [
-                {
-                    "type": "coinbase",
-                    "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
-                    "asset_definition": {},
-                    "amount": 0,
-                    "reference_data": {},
-                    "arbitrary": "c68d"
-                }
-            ],
-            "outputs": [
-                {
-                    "type": "control",
-                    "id": "991b5e689cc2ab20945018623fadbd3e6a3979cccc567f4dee76d4317694a960",
-                    "position": 0,
-                    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                    "asset_alias": "btm",
-                    "asset_definition": {
-                        "decimals": 8,
-                        "description": "Bytom Official Issue",
-                        "name": "btm",
-                        "symbol": "btm"
-                    },
-                    "amount": 624000000000,
-                    "account_id": "095S8HFP00A02",
-                    "account_alias": "alice",
-                    "control_program": "00142936749173328eb71e1b98ac6b4240fbcfd3e056",
-                    "reference_data": {}
-                }
-            ]
-        }
-    ]
-}
+[
+  {
+    "block_hash": "aef9ef8440c22eea79a608b11224015d72f80d117afc94e2c1e243d2a4b4264f",
+    "block_height": 65,
+    "block_index": 1,
+    "block_time": 1521770515,
+    "block_transactions_count": 2,
+    "inputs": [
+      {
+        "account_alias": "default",
+        "account_id": "0BMHBOBVG0A02",
+        "amount": 624000000000,
+        "asset_alias": "btm",
+        "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "spent_output_id": "075bb0f790b973f212ce4790df38579d0675011c1cc57f7870b05086a8d9781c",
+        "type": "spend"
+      }
+    ],
+    "outputs": [
+      {
+        "account_alias": "default",
+        "account_id": "0BMHBOBVG0A02",
+        "amount": 563980000000,
+        "asset_alias": "btm",
+        "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014b1c61390b550b04f7185fff188347fbefae4a6e0",
+        "id": "9b74c3b319359031bc2a05ea3301390929c9671dee6ecadcf8487bcb3f83effc",
+        "position": 0,
+        "type": "control"
+      },
+      {
+        "account_alias": "alice",
+        "account_id": "0BMHDI1P00A04",
+        "amount": 60000000000,
+        "asset_alias": "btm",
+        "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "001495f14dd5327a7e0ec09e313d118448076a49d45c",
+        "id": "b550565e376b0077e992963b78986129d94cc3ffecf12e3008c9ccd0b2c0c47e",
+        "position": 1,
+        "type": "control"
+      }
+    ],
+    "status_fail": false,
+    "tx_id": "1151ce5c7b32b8755b5e48109ec7ed956fb1783eaea9558bf5a2ad957825e4b7"
+  }
+]
+```
+
+list the transaction matching the given account_id:
+
+```js
+// Request
+curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
+
+// Result
+[
+  {
+    "block_time": 1521770566,
+    "inputs": [
+      {
+        "account_alias": "alice",
+        "account_id": "0BMHDI1P00A04",
+        "amount": 60000000000,
+        "asset_alias": "btm",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "type": "spend"
+      },
+      {
+        "amount": 10000,
+        "asset_alias": "gold",
+        "asset_id": "951a9b58ef06e5cc89dec48ea9b3e0b608cd4da06f0e06b7415245d8ba1e393c",
+        "type": "issue"
+      }
+    ],
+    "outputs": [
+      {
+        "account_alias": "alice",
+        "account_id": "0BMHDI1P00A04",
+        "amount": 59980000000,
+        "asset_alias": "btm",
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "type": "control"
+      },
+      {
+        "account_alias": "alice",
+        "account_id": "0BMHDI1P00A04",
+        "amount": 10000,
+        "asset_alias": "gold",
+        "asset_id": "951a9b58ef06e5cc89dec48ea9b3e0b608cd4da06f0e06b7415245d8ba1e393c",
+        "type": "control"
+      }
+    ],
+    "tx_id": "ecfd146da57b0958d4f5495ab748e63616c229bc3cf771ffd9a7cbdcb2129ad1"
+  }
+]
 ```
 
 ----
