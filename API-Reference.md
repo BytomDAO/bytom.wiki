@@ -466,7 +466,10 @@ curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id"
 
 ##### Parameters
 
-none
+optional:
+
+- `String` - *account_alias*, alias of account.
+- `String` - *account_id*, id of account.
 
 ##### Returns
 
@@ -478,7 +481,7 @@ none
 
 ##### Example
 
-list all the addresses.
+list all the addresses:
 
 ```js
 // Request
@@ -495,6 +498,32 @@ curl -X POST list-addresses -d {}
     "account_alias": "bob",
     "account_id": "086KQD75G0A04",
     "address": "bm1qfkf3tyc95m0axv2mfnjsnu7l0h5tyfnpgpud4lsz5m0xkqmhgy9sd4x24h"
+  }
+]
+```
+
+list all the addresses by account_id or account_alias:
+
+```js
+// Request
+curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id": "086KQD75G0A02"}'
+
+// Result
+[
+  {
+    "account_alias": "alice",
+    "account_id": "086KQD75G0A02",
+    "address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"
+  },
+  {
+    "account_alias": "alice",
+    "account_id": "086KQD75G0A02",
+    "address": "bm1qew4h5uvt5ssrtg2alms0j77r94c30m78ucrcxy"
+  },
+  {
+    "account_alias": "alice",
+    "account_id": "086KQD75G0A02",
+    "address": "bm1qgnp4lte7wge0rsekevjlrdh39vkzz0c2alheue"
   }
 ]
 ```
