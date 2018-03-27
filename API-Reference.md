@@ -17,7 +17,6 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 ## API methods
 
-* [`get-block-count`](#get-block-count)
 * [`*create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`*delete-key`](#delete-key)
@@ -46,35 +45,10 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`submit-transaction`](#submit-transaction)
 * [`get-transaction`](#get-transaction)
 * [`*list-transactions`](#list-transactions)
+* [`get-block-count`](#get-block-count)
 * [`get-block`](#get-block)
 * [`$get-work`](#get-work)
 * [`$submit-work`](#submit-work)
-
-----
-
-#### `get-block-count`
-
-##### Parameters
-
-none
-
-##### Returns
-
-`Object`:
-
-- `Integer` - *block_count*, block height of the blockchain.
-
-##### Example
-
-```js
-// Request
-curl -X POST get-block-count
-
-// Result
-{
-    "block_count": 519
-}
-```
 
 ----
 
@@ -529,6 +503,7 @@ curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id"
 ```
 
 ----
+
 #### `validate-address`
 
 ##### Parameters
@@ -1519,6 +1494,33 @@ curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
 ```
 
 ----
+
+#### `get-block-count`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *block_count*, block height of the blockchain.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-block-count
+
+// Result
+{
+    "block_count": 519
+}
+```
+
+----
+
 #### `get-block`
 
 ##### Parameters
@@ -1587,6 +1589,8 @@ curl -X POST get-block -d {"block_height": 43, "block_hash": "886a8e85b275e7d65b
 }
 ```
 
+----
+
 #### `get-work`
 
 ##### Parameters
@@ -1609,6 +1613,8 @@ type WorkResp struct {
 curl -X POST get-work -d '{}'
 {"Header":"01017d167546e5da2b7d121d404b2f4654510b7c24df2ee34006bbbb6b9e3f9fffbdac0000000000000000000000000000000000000000000000000000000000000000d2b5cbd30540887743ecac37228e1bc112e72c62b571a9167c13b3f2e20e089dd3daca7f20be000000000000000000000000000000000000000000000000000000000000000002010000ffffff838080808020"}
 ```
+
+----
 
 #### `submit-work`
 
