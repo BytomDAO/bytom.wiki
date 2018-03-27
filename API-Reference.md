@@ -46,6 +46,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`get-transaction`](#get-transaction)
 * [`*list-transactions`](#list-transactions)
 * [`get-block-count`](#get-block-count)
+* [`*get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
 * [`$get-work`](#get-work)
 * [`$submit-work`](#submit-work)
@@ -1505,7 +1506,7 @@ none
 
 `Object`:
 
-- `Integer` - *block_count*, block height of the blockchain.
+- `Integer` - *block_count*, recent block height of the blockchain.
 
 ##### Example
 
@@ -1516,6 +1517,32 @@ curl -X POST get-block-count
 // Result
 {
     "block_count": 519
+}
+```
+
+----
+
+#### `get-block-hash`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `String` - *block_hash*, recent block hash of the blockchain.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-block-hash
+
+// Result
+{
+  "block_hash": "997bf5cecb4df097991a7a121a7fd3cb5a404fa856e3d6032c791ac07bc7c74c"
 }
 ```
 
