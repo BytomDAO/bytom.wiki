@@ -1651,7 +1651,6 @@ curl -X POST get-work -d '{}'
 
 ##### Parameters
 
-`Object`:
 type SubmitWorkReq struct {
 	BlockHeader *types.BlockHeader `json:"block_header"`
 }
