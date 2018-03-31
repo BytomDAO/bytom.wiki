@@ -49,7 +49,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`*get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
 * [`get-work`](#get-work)
-* [`$submit-work`](#submit-work)
+* [`submit-work`](#submit-work)
 
 ----
 
@@ -1652,37 +1652,11 @@ curl -X POST get-work -d '{}'
 ##### Parameters
 
 `Object`:
-
-- `header` - `legacy.BlockHeader`
+type SubmitWorkReq struct {
+	BlockHeader *types.BlockHeader `json:"block_header"`
+}
 
 ##### Returns
 
-none
-
-##### legacy.BlockHeader
-```go
-// BlockHeader describes necessary data of the block.
-type BlockHeader struct {
-    // Version of the block.
-    Version uint64
-
-    // Height of the block in the block chain.
-    // Initial block has height 1.
-    Height uint64
-
-    // Hash of the previous block in the block chain.
-    PreviousBlockHash bc.Hash
-
-    Seed bc.Hash
-
-    // Time of the block in seconds.
-    Timestamp uint64
-
-    TransactionStatus bc.TransactionStatus
-
-    BlockCommitment
-
-    Nonce uint64
-    Bits  uint64
-}
+bool if success
 ```
