@@ -1628,7 +1628,7 @@ none
 
 `Object`:
 
-- `WorkResp`
+- `GetWorkResp`
 ```go
 type GetWorkResp struct {
 	BlockHeader *types.BlockHeader `json:"block_header"`
@@ -1650,11 +1650,11 @@ curl -X POST get-work -d '{}'
 #### `submit-work`
 
 ##### Parameters
-
+```go
 type SubmitWorkReq struct {
 	BlockHeader *types.BlockHeader `json:"block_header"`
 }
-
+```
 ##### Returns
 
 bool if success
