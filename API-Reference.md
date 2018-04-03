@@ -45,6 +45,11 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`submit-transaction`](#submit-transaction)
 * [`get-transaction`](#get-transaction)
 * [`*list-transactions`](#list-transactions)
+* [`*create-transaction-feed`](#create-transaction-feed)
+* [`*get-transaction-feed`](#get-transaction-feed)
+* [`*list-transaction-feeds`](#list-transaction-feeds)
+* [`*delete-transaction-feed`](#delete-transaction-feed)
+* [`*update-transaction-feed`](#update-transaction-feed)
 * [`get-block-count`](#get-block-count)
 * [`*get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
@@ -1492,6 +1497,162 @@ curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
     "tx_id": "ecfd146da57b0958d4f5495ab748e63616c229bc3cf771ffd9a7cbdcb2129ad1"
   }
 ]
+```
+
+----
+
+#### `create-transaction-feed`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *alias*, name of the transaction feed.
+- `String` - *filter*, filter of the transaction feed.
+
+##### Returns
+
+none if the transaction feed is created success.
+
+##### Example
+
+```js
+// Request
+curl -X POST create-transaction-feed -d '{"alias": "test1", "filter": "asset_id='84778a666fe453cf73b2e8c783dbc9e04bc4fd7cbb4f50caeaee99cf9967ebed' AND amount_lower_limit = 50 AND amount_upper_limit = 100"}'
+
+// Result
+```
+
+----
+
+#### `get-transaction-feed`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *alias*, name of the transaction feed.
+
+##### Returns
+
+`Object`:
+
+- `String` - *id*, id of the transaction feed.
+- `String` - *alias*, name of the transaction feed.
+- `String` - *filter*, filter of the transaction feed.
+- `Object` - *param*, param of the transaction feed.
+  - `String` - *assetid*, asset id.
+  - `Integer` - *lowerlimit*, the lower limit of asset amount.
+  - `Integer` - *upperlimit*, the upper limit of asset amount.
+  - `String` - *transtype*, type of transaction.
+
+##### Example
+
+list the available txfeed by alias:
+
+```js
+// Request
+curl -X POST get-transaction-feed -d '{"alias": "test1"}'
+
+// Result
+{
+  "alias": "test1",
+  "filter": "asset_id='84778a666fe453cf73b2e8c783dbc9e04bc4fd7cbb4f50caeaee99cf9967ebed' AND amount_lower_limit = 50 AND amount_upper_limit = 100",
+  "param": {}
+}
+```
+
+----
+
+#### `list-transaction-feeds`
+
+##### Parameters
+
+none
+
+##### Returns
+
+- `Array of Object`, the transaction feeds.
+  - `Object`:
+    - `String` - *id*, id of the transaction feed.
+    - `String` - *alias*, name of the transaction feed.
+    - `String` - *filter*, filter of the transaction feed.
+    - `Object` - *param*, param of the transaction feed.
+      - `String` - *assetid*, asset id.
+      - `Integer` - *lowerlimit*, the lower limit of asset amount.
+      - `Integer` - *upperlimit*, the upper limit of asset amount.
+      - `String` - *transtype*, type of transaction.
+
+##### Example
+
+list all the available txfeed:
+
+```js
+// Request
+curl -X POST list-transaction-feeds
+
+// Result
+[
+  {
+    "alias": "test1",
+    "filter": "asset_id='84778a666fe453cf73b2e8c783dbc9e04bc4fd7cbb4f50caeaee99cf9967ebed' AND amount_lower_limit = 50 AND amount_upper_limit = 100",
+    "param": {}
+  },
+  {
+    "alias": "test2",
+    "filter": "asset_id='cee6a588cc3fc280749021ef42d5209952a1e6feceada4e69dd8a424ad22b199' AND amount_lower_limit = 30 AND amount_upper_limit = 100",
+    "param": {}
+  }
+]
+```
+
+----
+
+#### `delete-transaction-feed`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *alias*, name of the transaction feed.
+
+##### Returns
+
+none if the transaction feed is deleted success.
+
+##### Example
+
+```js
+// Request
+curl -X POST delete-transaction-feed -d '{"alias": "test1"}'
+
+// Result
+```
+
+----
+
+#### `update-transaction-feed`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *alias*, name of the transaction feed.
+- `String` - *filter*, filter of the transaction feed.
+
+##### Returns
+
+none if the transaction feed is updated success.
+
+##### Example
+
+deleted when the txfeed exists, and create it with alias and filter:
+
+```js
+// Request
+curl -X POST update-transaction-feed -d '{"alias": "test1", "filter": "asset_id='84778a666fe453cf73b2e8c783dbc9e04bc4fd7cbb4f50caeaee99cf9967ebed' AND amount_lower_limit = 60 AND amount_upper_limit = 80"}'
+
+// Result
 ```
 
 ----
