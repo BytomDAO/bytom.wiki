@@ -58,8 +58,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`*net-info`](#net-info)
 * [`*is-mining`](#is-mining)
 * [`*gas-rate`](#gas-rate)
-* [`$get-work`](#get-work)
-* [`$submit-work`](#submit-work)
+* [`get-work`](#get-work)
+* [`submit-work`](#submit-work)
 
 ----
 
@@ -1956,17 +1956,21 @@ none
 
 `Object`:
 
-- `WorkResp`
+- `GetWorkResp`
 ```go
-type WorkResp struct {
-    Header legacy.BlockHeader
+type GetWorkResp struct {
+	BlockHeader *types.BlockHeader `json:"block_header"`
+	Seed        *bc.Hash           `json:"seed"`
 }
 ```
 ##### Example
 ```js
 // Request
 curl -X POST get-work -d '{}'
-{"Header":"01017d167546e5da2b7d121d404b2f4654510b7c24df2ee34006bbbb6b9e3f9fffbdac0000000000000000000000000000000000000000000000000000000000000000d2b5cbd30540887743ecac37228e1bc112e72c62b571a9167c13b3f2e20e089dd3daca7f20be000000000000000000000000000000000000000000000000000000000000000002010000ffffff838080808020"}
+{
+"block_header":"0101870103f2c7495164c8f3af43697e81faa21dcb2d60aa5e10ce4f233491e62420742fbeadfcd50540bef2670a5fade2e58ad4955e2375a04ad1e4cb9c104faddab43f4a79e35be253c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ffffff838080808020",
+"seed": "702bef3f1707577fd0d75b6359a2919fa216487fe306771e27710acbaa9164ce"
+}
 ```
 
 ----
@@ -1974,39 +1978,12 @@ curl -X POST get-work -d '{}'
 #### `submit-work`
 
 ##### Parameters
-
-`Object`:
-
-- `header` - `legacy.BlockHeader`
-
+```go
+type SubmitWorkReq struct {
+	BlockHeader *types.BlockHeader `json:"block_header"`
+}
+```
 ##### Returns
 
-none
-
-##### legacy.BlockHeader
-```go
-// BlockHeader describes necessary data of the block.
-type BlockHeader struct {
-    // Version of the block.
-    Version uint64
-
-    // Height of the block in the block chain.
-    // Initial block has height 1.
-    Height uint64
-
-    // Hash of the previous block in the block chain.
-    PreviousBlockHash bc.Hash
-
-    Seed bc.Hash
-
-    // Time of the block in seconds.
-    Timestamp uint64
-
-    TransactionStatus bc.TransactionStatus
-
-    BlockCommitment
-
-    Nonce uint64
-    Bits  uint64
-}
+bool if success
 ```
