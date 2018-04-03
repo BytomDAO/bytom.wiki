@@ -53,6 +53,11 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`get-block-count`](#get-block-count)
 * [`*get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
+* [`*get-block-header-by-height`](#get-block-header-by-height)
+* [`*get-block-header-by-hash`](#get-block-header-by-hash)
+* [`*net-info`](#net-info)
+* [`*is-mining`](#is-mining)
+* [`*gas-rate`](#gas-rate)
 * [`$get-work`](#get-work)
 * [`$submit-work`](#submit-work)
 
@@ -1238,7 +1243,7 @@ curl -X POST submit-transaction -d '{"raw_transaction":"07010000010161015ffe8bdb
 
 ```js
 // Request
-curl -X POST get-transaction -d {"tx_id":"277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e"}
+curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e"}'
 
 // Result
 {
@@ -1730,7 +1735,7 @@ get specified block information by block_hash or block_height, if both exists, t
 
 ```js
 // Request
-curl -X POST get-block -d {"block_height": 43, "block_hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9"}
+curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9"}'
 
 // Result
 {
@@ -1774,6 +1779,168 @@ curl -X POST get-block -d {"block_height": 43, "block_hash": "886a8e85b275e7d65b
     }
   ],
   "version": 1
+}
+```
+
+----
+
+#### `get-block-header-by-height`
+
+##### Parameters
+
+`Object`:
+
+- `Integer` - *block_height*, height of block.
+
+##### Returns
+
+`Object`:
+
+- `Object` - *block_header*, header of block.
+- `Integer` - *reward*, reward.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-block-header-by-height -d '{"block_height": 43}'
+
+// Result
+{
+  "block_header": {
+    "bits": 2305843009222082600,
+    "height": 43,
+    "nonce": 3,
+    "previous_block_hash": "2c72ccbd53b92a4f9423c5b610b4e106bbe8fbf3ecf2e16a1266b17ee323ff9d",
+    "timestamp": 1521614189,
+    "transaction_merkle_root": "77d40262cfeca3a16d4587132974552ef00951e43ce567a26801ebc3dbdb4d96",
+    "transaction_status_hash": "53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
+    "version": 1
+  },
+  "reward": 2000
+}
+```
+
+----
+
+#### `get-block-header-by-hash`
+
+##### Parameters
+
+`Object`:
+
+- `Integer` - *block_hash*, hash of block.
+
+##### Returns
+
+`Object`:
+
+- `Object` - header of block.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-block-header-by-hash -d '{"block_hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9"}'
+
+// Result
+{
+  "bits": 2305843009222082600,
+  "height": 43,
+  "nonce": 3,
+  "previous_block_id": "2c72ccbd53b92a4f9423c5b610b4e106bbe8fbf3ecf2e16a1266b17ee323ff9d",
+  "timestamp": 1521614189,
+  "transactions_root": "77d40262cfeca3a16d4587132974552ef00951e43ce567a26801ebc3dbdb4d96",
+  "transaction_status_hash": "53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
+  "version": 1
+}
+```
+
+----
+
+#### `net-info`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *listening*, whether the node is listening.
+- `Boolean` - *syncing*, whether the node is syncing.
+- `Boolean` - *mining*, whether the node is mining.
+- `Integer` - *peer_count*, current count of connected peers.
+- `Integer` - *current_block*, current block height in the node's blockchain.
+- `Integer` - *highest_block*, current highest block of the connected peers.
+
+##### Example
+
+```js
+// Request
+curl -X POST net-info
+
+// Result
+{
+  "listening": true,
+  "syncing": true,
+  "mining": true,
+  "peer_count": 0,
+  "current_block": 627,
+  "highest_block": 0
+}
+```
+
+----
+
+#### `is-mining`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *isMining*, whether the node is mining.
+
+##### Example
+
+```js
+// Request
+curl -X POST is-mining
+
+// Result
+{
+  "isMining": true
+}
+```
+
+----
+
+#### `gas-rate`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *gasRate*, gas rate.
+
+##### Example
+
+```js
+// Request
+curl -X POST gas-rate
+
+// Result
+{
+  "gasRate": 1000
 }
 ```
 
