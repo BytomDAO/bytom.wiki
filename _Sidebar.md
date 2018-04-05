@@ -1,5 +1,4 @@
-[Bytom](https://github.com/Bytom/bytom/wiki)
-============================================
+## [Bytom Guide]
 
 [[API-Reference]]
 
@@ -10,3 +9,5 @@
 [[FAQ-in-Testnet-testing-(产品测试中的常见问题)]]
 
 [[资产账户和普通账户的创建步骤]]
+
+## [中文指南]
