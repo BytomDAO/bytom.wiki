@@ -1,6 +1,7 @@
 # Welcome to the Bytom Wiki
 
-This is the community maintained wiki covering all sorts of information about bytom,suggestions and contributions are welcome
+This is the community maintained wiki covering all sorts of information about bytom.
+suggestions and contributions are welcome.
 
 ### What is Bytom
 

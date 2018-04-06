@@ -1,13 +1,13 @@
 ## Bytom Guide
 
-[[API Reference]]
+[[API-Reference]]
 
-[[Common Commands of Bytom]]
+[[Common-Commands-of-Bytom]]
 
-[[Dashboard Tutorial]]
+[[Dashboard-Tutorial]]
 
-[[FAQ in Testnet Testing]]
+[[FAQ-in-Testnet-Testing]]
 
-[[Managing Accounts]]
+[[Managing-Accounts]]
 
 ## 中文指南
