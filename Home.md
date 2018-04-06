@@ -12,7 +12,7 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 - [Common-Commands-of-Bytom](Common-Commands-of-Bytom)
 - [Dashboard-Tutorial](Dashboard-Tutorial)
 - [FAQ-in-Testnet-testing](FAQ-in-Testnet-testing)
-- [Managing Accounts](Managing Accounts)
+- [Managing Accounts](Managing%3A%20Accounts)
 
 ### Join us
 
