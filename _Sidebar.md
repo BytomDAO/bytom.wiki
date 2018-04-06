@@ -1,13 +1,13 @@
-## [Bytom Guide]
+## Bytom Guide
 
 [[API-Reference]]
 
-[[Common-Commands-of-Bytom-(bytom的常用操作)]]
+[[Common-Commands-of-Bytom]]
 
-[[dashboard-tutorial]]
+[[Dashboard-Tutorial]]
 
-[[FAQ-in-Testnet-testing-(产品测试中的常见问题)]]
+[[FAQ-in-Testnet-testing]]
 
-[[资产账户和普通账户的创建步骤]]
+[[Managing Accounts]]
 
-## [中文指南]
+## 中文指南
