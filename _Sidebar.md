@@ -1,13 +1,23 @@
-## Bytom Guide
+[[home]]
 
-[[API-Reference]]
+## Installation Instructions
 
-[[Common-Commands-of-Bytom]]
+[Build and Install](https://github.com/Bytom/bytom/blob/master/README.md)
+
+## Usage
+
+[[Managing-Accounts]]
 
 [[Dashboard-Tutorial]]
 
+## Issue
+
 [[FAQ-in-Testnet-Testing]]
 
-[[Managing-Accounts]]
+[[Common-Commands-of-Bytom]]
+
+## API
+
+[[API-Reference]]
 
 ## 中文指南
