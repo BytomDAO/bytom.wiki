@@ -19,5 +19,3 @@
 ## API
 
 [[API-Reference]]
-
-## 中文指南
