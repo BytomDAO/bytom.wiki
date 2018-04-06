@@ -8,10 +8,10 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 
 ### Wiki Navigation
 
-- [API-Reference](API-Reference)
-- [Common-Commands-of-Bytom](Common-Commands-of-Bytom)
-- [Dashboard-Tutorial](Dashboard-Tutorial)
-- [FAQ-in-Testnet-testing](FAQ-in-Testnet-testing)
+- [API Reference](API%3A%20Reference)
+- [Common Commands of Bytom](Common%3A%20Commands%3A%20of%3A%20Bytom)
+- [Dashboard Tutorial](Dashboard%3A%20Tutorial)
+- [FAQ in Testnet testing](FAQ%3A%20in%3A%20Testnet%3A%20testing)
 - [Managing Accounts](Managing%3A%20Accounts)
 
 ### Join us
