@@ -17,7 +17,7 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 
 ### Join us
 
-1. If you are an English speaker and want to ask some questions about Bytom, you can join in our [official Discord](https://discord.gg/wNy6edY) channel [#develop](https://discord.gg/zukpkkX) or our Google group[bytom-official](https://groups.google.com/forum/#!forum/bytom-official).
+1. If you are an English speaker and want to ask some questions about Bytom, you can join in our [official Discord](https://discord.gg/wNy6edY) channel [#develop](https://discord.gg/zukpkkX) or our Google group [bytom-official](https://groups.google.com/forum/#!forum/bytom-official).
 
 
 2. If you are a Chinese blockchain developer, welcome to join in our WeChat group for Testnet testing:
