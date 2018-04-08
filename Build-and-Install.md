@@ -1,0 +1,51 @@
+# Installation Instructions
+
+Follow the appropriate link below to find installation instructions for your platform.
+
+* [Installation Instructions for Mac OS X](Build-and-install#1-Installation-Instructions-for-Mac-OS-X)
+* [Installation Instructions for Windows](Build-and-install#2-Installation-Instructions-for-Windows)
+* Installation Instructions for Linux
+  * [ubuntu](Build-and-install#3-Installation-Instructions-for-ubuntu)  
+
+* [Usage instructions for Docker](Build-and-install#4-Usage-instructions-for-Docker)
+
+# Installation Instructions for Mac OS X
+
+
+# Installation Instructions for Windows
+
+
+# Installation Instructions for ubuntu
+
+## Build from source
+
+### Requirements
+
+- [Go](https://golang.org/doc/install) version 1.8 or higher, with `$GOPATH` set to your preferred directory
+
+### Installation
+
+Ensure Go with the supported version is installed properly:
+
+```bash
+$ go version
+$ go env GOROOT GOPATH
+```
+
+#### Get the source code
+
+``` bash
+$ git clone https://github.com/Bytom/bytom $GOPATH/src/github.com/bytom
+```
+
+#### Build
+
+``` bash
+$ cd $GOPATH/src/github.com/bytom
+$ make bytomd    # build bytomd
+$ make bytomcli  # build bytomcli
+```
+
+When successfully building the project, the `bytom` and `bytomcli` binary should be present in `cmd/bytomd` and `cmd/bytomcli` directory, respectively.
+
+# Usage instructions for Docker

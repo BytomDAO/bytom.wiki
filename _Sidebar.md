@@ -2,7 +2,7 @@
 
 ## Installation Instructions
 
-[Build and Install](https://github.com/Bytom/bytom/blob/master/README.md)
+[[Build and Install]]
 
 ## Usage
 
