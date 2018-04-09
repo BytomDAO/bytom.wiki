@@ -2,7 +2,7 @@
 
 Follow the appropriate link below to find installation instructions for your platform.
 
-* [Installation Instructions for Mac OS X](Build-and-install#1-Installation-Instructions-for-Mac-OS-X)
+* [Installation Instructions for Mac OS X](Build-and-install#1-installation-instructions-for-mac-os-x)
 * [Installation Instructions for Windows](Build-and-install#2-Installation-Instructions-for-Windows)
 * Installation Instructions for Linux
   * [ubuntu](Build-and-install#3-Installation-Instructions-for-ubuntu)  
@@ -14,6 +14,19 @@ Follow the appropriate link below to find installation instructions for your pla
 
 # Installation Instructions for Windows
 
+## Binaries
+
+Download the zip,[release](https://github.com/Bytom/bytom/releases)
+
+Unzip the file "bytomd-windows.exe"
+
+Open the cmd.exe(if you double click the exe,it will prompt you to open cmd.exe)
+
+```bash
+> bytomd-windows.exe init --chain_id testnet  
+> bytomd-windows.exe node --mining
+```
+You will see the dashboard open,It work
 
 # Installation Instructions for ubuntu
 
