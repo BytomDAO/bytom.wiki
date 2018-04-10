@@ -3,9 +3,9 @@
 Follow the appropriate link below to find installation instructions for your platform.
 
 * [Installation Instructions for Mac OS X](Build-and-install#installation-instructions-for-mac-os-x)
-* [Installation Instructions for Windows](Build-and-install#Installation-Instructions-for-Windows)
+* [Installation Instructions for Windows](Build-and-install#installation-instructions-for-windows)
 * Installation Instructions for Linux
-  * [ubuntu](Build-and-install#Installation-Instructions-for-ubuntu)  
+  * [ubuntu](Build-and-install#installation-instructions-for-ubuntu)  
 
 * [Usage instructions for Docker](Build-and-install#Usage-instructions-for-Docker)
 
