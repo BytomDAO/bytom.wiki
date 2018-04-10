@@ -2,21 +2,32 @@
 
 Follow the appropriate link below to find installation instructions for your platform.
 
-* [Installation Instructions for Mac OS X](Build-and-install#1-installation-instructions-for-mac-os-x)
-* [Installation Instructions for Windows](Build-and-install#2-Installation-Instructions-for-Windows)
+* [Installation Instructions for Mac OS X](Build-and-install#installation-instructions-for-mac-os-x)
+* [Installation Instructions for Windows](Build-and-install#Installation-Instructions-for-Windows)
 * Installation Instructions for Linux
-  * [ubuntu](Build-and-install#3-Installation-Instructions-for-ubuntu)  
+  * [ubuntu](Build-and-install#Installation-Instructions-for-ubuntu)  
 
-* [Usage instructions for Docker](Build-and-install#4-Usage-instructions-for-Docker)
+* [Usage instructions for Docker](Build-and-install#Usage-instructions-for-Docker)
 
 # Installation Instructions for Mac OS X
 
+## Binaries
+
+Download the tgz, [release](https://github.com/Bytom/bytom/releases)
+
+open terminal
+
+```bash
+> ./bytom-0.4.5-darwin_amd64 init --chain_id testnet  
+> ./bytom-0.4.5-darwin_amd64 --mining
+```
+You will see the dashboard open,It work!
 
 # Installation Instructions for Windows
 
 ## Binaries
 
-Download the zip,[release](https://github.com/Bytom/bytom/releases)
+Download the zip, [release](https://github.com/Bytom/bytom/releases)
 
 Unzip the file "bytomd-windows.exe"
 
@@ -26,7 +37,7 @@ Open the cmd.exe(if you double click the exe,it will prompt you to open cmd.exe)
 > bytomd-windows.exe init --chain_id testnet  
 > bytomd-windows.exe node --mining
 ```
-You will see the dashboard open,It work
+You will see the dashboard open,It work!
 
 # Installation Instructions for ubuntu
 
