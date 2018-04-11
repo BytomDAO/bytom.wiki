@@ -57,6 +57,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`*get-block-header-by-hash`](#get-block-header-by-hash)
 * [`*net-info`](#net-info)
 * [`*is-mining`](#is-mining)
+* [`*set-mining`](#set-mining)
 * [`*gas-rate`](#gas-rate)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
@@ -1916,6 +1917,26 @@ curl -X POST is-mining
 {
   "isMining": true
 }
+```
+
+----
+
+### `set-mining`
+
+##### Parameters
+
+`Object`:
+
+- `Boolean` - *is-mining*
+
+##### Example
+
+```js
+// Request
+curl -X POST set-mining -d '{"is_mining": true}'
+
+// Result
+
 ```
 
 ----
