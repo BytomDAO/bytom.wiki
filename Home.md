@@ -24,4 +24,4 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 
 欢迎中国区块链开发者加入 Bytom 开发者社区！
 
-微信添加：_keduo7151_
+微信添加：_matrix2140_
