@@ -19,7 +19,7 @@ open terminal
 
 ```bash
 > ./bytom-0.4.5-darwin_amd64 init --chain_id testnet  
-> ./bytom-0.4.5-darwin_amd64 --mining
+> ./bytom-0.4.5-darwin_amd64 node --mining
 ```
 You will see the dashboard open,It work!
 
