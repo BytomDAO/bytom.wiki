@@ -21,8 +21,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-keys`](#list-keys)
 * [`delete-key`](#delete-key)
 * [`reset-key-password`](#reset-key-password)
-* [`*export-private-key`](#export-private-key)
-* [`*import-private-key`](#import-private-key)
+* [`export-private-key`](#export-private-key)
+* [`import-private-key`](#import-private-key)
 * [`create-account`](#create-account)
 * [`list-accounts`](#list-accounts)
 * [`delete-account`](#delete-account)
@@ -197,7 +197,7 @@ curl -X POST reset-key-password -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd
 
 ```js
 // Request
-curl -X POST export-private-key -d '{"xpub":"02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6", "password":"123"}'
+curl -X POST export-private-key -d '{"xpub":"02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6", "password":"123456"}'
 
 // Result
 {
@@ -230,7 +230,7 @@ curl -X POST export-private-key -d '{"xpub":"02581f1a2099e1696c498901c0049a22cc3
 
 ```js
 // Request
-curl -X POST import-private-key -d '{"alias":"alice", "private_key":"2AxwqaoXGbFZ2Vqc3Pjc5zZabxBXutvn89c7TFEtpWtTU5hfbmpg9MSzhMTsQwD5Ark61s3vszKfzcZwJ6r52cVcTxUuT", "index":1, "password":"123", "account_alias":"alice"}'
+curl -X POST import-private-key -d '{"alias":"alice", "private_key":"2AxwqaoXGbFZ2Vqc3Pjc5zZabxBXutvn89c7TFEtpWtTU5hfbmpg9MSzhMTsQwD5Ark61s3vszKfzcZwJ6r52cVcTxUuT", "index":1, "password":"123456", "account_alias":"alice"}'
 
 // Result
 {
