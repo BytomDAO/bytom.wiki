@@ -43,6 +43,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`submit-transaction`](#submit-transaction)
 * [`get-transaction`](#get-transaction)
 * [`list-transactions`](#list-transactions)
+* [`get-unconfirmed-transaction`](#get-unconfirmed-transaction)
+* [`list-unconfirmed-transactions`](#list-unconfirmed-transactions)
 * [`*create-transaction-feed`](#create-transaction-feed)
 * [`*get-transaction-feed`](#get-transaction-feed)
 * [`*list-transaction-feeds`](#list-transaction-feeds)
@@ -1471,6 +1473,104 @@ curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
     "tx_id": "ecfd146da57b0958d4f5495ab748e63616c229bc3cf771ffd9a7cbdcb2129ad1"
   }
 ]
+```
+
+----
+
+#### `get-unconfirmed-transaction`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *tx_id*, transaction id, hash of transaction.
+
+##### Returns
+
+`Object`:
+
+- `String` - *id*, transaction id, hash of the transaction.
+- `Integer` - *version*, version of transaction.
+- `Integer` - *size*, size of transaction.
+- `Integer` - *time_range*, the time range of transaction.
+- `Boolean` - *status_fail*, whether the state of the request has failed.
+- `Array of Object` - *inputs*, object of inputs for the transaction.
+- `Array of Object` - *outputs*, object of outputs for the transaction.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5"}'
+
+// Result
+{
+  "id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
+  "inputs": [
+    {
+      "address": "bm1qqrm7ruecx7yrg9smtwmnmgj3umg9vcukgy5sdj",
+      "amount": 41250000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "001400f7e1f338378834161b5bb73da251e6d0566396",
+      "spent_output_id": "161b44e547a6cc68d732eb64fa38031da98211a99319e088cfe632223f9ac6d8",
+      "type": "spend"
+    }
+  ],
+  "outputs": [
+    {
+      "address": "bm1qehxd5cdnepckh5jc72ggn30havd78lsgcqmt7k",
+      "amount": 21230000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "0014cdccda61b3c8716bd258f29089c5f7eb1be3fe08",
+      "id": "a8f21ad24689c290634db85278f56d152efe6fe08bc194e5dee5127ed6d3ebee",
+      "position": 0,
+      "type": "control"
+    },
+    {
+      "address": "bm1q2me9gwccnm3ehpnrcr99gcnj730js2zfucms3r",
+      "amount": 20000000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "001456f2543b189ee39b8663c0ca546272f45f282849",
+      "id": "78219e422ea3257aeb32f6d952b5ce5560dab1d6440c9f3aebcdaad2a852d2a8",
+      "position": 1,
+      "type": "control"
+    }
+  ],
+  "size": 664,
+  "status_fail": false,
+  "time_range": 0,
+  "version": 1
+}
+```
+
+----
+
+#### `list-unconfirmed-transactions`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Array of Object`: list of transaction id.
+
+##### Example
+
+```js
+// Request
+curl -X POST list-unconfirmed-transactions -d {}
+
+// Result
+{
+  "result": [
+    "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
+    "fc2da5dfa094c2170144f149fa07a312983157aec0ec95063a1319eedcb2d23b"
+  ]
+}
 ```
 
 ----
