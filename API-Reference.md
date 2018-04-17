@@ -17,9 +17,9 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 ## API methods
 
-* [`*create-key`](#create-key)
+* [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
-* [`*delete-key`](#delete-key)
+* [`delete-key`](#delete-key)
 * [`reset-key-password`](#reset-key-password)
 * [`*export-private-key`](#export-private-key)
 * [`*import-private-key`](#import-private-key)
@@ -84,7 +84,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 ```js
 // Request
-curl -X POST create-key -d '{"alias": "alice", "password": "123"}'
+curl -X POST create-key -d '{"alias": "alice", "password": "123456"}'
 
 // Result
 {
@@ -146,7 +146,7 @@ none if the key is deleted successfully.
 
 ```js
 // Request
-curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "password": "123"}'
+curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "password": "123456"}'
 
 // Result
 ```
@@ -171,7 +171,7 @@ none if the key password is reset successfully.
 
 ```js
 // Request
-curl -X POST reset-key-password -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "old_password": "123", "new_password": "456"}'
+curl -X POST reset-key-password -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "old_password": "123456", "new_password": "654321"}'
 
 // Result
 ```
