@@ -14,7 +14,7 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 - [Dashboard Tutorial](Dashboard-Tutorial)
 - [FAQ in Testnet testing](FAQ-in-Testnet-testing)
 - [Managing Accounts](Managing-Accounts)
-- [Tensority](atensority-v1.2.pdf)
+- [Tensority](tensority-v1.2.pdf)
 
 ### Join us
 
