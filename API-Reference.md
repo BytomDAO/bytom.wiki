@@ -53,10 +53,10 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`get-block`](#get-block)
 * [`get-block-header-by-height`](#get-block-header-by-height)
 * [`get-block-header-by-hash`](#get-block-header-by-hash)
-* [`*net-info`](#net-info)
-* [`*is-mining`](#is-mining)
-* [`*set-mining`](#set-mining)
-* [`*gas-rate`](#gas-rate)
+* [`net-info`](#net-info)
+* [`is-mining`](#is-mining)
+* [`set-mining`](#set-mining)
+* [`gas-rate`](#gas-rate)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
 
@@ -1878,6 +1878,7 @@ none
 - `Integer` - *peer_count*, current count of connected peers.
 - `Integer` - *current_block*, current block height in the node's blockchain.
 - `Integer` - *highest_block*, current highest block of the connected peers.
+- `String` - *network_id*, network id.
 
 ##### Example
 
@@ -1892,7 +1893,8 @@ curl -X POST net-info
   "mining": true,
   "peer_count": 0,
   "current_block": 627,
-  "highest_block": 0
+  "highest_block": 0,
+  "network_id": "mainnet"
 }
 ```
 
@@ -1908,7 +1910,7 @@ none
 
 `Object`:
 
-- `Boolean` - *isMining*, whether the node is mining.
+- `Boolean` - *is_mining*, whether the node is mining.
 
 ##### Example
 
@@ -1918,7 +1920,7 @@ curl -X POST is-mining
 
 // Result
 {
-  "isMining": true
+  "is_mining": true
 }
 ```
 
@@ -1930,7 +1932,7 @@ curl -X POST is-mining
 
 `Object`:
 
-- `Boolean` - *is-mining*
+- `Boolean` - *is_mining*, whether the node is mining.
 
 ##### Example
 
@@ -1939,7 +1941,6 @@ curl -X POST is-mining
 curl -X POST set-mining -d '{"is_mining": true}'
 
 // Result
-
 ```
 
 ----
@@ -1954,7 +1955,7 @@ none
 
 `Object`:
 
-- `Integer` - *gasRate*, gas rate.
+- `Integer` - *gas_rate*, gas rate.
 
 ##### Example
 
@@ -1964,7 +1965,7 @@ curl -X POST gas-rate
 
 // Result
 {
-  "gasRate": 1000
+  "gas_rate": 1000
 }
 ```
 
