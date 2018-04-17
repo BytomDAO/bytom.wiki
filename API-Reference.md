@@ -29,10 +29,10 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
 * [`validate-address`](#validate-address)
-* [`*create-access-token`](#create-access-token)
-* [`*list-access-tokens`](#list-access-tokens)
-* [`*delete-access-token`](#delete-access-token)
-* [`*check-access-token`](#check-access-token)
+* [`create-access-token`](#create-access-token)
+* [`list-access-tokens`](#list-access-tokens)
+* [`delete-access-token`](#delete-access-token)
+* [`check-access-token`](#check-access-token)
 * [`*create-asset`](#create-asset)
 * [`*list-assets`](#list-assets)
 * [`*update-asset-alias`](#update-asset-alias)
@@ -631,7 +631,7 @@ curl -X POST delete-access-token -d '{"id": "token1"}'
 `Object`:
 
 - `String` - *id*, token ID.
-- `String` - *secret*, secret of token.
+- `String` - *secret*, secret of token, the second part of the colon division for token.
 
 ##### Returns
 
