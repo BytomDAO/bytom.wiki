@@ -33,10 +33,9 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-access-tokens`](#list-access-tokens)
 * [`delete-access-token`](#delete-access-token)
 * [`check-access-token`](#check-access-token)
-* [`*create-asset`](#create-asset)
-* [`*list-assets`](#list-assets)
-* [`*update-asset-alias`](#update-asset-alias)
-* [`*update-asset-tags`](#update-asset-tags)
+* [`create-asset`](#create-asset)
+* [`list-assets`](#list-assets)
+* [`update-asset-alias`](#update-asset-alias)
 * [`list-balances`](#list-balances)
 * [`*list-unspent-outputs`](#list-unspent-outputs)
 * [`build-transaction`](#build-transaction)
@@ -662,7 +661,6 @@ curl -X POST check-access-token -d '{"id": "token1", "secret": "1fee70f537128a20
 
 Optional:
 
-- `Object` - *tags*, asset tags.
 - `Object` - *definition*, definition of asset.
 - `String` - *access_token*, if optional when creating asset locally. However, if you want to create asset remotely, it's indispensable.
 
@@ -676,7 +674,6 @@ Optional:
 - `Array of Object` - *keys*, information of asset pubkey.
 - `String` - *definition*, definition of asset.
 - `Integer` - *quorum*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
-- `Object` - *tags*, asset tags.
 
 ##### Example
 
@@ -684,12 +681,12 @@ create asset.
 
 ```js
 // Request
-curl -X POST create-asset -d '{"alias": "gold", "root_xpubs": ["f6a16704f745a168642712060e6c5a69866147e21ec2447ae628f87d756bb68cc9b91405ad0a95f004090e864fde472f62ba97053ea109837bc89d63a64040d5"], "quorum":1}'
+curl -X POST create-asset -d '{"alias": "GOLD", "root_xpubs": ["f6a16704f745a168642712060e6c5a69866147e21ec2447ae628f87d756bb68cc9b91405ad0a95f004090e864fde472f62ba97053ea109837bc89d63a64040d5"], "quorum":1}'
 
 // Result
 {
   "id": "3c1cf4c9436e3f942cb2f1d70a584f1c61df3697698dacccdc89e46f46a003d0",
-  "alias": "gold",
+  "alias": "GOLD",
   "issuance_program": "766baa209683b893483c0a5a317bf9868a8e2a09691f8aa8c1f3e2a7bb62b157e76712e05151ad696c00c0",
   "keys": [
     {
@@ -701,8 +698,7 @@ curl -X POST create-asset -d '{"alias": "gold", "root_xpubs": ["f6a16704f745a168
     }
   ],
   "quorum": 1,
-  "definition": {},
-  "tags": {}
+  "definition": {}
 }
 ```
 
@@ -725,6 +721,12 @@ optional:
     - `String` - *id*, asset id.
     - `String` - *alias*, name of the asset.
     - `String` - *issuance_program*, control program of the issuance of asset.
+    - `Integer` - *key_index*, index of key for xpub.
+    - `Integer` - *quorum*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+    - `Array of Object` - *xpubs*, pubkey array.
+    - `String` - *type*, type of asset.
+    - `Integer` - *vm_version*, version of VM.
+    - `String` - *raw_definition_byte*, byte of asset definition.
 
 ##### Example
 
@@ -737,32 +739,30 @@ curl -X POST list-assets -d {}
 // Result
 [
   {
-    "alias": "btm",
+    "alias": "BTM",
     "definition": {
       "decimals": 8,
       "description": "Bytom Official Issue",
-      "name": "btm",
-      "symbol": "btm"
+      "name": "BTM",
+      "symbol": "BTM"
     },
     "id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
     "issue_program": "",
     "key_index": 0,
     "quorum": 0,
     "raw_definition_byte": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
-    "tags": null,
     "type": "internal",
     "vm_version": 1,
     "xpubs": null
   },
   {
-    "alias": "silver",
+    "alias": "SILVER",
     "definition": null,
     "id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730",
     "issue_program": "ae2029cd61d9ef31d40af7541f9a50831d6317fdb0870249d0564fcfa9a8f843589c5151ad",
     "key_index": 1,
     "quorum": 1,
     "raw_definition_byte": "",
-    "tags": null,
     "type": "asset",
     "vm_version": 1,
     "xpubs": [
@@ -780,14 +780,13 @@ curl -X POST list-assets -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f36812
 
 // Result
 {
-  "alias": "silver",
+  "alias": "SILVER",
   "definition": null,
   "id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730",
   "issue_program": "ae2029cd61d9ef31d40af7541f9a50831d6317fdb0870249d0564fcfa9a8f843589c5151ad",
   "key_index": 1,
   "quorum": 1,
   "raw_definition_byte": "",
-  "tags": null,
   "type": "asset",
   "vm_version": 1,
   "xpubs": [
@@ -817,33 +816,7 @@ update asset alias.
 
 ```js
 // Request
-curl -X POST update-asset-alias -d '{"old_alias":"gold", "new_alias":"silver"}'
-
-// Result
-```
-
-----
-
-#### `update-asset-tags`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *asset_info*, alias or ID of asset.
-- `Object` - *tags*, tags of asset.
-
-##### Returns
-
-none if the asset tags is updated success.
-
-##### Example
-
-update asset tags.
-
-```js
-// Request
-curl -X POST update-asset-tags -d '{"asset_info":"gold", "tags":{"xlc":"test2"}}'
+curl -X POST update-asset-alias -d '{"old_alias":"GOLD", "new_alias":"SILVER"}'
 
 // Result
 ```
