@@ -23,10 +23,9 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`reset-key-password`](#reset-key-password)
 * [`*export-private-key`](#export-private-key)
 * [`*import-private-key`](#import-private-key)
-* [`*create-account`](#create-account)
-* [`*list-accounts`](#list-accounts)
-* [`*delete-account`](#delete-account)
-* [`*update-account-tags`](#update-account-tags)
+* [`create-account`](#create-account)
+* [`list-accounts`](#list-accounts)
+* [`delete-account`](#delete-account)
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
 * [`validate-address`](#validate-address)
@@ -253,7 +252,6 @@ curl -X POST import-private-key -d '{"alias":"alice", "private_key":"2AxwqaoXGbF
 
 Optional:
 
-- `Object` - *tags*, account tags.
 - `String` - *access_token*, if optional when creating account locally. However, if you want to create account remotely, it's indispensable.
 
 ##### Returns
@@ -264,7 +262,6 @@ Optional:
 - `String` - *alias*, name of account.
 - `Integer` - *key_index*, key index of account.
 - `Integer` - *quorom*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
-- `Object` - *tags*, account tags.
 - `Array of Object` - *xpubs*, pubkey array.
 
 ##### Example
@@ -279,7 +276,6 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
   "id": "08FO663C00A02",
   "key_index": 1,
   "quorum": 1,
-  "tags": null,
   "xpubs": [
     "02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6"
   ]
@@ -306,7 +302,6 @@ optional:
     - `String` - *alias*, name of account.
     - `Integer` - *key_index*, key index of account.
     - `Integer` - *quorom*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
-    - `Object` - *tags*, account tags.
     - `Array of Object` - *xpubs*, pubkey array.
 
 ##### Example
@@ -324,7 +319,6 @@ curl -X POST list-accounts -d {}
     "id": "086KQD75G0A02",
     "key_index": 1,
     "quorum": 1,
-    "tags": null,
     "xpubs": [
       "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
     ]
@@ -334,7 +328,6 @@ curl -X POST list-accounts -d {}
     "id": "086KQO67G0A04",
     "key_index": 2,
     "quorum": 1,
-    "tags": null,
     "xpubs": [
       "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
     ]
@@ -354,7 +347,6 @@ curl -X POST list-accounts -d '{"id": "086KQD75G0A02"}'
   "id": "086KQD75G0A02",
   "key_index": 1,
   "quorum": 1,
-  "tags": null,
   "xpubs": [
     "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
   ]
@@ -382,32 +374,6 @@ none if the account is deleted successfully.
 curl -X POST delete-account -d '{"account_info": "alice"}'
 or
 curl -X POST delete-account -d '{"account_info": "08FO663C00A02"}'
-
-// Result
-```
-
-----
-
-#### `update-account-tags`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *account_info*, alias or ID of account.
-- `Object` - *tags*, account tags.
-
-##### Returns
-
-none if the `update-account-tags` action is successful.
-
-##### Example
-
-```js
-// Request
-curl -X POST update-account-tags -d '{"account_info":"alice", "tags":{"xlc":"test2"}}'
-or
-curl -X POST update-account-tags -d '{"account_info":"08FO663C00A02", "tags":{"xlc":"test2"}}'
 
 // Result
 ```
