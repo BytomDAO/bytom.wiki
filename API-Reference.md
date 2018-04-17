@@ -21,8 +21,6 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-keys`](#list-keys)
 * [`delete-key`](#delete-key)
 * [`reset-key-password`](#reset-key-password)
-* [`export-private-key`](#export-private-key)
-* [`import-private-key`](#import-private-key)
 * [`create-account`](#create-account)
 * [`list-accounts`](#list-accounts)
 * [`delete-account`](#delete-account)
@@ -174,69 +172,6 @@ none if the key password is reset successfully.
 curl -X POST reset-key-password -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "old_password": "123456", "new_password": "654321"}'
 
 // Result
-```
-
-----
-
-#### `export-private-key`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *xpub*, pubkey of the key.
-- `String` - *password*, password of the key.
-
-##### Returns
-
-`Object`:
-
-- `String` - *private_key*, private key.
-
-##### Example
-
-```js
-// Request
-curl -X POST export-private-key -d '{"xpub":"02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6", "password":"123456"}'
-
-// Result
-{
-  "private_key": "2AxwqaoXGbFZ2Vqc3Pjc5zZabxBXutvn89c7TFEtpWtTU5hfbmpg9MSzhMTsQwD5Ark61s3vszKfzcZwJ6r52cVcTxUuT"
-}
-```
-
-----
-
-#### `import-private-key`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *alias*, name of the key.
-- `String` - *private_key*, private key.
-- `Integer` - *index*, number of account address to be created.
-- `String` - *password*, password of the key.
-- `String` - *account_alias*, name of account.
-
-##### Returns
-
-`Object`:
-
-- `String` - *alias*, name of the key.
-- `String` - *xpub*, pubkey of the key.
-
-##### Example
-
-```js
-// Request
-curl -X POST import-private-key -d '{"alias":"alice", "private_key":"2AxwqaoXGbFZ2Vqc3Pjc5zZabxBXutvn89c7TFEtpWtTU5hfbmpg9MSzhMTsQwD5Ark61s3vszKfzcZwJ6r52cVcTxUuT", "index":1, "password":"123456", "account_alias":"alice"}'
-
-// Result
-{
-  "alias": "alice",
-  "xpub": "02581f1a2099e1696c498901c0049a22cc3e7f85db71c4ebb78f238d3ef8b323d2fd5c33b6f634aacdd25eb5e09c0c803077c521ef0524e4cc64d1a4420c8bc6"
-}
 ```
 
 ----
