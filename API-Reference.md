@@ -37,7 +37,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-assets`](#list-assets)
 * [`update-asset-alias`](#update-asset-alias)
 * [`list-balances`](#list-balances)
-* [`*list-unspent-outputs`](#list-unspent-outputs)
+* [`list-unspent-outputs`](#list-unspent-outputs)
 * [`build-transaction`](#build-transaction)
 * [`sign-transaction`](#sign-transaction)
 * [`submit-transaction`](#submit-transaction)
@@ -853,14 +853,14 @@ curl -X POST list-balances -d {}
       "account_alias": "default",
       "account_id": "0BDQ9AP100A02",
       "amount": 35508000000000,
-      "asset_alias": "btm",
+      "asset_alias": "BTM",
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
     },
     {
       "account_alias": "alice",
       "account_id": "0BDQARM800A04",
       "amount": 60000000000,
-      "asset_alias": "btm",
+      "asset_alias": "BTM",
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
     }
 ]
@@ -881,6 +881,20 @@ optional:
 ##### Returns
 
 - `Array of Object`, unspent output array.
+  - `Object`:
+    - `String` - *account_id*, account id.
+    - `String` - *account_alias*, name of account.
+    - `String` - *asset_id*, asset id.
+    - `String` - *asset_alias*, name of asset.
+    - `Integer` - *amount*, specified asset balance of account.
+    - `String` - *address*, address of account.
+    - `Boolean` - *change*, whether the account address is change.
+    - `String` - *id*, unspent output id.
+    - `String` - *program*, program of account.
+    - `String` - *control_program_index*, index of program.
+    - `String` - *source_id*, source unspent output id.
+    - `String` - *source_pos*, position of source unspent output id in block.
+    - `String` - *valid_height*, valid height.
 
 ##### Example
 
@@ -897,8 +911,9 @@ curl -X POST list-unspent-outputs -d {}
     "account_id": "0BKBR6VR00A06",
     "address": "bm1qv3htuvug7qdv46ywcvvzytrwrsyg0swltfa0dm",
     "amount": 2000,
-    "asset_alias": "gold",
+    "asset_alias": "GOLD",
     "asset_id": "1883cce6aab82cf9af8cd085a3115dd4a92cdb8e6a9152acd73d7ae4adb9030a",
+    "change": false,
     "control_program_index": 2,
     "id": "58f29f0f85f7bd2a91088bcbe536dee41cd0642dfb1480d3a88589bdbfd642d9",
     "program": "0014646ebe3388f01acae88ec318222c6e1c0887c1df",
@@ -911,8 +926,9 @@ curl -X POST list-unspent-outputs -d {}
     "account_id": "0BKBR2D2G0A02",
     "address": "bm1qx7ylnhszg24995d5e0nftu9e87kt9vnxcn633r",
     "amount": 624000000000,
-    "asset_alias": "btm",
+    "asset_alias": "BTM",
     "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "change": false,
     "control_program_index": 12,
     "id": "5af9d3c9b69470983377c1fc0c9125c4ac3bfd32c8d505f2a6042aade8503bc9",
     "program": "00143789f9de0242aa52d1b4cbe695f0b93facb2b266",
@@ -935,8 +951,9 @@ curl -X POST list-unspent-outputs -d '{"id": "58f29f0f85f7bd2a91088bcbe536dee41c
   "account_id": "0BKBR6VR00A06",
   "address": "bm1qv3htuvug7qdv46ywcvvzytrwrsyg0swltfa0dm",
   "amount": 2000,
-  "asset_alias": "gold",
+  "asset_alias": "GOLD",
   "asset_id": "1883cce6aab82cf9af8cd085a3115dd4a92cdb8e6a9152acd73d7ae4adb9030a",
+  "change": false,
   "control_program_index": 2,
   "id": "58f29f0f85f7bd2a91088bcbe536dee41cd0642dfb1480d3a88589bdbfd642d9",
   "program": "0014646ebe3388f01acae88ec318222c6e1c0887c1df",
