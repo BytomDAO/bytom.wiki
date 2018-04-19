@@ -6,6 +6,8 @@
 
 ## Usage
 
+[[Set-Network]]
+
 [[Managing-Accounts]]
 
 [[Dashboard-Tutorial]]
