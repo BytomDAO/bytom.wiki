@@ -10,6 +10,7 @@
 
 [[Dashboard-Tutorial]]
 
+[[Bytomd-SIMD]]
 ## Issue
 
 [[FAQ-in-Testnet-Testing]]
