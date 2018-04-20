@@ -32,6 +32,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`delete-access-token`](#delete-access-token)
 * [`check-access-token`](#check-access-token)
 * [`create-asset`](#create-asset)
+* [`get-asset`](#get-asset)
 * [`list-assets`](#list-assets)
 * [`update-asset-alias`](#update-asset-alias)
 * [`list-balances`](#list-balances)
@@ -641,15 +642,61 @@ curl -X POST create-asset -d '{"alias": "GOLD", "root_xpubs": ["f6a16704f745a168
 
 ----
 
-#### `list-assets`
+#### `get-asset`
 
 ##### Parameters
 
 `Object`:
 
-optional:
-
 - `String` - *id*, id of asset.
+
+##### Returns
+
+`Object`:
+
+- `String` - *id*, asset id.
+- `String` - *alias*, name of the asset.
+- `String` - *issuance_program*, control program of the issuance of asset.
+- `Integer` - *key_index*, index of key for xpub.
+- `Integer` - *quorum*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+- `Array of Object` - *xpubs*, pubkey array.
+- `String` - *type*, type of asset.
+- `Integer` - *vm_version*, version of VM.
+- `String` - *raw_definition_byte*, byte of asset definition.
+- `Object` - *definition*, description of asset.
+
+##### Example
+
+get asset by assetID.
+
+```js
+// Request
+curl -X POST get-asset -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730"}'
+
+// Result
+{
+  "alias": "SILVER",
+  "definition": null,
+  "id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730",
+  "issue_program": "ae2029cd61d9ef31d40af7541f9a50831d6317fdb0870249d0564fcfa9a8f843589c5151ad",
+  "key_index": 1,
+  "quorum": 1,
+  "raw_definition_byte": "",
+  "type": "asset",
+  "vm_version": 1,
+  "xpubs": [
+    "34b16ee500615cd325f8b84099f83c1ebecaca67977c5dc9b71ae32ceaf18207f996b0a9725b901d3792689b2babcb60febe3b81a684d9b56b65f67f307d453d"
+  ]
+}
+```
+
+----
+
+#### `list-assets`
+
+##### Parameters
+
+none
 
 ##### Returns
 
@@ -664,6 +711,7 @@ optional:
     - `String` - *type*, type of asset.
     - `Integer` - *vm_version*, version of VM.
     - `String` - *raw_definition_byte*, byte of asset definition.
+    - `Object` - *definition*, description of asset.
 
 ##### Example
 
@@ -709,29 +757,6 @@ curl -X POST list-assets -d {}
 ]
 ```
 
-list the asset matching the given id:
-
-```js
-// Request
-curl -X POST list-assets -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730"}'
-
-// Result
-{
-  "alias": "SILVER",
-  "definition": null,
-  "id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730",
-  "issue_program": "ae2029cd61d9ef31d40af7541f9a50831d6317fdb0870249d0564fcfa9a8f843589c5151ad",
-  "key_index": 1,
-  "quorum": 1,
-  "raw_definition_byte": "",
-  "type": "asset",
-  "vm_version": 1,
-  "xpubs": [
-    "34b16ee500615cd325f8b84099f83c1ebecaca67977c5dc9b71ae32ceaf18207f996b0a9725b901d3792689b2babcb60febe3b81a684d9b56b65f67f307d453d"
-  ]
-}
-```
-
 ----
 
 #### `update-asset-alias`
@@ -740,8 +765,8 @@ curl -X POST list-assets -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f36812
 
 `Object`:
 
-- `String` - *old_alias*, old alias of asset.
-- `String` - *new_alias*, new alias of asset.
+- `String` - *id*, id of asset.
+- `String` - *alias*, new alias of asset.
 
 ##### Returns
 
@@ -753,7 +778,7 @@ update asset alias.
 
 ```js
 // Request
-curl -X POST update-asset-alias -d '{"old_alias":"GOLD", "new_alias":"SILVER"}'
+curl -X POST update-asset-alias -d '{"id":"50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730", "alias":"GOLD"}'
 
 // Result
 ```
