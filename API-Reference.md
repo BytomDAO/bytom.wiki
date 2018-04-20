@@ -1516,7 +1516,10 @@ none
 
 ##### Returns
 
-`Array of Object`: list of transaction id.
+`Object`:
+
+- `Integer` - *total*, version of transaction.
+- `Array of Object` - *tx_ids*, list of transaction id.
 
 ##### Example
 
@@ -1526,7 +1529,8 @@ curl -X POST list-unconfirmed-transactions -d {}
 
 // Result
 {
-  "result": [
+  "total": 2,
+  "tx_ids": [
     "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
     "fc2da5dfa094c2170144f149fa07a312983157aec0ec95063a1319eedcb2d23b"
   ]
