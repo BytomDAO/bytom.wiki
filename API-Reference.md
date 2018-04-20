@@ -17,6 +17,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 ## API methods
 
+### available with wallet enable
+
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`delete-key`](#delete-key)
@@ -27,10 +29,6 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
 * [`validate-address`](#validate-address)
-* [`create-access-token`](#create-access-token)
-* [`list-access-tokens`](#list-access-tokens)
-* [`delete-access-token`](#delete-access-token)
-* [`check-access-token`](#check-access-token)
 * [`create-asset`](#create-asset)
 * [`get-asset`](#get-asset)
 * [`list-assets`](#list-assets)
@@ -42,13 +40,20 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`submit-transaction`](#submit-transaction)
 * [`get-transaction`](#get-transaction)
 * [`list-transactions`](#list-transactions)
-* [`get-unconfirmed-transaction`](#get-unconfirmed-transaction)
-* [`list-unconfirmed-transactions`](#list-unconfirmed-transactions)
+
+### available Whether or not the wallet is open
+
+* [`create-access-token`](#create-access-token)
+* [`list-access-tokens`](#list-access-tokens)
+* [`delete-access-token`](#delete-access-token)
+* [`check-access-token`](#check-access-token)
 * [`create-transaction-feed`](#create-transaction-feed)
 * [`get-transaction-feed`](#get-transaction-feed)
 * [`list-transaction-feeds`](#list-transaction-feeds)
 * [`delete-transaction-feed`](#delete-transaction-feed)
 * [`update-transaction-feed`](#update-transaction-feed)
+* [`get-unconfirmed-transaction`](#get-unconfirmed-transaction)
+* [`list-unconfirmed-transactions`](#list-unconfirmed-transactions)
 * [`get-block-count`](#get-block-count)
 * [`get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
@@ -453,136 +458,6 @@ curl -X POST validate-address -d {"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm
    "vaild": true,
    "is_local": true,
 }
-```
-
-----
-
-#### `create-access-token`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *id*, token ID.
-
-optional:
-
-- `String` - *type*, type of token.
-
-##### Returns
-
-`Object`:
-
-- `String` - *token*, access token.
-- `String` - *id*, token ID.
-- `String` - *type*, type of token.
-- `Object` - *created_at*, time to create token.
-
-##### Example
-
-create access token.
-
-```js
-// Request
-curl -X POST create-access-token -d '{"id":"token1"}'
-
-// Result
-{
-  "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
-  "id": "token1",
-  "created_at": "2018-03-20T18:56:01.043919771+08:00"
-}
-```
-
-----
-
-#### `list-access-tokens`
-
-##### Parameters
-
-none
-
-##### Returns
-
-- `Array of Object`, access token array.
-  - `Object`:
-    - `String` - *token*, access token.
-    - `String` - *id*, token ID.
-    - `String` - *type*, type of token.
-    - `Object` - *created_at*, time to create token.
-
-##### Example
-
-list all the available access tokens.
-
-```js
-// Request
-curl -X POST list-access-tokens -d {}
-
-// Result
-[
-  {
-    "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
-    "id": "token1",
-    "created_at": "2018-03-20T18:56:01.043919771+08:00"
-  },
-  {
-    "token": "alice:78598c6d9fb9e3258d01f78005d4e5725ad0d45e20af90a30b577b407d4a2edd",
-    "id": "alice",
-    "created_at": "2018-03-20T18:56:01.043919771+08:00"
-  }
-]
-```
-
-----
-
-#### `delete-access-token`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *id*, token ID.
-
-##### Returns
-
-none if the access token is deleted successfully.
-
-##### Example
-
-delete access token.
-
-```js
-// Request
-curl -X POST delete-access-token -d '{"id": "token1"}'
-
-// Result
-```
-
-----
-
-#### `check-access-token`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *id*, token ID.
-- `String` - *secret*, secret of token, the second part of the colon division for token.
-
-##### Returns
-
-none if the access token is checked valid.
-
-##### Example
-
-check whether the access token is vaild or not.
-
-```js
-// Request
-curl -X POST check-access-token -d '{"id": "token1", "secret": "1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3"}'
-
-// Result
 ```
 
 ----
@@ -1437,78 +1312,46 @@ curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
 
 ----
 
-#### `get-unconfirmed-transaction`
+#### `create-access-token`
 
 ##### Parameters
 
 `Object`:
 
-- `String` - *tx_id*, transaction id, hash of transaction.
+- `String` - *id*, token ID.
+
+optional:
+
+- `String` - *type*, type of token.
 
 ##### Returns
 
 `Object`:
 
-- `String` - *id*, transaction id, hash of the transaction.
-- `Integer` - *version*, version of transaction.
-- `Integer` - *size*, size of transaction.
-- `Integer` - *time_range*, the time range of transaction.
-- `Boolean` - *status_fail*, whether the state of the request has failed.
-- `Array of Object` - *inputs*, object of inputs for the transaction.
-- `Array of Object` - *outputs*, object of outputs for the transaction.
+- `String` - *token*, access token.
+- `String` - *id*, token ID.
+- `String` - *type*, type of token.
+- `Object` - *created_at*, time to create token.
 
 ##### Example
 
+create access token.
+
 ```js
 // Request
-curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5"}'
+curl -X POST create-access-token -d '{"id":"token1"}'
 
 // Result
 {
-  "id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
-  "inputs": [
-    {
-      "address": "bm1qqrm7ruecx7yrg9smtwmnmgj3umg9vcukgy5sdj",
-      "amount": 41250000000,
-      "asset_definition": {},
-      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "control_program": "001400f7e1f338378834161b5bb73da251e6d0566396",
-      "spent_output_id": "161b44e547a6cc68d732eb64fa38031da98211a99319e088cfe632223f9ac6d8",
-      "type": "spend"
-    }
-  ],
-  "outputs": [
-    {
-      "address": "bm1qehxd5cdnepckh5jc72ggn30havd78lsgcqmt7k",
-      "amount": 21230000000,
-      "asset_definition": {},
-      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "control_program": "0014cdccda61b3c8716bd258f29089c5f7eb1be3fe08",
-      "id": "a8f21ad24689c290634db85278f56d152efe6fe08bc194e5dee5127ed6d3ebee",
-      "position": 0,
-      "type": "control"
-    },
-    {
-      "address": "bm1q2me9gwccnm3ehpnrcr99gcnj730js2zfucms3r",
-      "amount": 20000000000,
-      "asset_definition": {},
-      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "control_program": "001456f2543b189ee39b8663c0ca546272f45f282849",
-      "id": "78219e422ea3257aeb32f6d952b5ce5560dab1d6440c9f3aebcdaad2a852d2a8",
-      "position": 1,
-      "type": "control"
-    }
-  ],
-  "size": 664,
-  "status_fail": false,
-  "time_range": 0,
-  "version": 1
+  "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
+  "id": "token1",
+  "created_at": "2018-03-20T18:56:01.043919771+08:00"
 }
 ```
 
 ----
 
-#### `list-unconfirmed-transactions`
+#### `list-access-tokens`
 
 ##### Parameters
 
@@ -1516,25 +1359,85 @@ none
 
 ##### Returns
 
-`Object`:
-
-- `Integer` - *total*, version of transaction.
-- `Array of Object` - *tx_ids*, list of transaction id.
+- `Array of Object`, access token array.
+  - `Object`:
+    - `String` - *token*, access token.
+    - `String` - *id*, token ID.
+    - `String` - *type*, type of token.
+    - `Object` - *created_at*, time to create token.
 
 ##### Example
 
+list all the available access tokens.
+
 ```js
 // Request
-curl -X POST list-unconfirmed-transactions -d {}
+curl -X POST list-access-tokens -d {}
 
 // Result
-{
-  "total": 2,
-  "tx_ids": [
-    "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
-    "fc2da5dfa094c2170144f149fa07a312983157aec0ec95063a1319eedcb2d23b"
-  ]
-}
+[
+  {
+    "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
+    "id": "token1",
+    "created_at": "2018-03-20T18:56:01.043919771+08:00"
+  },
+  {
+    "token": "alice:78598c6d9fb9e3258d01f78005d4e5725ad0d45e20af90a30b577b407d4a2edd",
+    "id": "alice",
+    "created_at": "2018-03-20T18:56:01.043919771+08:00"
+  }
+]
+```
+
+----
+
+#### `delete-access-token`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *id*, token ID.
+
+##### Returns
+
+none if the access token is deleted successfully.
+
+##### Example
+
+delete access token.
+
+```js
+// Request
+curl -X POST delete-access-token -d '{"id": "token1"}'
+
+// Result
+```
+
+----
+
+#### `check-access-token`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *id*, token ID.
+- `String` - *secret*, secret of token, the second part of the colon division for token.
+
+##### Returns
+
+none if the access token is checked valid.
+
+##### Example
+
+check whether the access token is vaild or not.
+
+```js
+// Request
+curl -X POST check-access-token -d '{"id": "token1", "secret": "1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3"}'
+
+// Result
 ```
 
 ----
@@ -1691,6 +1594,108 @@ deleted when the txfeed exists, and create it with alias and filter:
 curl -X POST update-transaction-feed -d '{"alias": "test1", "filter": "asset_id='84778a666fe453cf73b2e8c783dbc9e04bc4fd7cbb4f50caeaee99cf9967ebed' AND amount_lower_limit = 60 AND amount_upper_limit = 80"}'
 
 // Result
+```
+
+----
+
+#### `get-unconfirmed-transaction`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *tx_id*, transaction id, hash of transaction.
+
+##### Returns
+
+`Object`:
+
+- `String` - *id*, transaction id, hash of the transaction.
+- `Integer` - *version*, version of transaction.
+- `Integer` - *size*, size of transaction.
+- `Integer` - *time_range*, the time range of transaction.
+- `Boolean` - *status_fail*, whether the state of the request has failed.
+- `Array of Object` - *inputs*, object of inputs for the transaction.
+- `Array of Object` - *outputs*, object of outputs for the transaction.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5"}'
+
+// Result
+{
+  "id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
+  "inputs": [
+    {
+      "address": "bm1qqrm7ruecx7yrg9smtwmnmgj3umg9vcukgy5sdj",
+      "amount": 41250000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "001400f7e1f338378834161b5bb73da251e6d0566396",
+      "spent_output_id": "161b44e547a6cc68d732eb64fa38031da98211a99319e088cfe632223f9ac6d8",
+      "type": "spend"
+    }
+  ],
+  "outputs": [
+    {
+      "address": "bm1qehxd5cdnepckh5jc72ggn30havd78lsgcqmt7k",
+      "amount": 21230000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "0014cdccda61b3c8716bd258f29089c5f7eb1be3fe08",
+      "id": "a8f21ad24689c290634db85278f56d152efe6fe08bc194e5dee5127ed6d3ebee",
+      "position": 0,
+      "type": "control"
+    },
+    {
+      "address": "bm1q2me9gwccnm3ehpnrcr99gcnj730js2zfucms3r",
+      "amount": 20000000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "001456f2543b189ee39b8663c0ca546272f45f282849",
+      "id": "78219e422ea3257aeb32f6d952b5ce5560dab1d6440c9f3aebcdaad2a852d2a8",
+      "position": 1,
+      "type": "control"
+    }
+  ],
+  "size": 664,
+  "status_fail": false,
+  "time_range": 0,
+  "version": 1
+}
+```
+
+----
+
+#### `list-unconfirmed-transactions`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *total*, version of transaction.
+- `Array of Object` - *tx_ids*, list of transaction id.
+
+##### Example
+
+```js
+// Request
+curl -X POST list-unconfirmed-transactions -d {}
+
+// Result
+{
+  "total": 2,
+  "tx_ids": [
+    "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
+    "fc2da5dfa094c2170144f149fa07a312983157aec0ec95063a1319eedcb2d23b"
+  ]
+}
 ```
 
 ----
