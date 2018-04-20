@@ -2002,17 +2002,8 @@ curl -X POST get-block-header-by-height -d '{"block_height": 43}'
 
 // Result
 {
-  "block_header": {
-    "bits": 2305843009222082600,
-    "height": 43,
-    "nonce": 3,
-    "previous_block_hash": "2c72ccbd53b92a4f9423c5b610b4e106bbe8fbf3ecf2e16a1266b17ee323ff9d",
-    "timestamp": 1521614189,
-    "transaction_merkle_root": "77d40262cfeca3a16d4587132974552ef00951e43ce567a26801ebc3dbdb4d96",
-    "transaction_status_hash": "53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
-    "version": 1
-  },
-  "reward": 2000
+  "block_header": "01019601e87da37e7d73f31d54304c719c9058ec7bc7de7819deda89a7c8834a99bc05b8fbdbe6d60540eba9e5d5cb79fd87b3c0fad32f6772c1e4483f2a070e093a6176d85226d986a8c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ad918480808080801e",
+  "reward": 41250000000
 }
 ```
 
@@ -2030,7 +2021,8 @@ curl -X POST get-block-header-by-height -d '{"block_height": 43}'
 
 `Object`:
 
-- `Object` - header of block.
+- `Object` - *block_header*, header of block.
+- `Integer` - *reward*, reward.
 
 ##### Example
 
@@ -2040,14 +2032,8 @@ curl -X POST get-block-header-by-hash -d '{"block_hash": "886a8e85b275e7d65b569b
 
 // Result
 {
-  "bits": 2305843009222082600,
-  "height": 43,
-  "nonce": 3,
-  "previous_block_id": "2c72ccbd53b92a4f9423c5b610b4e106bbe8fbf3ecf2e16a1266b17ee323ff9d",
-  "timestamp": 1521614189,
-  "transactions_root": "77d40262cfeca3a16d4587132974552ef00951e43ce567a26801ebc3dbdb4d96",
-  "transaction_status_hash": "53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
-  "version": 1
+  "block_header": "01019601e87da37e7d73f31d54304c719c9058ec7bc7de7819deda89a7c8834a99bc05b8fbdbe6d60540eba9e5d5cb79fd87b3c0fad32f6772c1e4483f2a070e093a6176d85226d986a8c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ad918480808080801e",
+  "reward": 41250000000
 }
 ```
 
