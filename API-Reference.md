@@ -405,7 +405,7 @@ list all the addresses by account_id or account_alias:
 
 ```js
 // Request
-curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id": "086KQD75G0A02"}'
+curl -X POST list-addresses -d '{"account_alias": "alice", "account_id": "086KQD75G0A02"}'
 
 // Result
 [
