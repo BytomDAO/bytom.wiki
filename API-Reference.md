@@ -2028,6 +2028,7 @@ none
 - `Integer` - *current_block*, current block height in the node's blockchain.
 - `Integer` - *highest_block*, current highest block of the connected peers.
 - `String` - *network_id*, network id.
+- `String` - *version*, bytom version.
 
 ##### Example
 
@@ -2043,7 +2044,8 @@ curl -X POST net-info
   "peer_count": 0,
   "current_block": 627,
   "highest_block": 0,
-  "network_id": "mainnet"
+  "network_id": "mainnet",
+  "version": "0.5.0"
 }
 ```
 
