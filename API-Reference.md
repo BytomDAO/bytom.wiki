@@ -17,6 +17,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 ## API methods
 
+### available with wallet enable
+
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`delete-key`](#delete-key)
@@ -27,11 +29,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
 * [`validate-address`](#validate-address)
-* [`create-access-token`](#create-access-token)
-* [`list-access-tokens`](#list-access-tokens)
-* [`delete-access-token`](#delete-access-token)
-* [`check-access-token`](#check-access-token)
 * [`create-asset`](#create-asset)
+* [`get-asset`](#get-asset)
 * [`list-assets`](#list-assets)
 * [`update-asset-alias`](#update-asset-alias)
 * [`list-balances`](#list-balances)
@@ -39,20 +38,29 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`build-transaction`](#build-transaction)
 * [`sign-transaction`](#sign-transaction)
 * [`submit-transaction`](#submit-transaction)
+* [`estimate-transaction-gas`](#estimate-transaction-gas)
 * [`get-transaction`](#get-transaction)
 * [`list-transactions`](#list-transactions)
-* [`get-unconfirmed-transaction`](#get-unconfirmed-transaction)
-* [`list-unconfirmed-transactions`](#list-unconfirmed-transactions)
+* [`backup-wallet`](#backup-wallet)
+* [`restore-wallet`](#restore-wallet)
+
+### available Whether or not the wallet is open
+
+* [`create-access-token`](#create-access-token)
+* [`list-access-tokens`](#list-access-tokens)
+* [`delete-access-token`](#delete-access-token)
+* [`check-access-token`](#check-access-token)
 * [`create-transaction-feed`](#create-transaction-feed)
 * [`get-transaction-feed`](#get-transaction-feed)
 * [`list-transaction-feeds`](#list-transaction-feeds)
 * [`delete-transaction-feed`](#delete-transaction-feed)
 * [`update-transaction-feed`](#update-transaction-feed)
+* [`get-unconfirmed-transaction`](#get-unconfirmed-transaction)
+* [`list-unconfirmed-transactions`](#list-unconfirmed-transactions)
 * [`get-block-count`](#get-block-count)
 * [`get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
-* [`get-block-header-by-height`](#get-block-header-by-height)
-* [`get-block-header-by-hash`](#get-block-header-by-hash)
+* [`get-block-header`](#get-block-header)
 * [`net-info`](#net-info)
 * [`is-mining`](#is-mining)
 * [`set-mining`](#set-mining)
@@ -397,7 +405,7 @@ list all the addresses by account_id or account_alias:
 
 ```js
 // Request
-curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id": "086KQD75G0A02"}'
+curl -X POST list-addresses -d '{"account_alias": "alice", "account_id": "086KQD75G0A02"}'
 
 // Result
 [
@@ -452,136 +460,6 @@ curl -X POST validate-address -d {"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm
    "vaild": true,
    "is_local": true,
 }
-```
-
-----
-
-#### `create-access-token`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *id*, token ID.
-
-optional:
-
-- `String` - *type*, type of token.
-
-##### Returns
-
-`Object`:
-
-- `String` - *token*, access token.
-- `String` - *id*, token ID.
-- `String` - *type*, type of token.
-- `Object` - *created_at*, time to create token.
-
-##### Example
-
-create access token.
-
-```js
-// Request
-curl -X POST create-access-token -d '{"id":"token1"}'
-
-// Result
-{
-  "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
-  "id": "token1",
-  "created_at": "2018-03-20T18:56:01.043919771+08:00"
-}
-```
-
-----
-
-#### `list-access-tokens`
-
-##### Parameters
-
-none
-
-##### Returns
-
-- `Array of Object`, access token array.
-  - `Object`:
-    - `String` - *token*, access token.
-    - `String` - *id*, token ID.
-    - `String` - *type*, type of token.
-    - `Object` - *created_at*, time to create token.
-
-##### Example
-
-list all the available access tokens.
-
-```js
-// Request
-curl -X POST list-access-tokens -d {}
-
-// Result
-[
-  {
-    "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
-    "id": "token1",
-    "created_at": "2018-03-20T18:56:01.043919771+08:00"
-  },
-  {
-    "token": "alice:78598c6d9fb9e3258d01f78005d4e5725ad0d45e20af90a30b577b407d4a2edd",
-    "id": "alice",
-    "created_at": "2018-03-20T18:56:01.043919771+08:00"
-  }
-]
-```
-
-----
-
-#### `delete-access-token`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *id*, token ID.
-
-##### Returns
-
-none if the access token is deleted successfully.
-
-##### Example
-
-delete access token.
-
-```js
-// Request
-curl -X POST delete-access-token -d '{"id": "token1"}'
-
-// Result
-```
-
-----
-
-#### `check-access-token`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *id*, token ID.
-- `String` - *secret*, secret of token, the second part of the colon division for token.
-
-##### Returns
-
-none if the access token is checked valid.
-
-##### Example
-
-check whether the access token is vaild or not.
-
-```js
-// Request
-curl -X POST check-access-token -d '{"id": "token1", "secret": "1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3"}'
-
-// Result
 ```
 
 ----
@@ -641,15 +519,61 @@ curl -X POST create-asset -d '{"alias": "GOLD", "root_xpubs": ["f6a16704f745a168
 
 ----
 
-#### `list-assets`
+#### `get-asset`
 
 ##### Parameters
 
 `Object`:
 
-optional:
-
 - `String` - *id*, id of asset.
+
+##### Returns
+
+`Object`:
+
+- `String` - *id*, asset id.
+- `String` - *alias*, name of the asset.
+- `String` - *issuance_program*, control program of the issuance of asset.
+- `Integer` - *key_index*, index of key for xpub.
+- `Integer` - *quorum*, threshold of keys that must sign a transaction to spend asset units controlled by the account.
+- `Array of Object` - *xpubs*, pubkey array.
+- `String` - *type*, type of asset.
+- `Integer` - *vm_version*, version of VM.
+- `String` - *raw_definition_byte*, byte of asset definition.
+- `Object` - *definition*, description of asset.
+
+##### Example
+
+get asset by assetID.
+
+```js
+// Request
+curl -X POST get-asset -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730"}'
+
+// Result
+{
+  "alias": "SILVER",
+  "definition": null,
+  "id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730",
+  "issue_program": "ae2029cd61d9ef31d40af7541f9a50831d6317fdb0870249d0564fcfa9a8f843589c5151ad",
+  "key_index": 1,
+  "quorum": 1,
+  "raw_definition_byte": "",
+  "type": "asset",
+  "vm_version": 1,
+  "xpubs": [
+    "34b16ee500615cd325f8b84099f83c1ebecaca67977c5dc9b71ae32ceaf18207f996b0a9725b901d3792689b2babcb60febe3b81a684d9b56b65f67f307d453d"
+  ]
+}
+```
+
+----
+
+#### `list-assets`
+
+##### Parameters
+
+none
 
 ##### Returns
 
@@ -664,6 +588,7 @@ optional:
     - `String` - *type*, type of asset.
     - `Integer` - *vm_version*, version of VM.
     - `String` - *raw_definition_byte*, byte of asset definition.
+    - `Object` - *definition*, description of asset.
 
 ##### Example
 
@@ -709,29 +634,6 @@ curl -X POST list-assets -d {}
 ]
 ```
 
-list the asset matching the given id:
-
-```js
-// Request
-curl -X POST list-assets -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730"}'
-
-// Result
-{
-  "alias": "SILVER",
-  "definition": null,
-  "id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730",
-  "issue_program": "ae2029cd61d9ef31d40af7541f9a50831d6317fdb0870249d0564fcfa9a8f843589c5151ad",
-  "key_index": 1,
-  "quorum": 1,
-  "raw_definition_byte": "",
-  "type": "asset",
-  "vm_version": 1,
-  "xpubs": [
-    "34b16ee500615cd325f8b84099f83c1ebecaca67977c5dc9b71ae32ceaf18207f996b0a9725b901d3792689b2babcb60febe3b81a684d9b56b65f67f307d453d"
-  ]
-}
-```
-
 ----
 
 #### `update-asset-alias`
@@ -740,8 +642,8 @@ curl -X POST list-assets -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f36812
 
 `Object`:
 
-- `String` - *old_alias*, old alias of asset.
-- `String` - *new_alias*, new alias of asset.
+- `String` - *id*, id of asset.
+- `String` - *alias*, new alias of asset.
 
 ##### Returns
 
@@ -753,7 +655,7 @@ update asset alias.
 
 ```js
 // Request
-curl -X POST update-asset-alias -d '{"old_alias":"GOLD", "new_alias":"SILVER"}'
+curl -X POST update-asset-alias -d '{"id":"50ec80b6bc48073f6aa8fa045131a71213c33f3681203b15ddc2e4b81f1f4730", "alias":"GOLD"}'
 
 // Result
 ```
@@ -1123,6 +1025,38 @@ curl -X POST submit-transaction -d '{"raw_transaction":"07010000010161015ffe8bdb
 
 ----
 
+#### `estimate-transaction-gas`
+
+##### Parameters
+
+`Object`:
+
+- `Object` - *transaction_template*, builded transaction response.
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *total_neu*, total consumed neu(1BTM = 10^8NEU) for execute transaction.
+- `Integer` - *storage_neu*, consumed neu for storage transaction .
+- `Integer` - *vm_neu*, consumed neu for execute VM.
+
+##### Example
+
+```js
+// Request
+curl -X POST estimate-transaction-gas -d '{"transaction_template":{"allow_additional_actions":false,"raw_transaction":"070100010161015ffe8a1209937a6a8b22e8c01f056fd5f1730734ba8964d6b79de4a639032cecddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8099c4d59901000116001485eb6eee8023332da85df60157dc9b16cc553fb2010002013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80afa08b4f011600142b4fd033bc76b4ddf5cb00f625362c4bc7b10efa00013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8090dfc04a011600146eea1ce6cfa5b718ae8094376be9bc1a87c9c82700","signing_instructions":[{"position":0,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0100000000000000"],"xpub":"cb4e5932d808ee060df9552963d87f60edac42360b11d4ad89558ef2acea4d4aaf4818f2ebf5a599382b8dfce0a0c798c7e44ec2667b3a1d34c61ba57609de55"}],"quorum":1,"signatures":null,"type":"raw_tx_signature"},{"type":"data","value":"1c9b5c1db7f4afe31fd1b7e0495a8bb042a271d8d7924d4fc1ff7cf1bff15813"}]}]}}'
+
+// Result
+{
+  "storage_neu": 3840000,
+  "total_neu": 5259000,
+  "vm_neu": 1419000
+}
+```
+
+----
+
 #### `get-transaction`
 
 ##### Parameters
@@ -1412,78 +1346,7 @@ curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
 
 ----
 
-#### `get-unconfirmed-transaction`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *tx_id*, transaction id, hash of transaction.
-
-##### Returns
-
-`Object`:
-
-- `String` - *id*, transaction id, hash of the transaction.
-- `Integer` - *version*, version of transaction.
-- `Integer` - *size*, size of transaction.
-- `Integer` - *time_range*, the time range of transaction.
-- `Boolean` - *status_fail*, whether the state of the request has failed.
-- `Array of Object` - *inputs*, object of inputs for the transaction.
-- `Array of Object` - *outputs*, object of outputs for the transaction.
-
-##### Example
-
-```js
-// Request
-curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5"}'
-
-// Result
-{
-  "id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
-  "inputs": [
-    {
-      "address": "bm1qqrm7ruecx7yrg9smtwmnmgj3umg9vcukgy5sdj",
-      "amount": 41250000000,
-      "asset_definition": {},
-      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "control_program": "001400f7e1f338378834161b5bb73da251e6d0566396",
-      "spent_output_id": "161b44e547a6cc68d732eb64fa38031da98211a99319e088cfe632223f9ac6d8",
-      "type": "spend"
-    }
-  ],
-  "outputs": [
-    {
-      "address": "bm1qehxd5cdnepckh5jc72ggn30havd78lsgcqmt7k",
-      "amount": 21230000000,
-      "asset_definition": {},
-      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "control_program": "0014cdccda61b3c8716bd258f29089c5f7eb1be3fe08",
-      "id": "a8f21ad24689c290634db85278f56d152efe6fe08bc194e5dee5127ed6d3ebee",
-      "position": 0,
-      "type": "control"
-    },
-    {
-      "address": "bm1q2me9gwccnm3ehpnrcr99gcnj730js2zfucms3r",
-      "amount": 20000000000,
-      "asset_definition": {},
-      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "control_program": "001456f2543b189ee39b8663c0ca546272f45f282849",
-      "id": "78219e422ea3257aeb32f6d952b5ce5560dab1d6440c9f3aebcdaad2a852d2a8",
-      "position": 1,
-      "type": "control"
-    }
-  ],
-  "size": 664,
-  "status_fail": false,
-  "time_range": 0,
-  "version": 1
-}
-```
-
-----
-
-#### `list-unconfirmed-transactions`
+#### `backup-wallet`
 
 ##### Parameters
 
@@ -1491,21 +1354,246 @@ none
 
 ##### Returns
 
-`Array of Object`: list of transaction id.
+`Object`:
+
+- `Object` - *account_image*, account image.
+- `Object` - *asset_image*, asset image.
+- `Object` - *key_images*, key image.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST list-unconfirmed-transactions -d {}
+curl -X backup-wallet -d {}
 
 // Result
 {
-  "result": [
-    "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
-    "fc2da5dfa094c2170144f149fa07a312983157aec0ec95063a1319eedcb2d23b"
-  ]
+  "account_image": {
+    "slices": [
+      {
+        "account": {
+          "type": "account",
+          "xpubs": [
+            "395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"
+          ],
+          "quorum": 1,
+          "key_index": 1,
+          "ID": "0CQTA3EOG0A02",
+          "Alias": "def"
+        },
+        "contract_index": 2
+      }
+    ]
+  },
+  "asset_image": {
+    "assets": []
+  },
+  "key_images": {
+    "xkeys": [
+      {
+        "crypto": {
+          "cipher": "aes-128-ctr",
+          "ciphertext": "bf44766fec149478af9500e25ce0a6bc50bb2fa04e40465781da6ff64e9b3a4c9af3d214cd92c5a41d8498db5f4376526740f960ff429b16e52876aec6860e1d",
+          "cipherparams": {
+            "iv": "1b0fc61ae4dacb15f0f77d2b4ba67635"
+          },
+          "kdf": "scrypt",
+          "kdfparams": {
+            "dklen": 32,
+            "n": 4096,
+            "p": 6,
+            "r": 8,
+            "salt": "e133b1e7caae771ff1ab34b14824d6e27ef399f2b7ded4ad3500f080ede4a1dd"
+          },
+          "mac": "bc6bf411fb63e61a17bc15b94f29cf0d5a0f084c328955da1f7e2b26757cfc23"
+        },
+        "id": "1f40be59-7400-4fdc-b46b-15009f65363a",
+        "type": "bytom_kd",
+        "version": 1,
+        "alias": "default",
+        "xpub": "c4ec9bfd5df19d175e17ff7fed89193c37a4a64e1c0928387da01387ca76c3bfd99390e3373ec4d438522cc2d4644214cd2ec3b00965f7a1fa3546809583191c"
+      },
+      {
+        "crypto": {
+          "cipher": "aes-128-ctr",
+          "ciphertext": "f0887c8603cbbafc0a66d5b45f71488e089708c7dea4342625a67858a49d6d08c79cd3f1800627e3c8b4668e8df34fcf0be9df5d9d4503acff05373976c312a9",
+          "cipherparams": {
+            "iv": "c111b46f9104f49f2c40aedb827e53b5"
+          },
+          "kdf": "scrypt",
+          "kdfparams": {
+            "dklen": 32,
+            "n": 4096,
+            "p": 6,
+            "r": 8,
+            "salt": "d9ef588b258b111dea1d99a4e4c5a4f968ab69072176bb95b111922e3bbea9e6"
+          },
+          "mac": "336f5fee643776e139f05ebe5e4f209d992ff97e16b906105fadac9e86133554"
+        },
+        "id": "611d407c-9e97-4297-a02a-13cd68e47983",
+        "type": "bytom_kd",
+        "version": 1,
+        "alias": "def",
+        "xpub": "395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"
+      }
+    ]
+  }
 }
+```
+
+----
+
+#### `restore-wallet`
+
+##### Parameters
+
+`Object`:
+
+- `Object` - *account_image*, account image.
+- `Object` - *asset_image*, asset image.
+- `Object` - *key_images*, key image.
+
+##### Returns
+
+none if restore wallet success.
+
+##### Example
+
+```js
+// Request
+curl -X POST restore-wallet -d '{"account_image":{"slices":[{"account":{"type":"account","xpubs":["395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"],"quorum":1,"key_index":1,"ID":"0CQTA3EOG0A02","Alias":"def"},"contract_index":2}]},"asset_image":{"assets":[]},"key_images":{"xkeys":[{"crypto":{"cipher":"aes-128-ctr","ciphertext":"bf44766fec149478af9500e25ce0a6bc50bb2fa04e40465781da6ff64e9b3a4c9af3d214cd92c5a41d8498db5f4376526740f960ff429b16e52876aec6860e1d","cipherparams":{"iv":"1b0fc61ae4dacb15f0f77d2b4ba67635"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"e133b1e7caae771ff1ab34b14824d6e27ef399f2b7ded4ad3500f080ede4a1dd"},"mac":"bc6bf411fb63e61a17bc15b94f29cf0d5a0f084c328955da1f7e2b26757cfc23"},"id":"1f40be59-7400-4fdc-b46b-15009f65363a","type":"bytom_kd","version":1,"alias":"default","xpub":"c4ec9bfd5df19d175e17ff7fed89193c37a4a64e1c0928387da01387ca76c3bfd99390e3373ec4d438522cc2d4644214cd2ec3b00965f7a1fa3546809583191c"},{"crypto":{"cipher":"aes-128-ctr","ciphertext":"f0887c8603cbbafc0a66d5b45f71488e089708c7dea4342625a67858a49d6d08c79cd3f1800627e3c8b4668e8df34fcf0be9df5d9d4503acff05373976c312a9","cipherparams":{"iv":"c111b46f9104f49f2c40aedb827e53b5"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"d9ef588b258b111dea1d99a4e4c5a4f968ab69072176bb95b111922e3bbea9e6"},"mac":"336f5fee643776e139f05ebe5e4f209d992ff97e16b906105fadac9e86133554"},"id":"611d407c-9e97-4297-a02a-13cd68e47983","type":"bytom_kd","version":1,"alias":"def","xpub":"395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"}]}}'
+
+// Result
+```
+
+----
+
+#### `create-access-token`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *id*, token ID.
+
+optional:
+
+- `String` - *type*, type of token.
+
+##### Returns
+
+`Object`:
+
+- `String` - *token*, access token.
+- `String` - *id*, token ID.
+- `String` - *type*, type of token.
+- `Object` - *created_at*, time to create token.
+
+##### Example
+
+create access token.
+
+```js
+// Request
+curl -X POST create-access-token -d '{"id":"token1"}'
+
+// Result
+{
+  "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
+  "id": "token1",
+  "created_at": "2018-03-20T18:56:01.043919771+08:00"
+}
+```
+
+----
+
+#### `list-access-tokens`
+
+##### Parameters
+
+none
+
+##### Returns
+
+- `Array of Object`, access token array.
+  - `Object`:
+    - `String` - *token*, access token.
+    - `String` - *id*, token ID.
+    - `String` - *type*, type of token.
+    - `Object` - *created_at*, time to create token.
+
+##### Example
+
+list all the available access tokens.
+
+```js
+// Request
+curl -X POST list-access-tokens -d {}
+
+// Result
+[
+  {
+    "token": "token1:1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3",
+    "id": "token1",
+    "created_at": "2018-03-20T18:56:01.043919771+08:00"
+  },
+  {
+    "token": "alice:78598c6d9fb9e3258d01f78005d4e5725ad0d45e20af90a30b577b407d4a2edd",
+    "id": "alice",
+    "created_at": "2018-03-20T18:56:01.043919771+08:00"
+  }
+]
+```
+
+----
+
+#### `delete-access-token`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *id*, token ID.
+
+##### Returns
+
+none if the access token is deleted successfully.
+
+##### Example
+
+delete access token.
+
+```js
+// Request
+curl -X POST delete-access-token -d '{"id": "token1"}'
+
+// Result
+```
+
+----
+
+#### `check-access-token`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *id*, token ID.
+- `String` - *secret*, secret of token, the second part of the colon division for token.
+
+##### Returns
+
+none if the access token is checked valid.
+
+##### Example
+
+check whether the access token is vaild or not.
+
+```js
+// Request
+curl -X POST check-access-token -d '{"id": "token1", "secret": "1fee70f537128a201338bd5f25a3adbf33dad02eae4f4c9ac43f336a069df8f3"}'
+
+// Result
 ```
 
 ----
@@ -1666,6 +1754,108 @@ curl -X POST update-transaction-feed -d '{"alias": "test1", "filter": "asset_id=
 
 ----
 
+#### `get-unconfirmed-transaction`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *tx_id*, transaction id, hash of transaction.
+
+##### Returns
+
+`Object`:
+
+- `String` - *id*, transaction id, hash of the transaction.
+- `Integer` - *version*, version of transaction.
+- `Integer` - *size*, size of transaction.
+- `Integer` - *time_range*, the time range of transaction.
+- `Boolean` - *status_fail*, whether the state of the request has failed.
+- `Array of Object` - *inputs*, object of inputs for the transaction.
+- `Array of Object` - *outputs*, object of outputs for the transaction.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5"}'
+
+// Result
+{
+  "id": "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
+  "inputs": [
+    {
+      "address": "bm1qqrm7ruecx7yrg9smtwmnmgj3umg9vcukgy5sdj",
+      "amount": 41250000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "001400f7e1f338378834161b5bb73da251e6d0566396",
+      "spent_output_id": "161b44e547a6cc68d732eb64fa38031da98211a99319e088cfe632223f9ac6d8",
+      "type": "spend"
+    }
+  ],
+  "outputs": [
+    {
+      "address": "bm1qehxd5cdnepckh5jc72ggn30havd78lsgcqmt7k",
+      "amount": 21230000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "0014cdccda61b3c8716bd258f29089c5f7eb1be3fe08",
+      "id": "a8f21ad24689c290634db85278f56d152efe6fe08bc194e5dee5127ed6d3ebee",
+      "position": 0,
+      "type": "control"
+    },
+    {
+      "address": "bm1q2me9gwccnm3ehpnrcr99gcnj730js2zfucms3r",
+      "amount": 20000000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "001456f2543b189ee39b8663c0ca546272f45f282849",
+      "id": "78219e422ea3257aeb32f6d952b5ce5560dab1d6440c9f3aebcdaad2a852d2a8",
+      "position": 1,
+      "type": "control"
+    }
+  ],
+  "size": 664,
+  "status_fail": false,
+  "time_range": 0,
+  "version": 1
+}
+```
+
+----
+
+#### `list-unconfirmed-transactions`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *total*, version of transaction.
+- `Array of Object` - *tx_ids*, list of transaction id.
+
+##### Example
+
+```js
+// Request
+curl -X POST list-unconfirmed-transactions -d {}
+
+// Result
+{
+  "total": 2,
+  "tx_ids": [
+    "382090f24fbfc2f737fa7372b9d161a43f00d1c597a7130a56589d1f469d04b5",
+    "fc2da5dfa094c2170144f149fa07a312983157aec0ec95063a1319eedcb2d23b"
+  ]
+}
+```
+
+----
+
 #### `get-block-count`
 
 ##### Parameters
@@ -1788,13 +1978,16 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
 
 ----
 
-#### `get-block-header-by-height`
+#### `get-block-header`
 
 ##### Parameters
 
-`Object`:
+`Object`: block_height | block_hash
 
-- `Integer` - *block_height*, height of block.
+optional:
+
+- `String` - *block_hash*, hash of block.
+- `int`    - *block_height*, height of block.
 
 ##### Returns
 
@@ -1807,56 +2000,12 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
 
 ```js
 // Request
-curl -X POST get-block-header-by-height -d '{"block_height": 43}'
+curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9"}'
 
 // Result
 {
-  "block_header": {
-    "bits": 2305843009222082600,
-    "height": 43,
-    "nonce": 3,
-    "previous_block_hash": "2c72ccbd53b92a4f9423c5b610b4e106bbe8fbf3ecf2e16a1266b17ee323ff9d",
-    "timestamp": 1521614189,
-    "transaction_merkle_root": "77d40262cfeca3a16d4587132974552ef00951e43ce567a26801ebc3dbdb4d96",
-    "transaction_status_hash": "53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
-    "version": 1
-  },
-  "reward": 2000
-}
-```
-
-----
-
-#### `get-block-header-by-hash`
-
-##### Parameters
-
-`Object`:
-
-- `Integer` - *block_hash*, hash of block.
-
-##### Returns
-
-`Object`:
-
-- `Object` - header of block.
-
-##### Example
-
-```js
-// Request
-curl -X POST get-block-header-by-hash -d '{"block_hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9"}'
-
-// Result
-{
-  "bits": 2305843009222082600,
-  "height": 43,
-  "nonce": 3,
-  "previous_block_id": "2c72ccbd53b92a4f9423c5b610b4e106bbe8fbf3ecf2e16a1266b17ee323ff9d",
-  "timestamp": 1521614189,
-  "transactions_root": "77d40262cfeca3a16d4587132974552ef00951e43ce567a26801ebc3dbdb4d96",
-  "transaction_status_hash": "53c0ab896cb7a3778cc1d35a271264d991792b7c44f5c334116bb0786dbc5635",
-  "version": 1
+  "block_header": "01019601e87da37e7d73f31d54304c719c9058ec7bc7de7819deda89a7c8834a99bc05b8fbdbe6d60540eba9e5d5cb79fd87b3c0fad32f6772c1e4483f2a070e093a6176d85226d986a8c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ad918480808080801e",
+  "reward": 41250000000
 }
 ```
 
@@ -1879,6 +2028,7 @@ none
 - `Integer` - *current_block*, current block height in the node's blockchain.
 - `Integer` - *highest_block*, current highest block of the connected peers.
 - `String` - *network_id*, network id.
+- `String` - *version*, bytom version.
 
 ##### Example
 
@@ -1894,7 +2044,8 @@ curl -X POST net-info
   "peer_count": 0,
   "current_block": 627,
   "highest_block": 0,
-  "network_id": "mainnet"
+  "network_id": "mainnet",
+  "version": "0.5.0"
 }
 ```
 

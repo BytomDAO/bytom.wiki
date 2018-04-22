@@ -11,6 +11,9 @@
 [[Managing-Accounts]]
 
 [[Bytomd-SIMD]]
+
+[[Developers'-Guide]]
+
 ## Issue
 
 [[FAQ-in-Testnet-Testing]]
