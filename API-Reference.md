@@ -236,11 +236,7 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
 
 ##### Parameters
 
-`Object`:
-
-optional:
-
-- `String` - *id*, account id.
+none
 
 ##### Returns
 
@@ -281,24 +277,6 @@ curl -X POST list-accounts -d {}
     ]
   }
 ]
-```
-
-list the account matching the given id:
-
-```js
-// Request
-curl -X POST list-accounts -d '{"id": "086KQD75G0A02"}'
-
-// Result
-{
-  "alias": "alice",
-  "id": "086KQD75G0A02",
-  "key_index": 1,
-  "quorum": 1,
-  "xpubs": [
-    "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
-  ]
-}
 ```
 
 ----
@@ -365,8 +343,6 @@ curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id"
 #### `list-addresses`
 
 ##### Parameters
-
-optional:
 
 - `String` - *account_alias*, alias of account.
 - `String` - *account_id*, id of account.
@@ -1690,7 +1666,7 @@ list all the available txfeed:
 
 ```js
 // Request
-curl -X POST list-transaction-feeds
+curl -X POST list-transaction-feeds -d {}
 
 // Result
 [
