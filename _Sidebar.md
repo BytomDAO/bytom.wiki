@@ -4,6 +4,8 @@
 
 [[Build and Install]]
 
+[[Developers'-Guide]]
+
 ## Usage
 
 [[Set-Network]]
@@ -11,8 +13,6 @@
 [[Managing-Accounts]]
 
 [[Bytomd-SIMD]]
-
-[[Developers'-Guide]]
 
 ## Issue
 
