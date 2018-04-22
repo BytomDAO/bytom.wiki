@@ -13,6 +13,9 @@
 [[Dashboard-Tutorial]]
 
 [[Bytomd-SIMD]]
+
+[[Developers'-Guide]]
+
 ## Issue
 
 [[FAQ-in-Testnet-Testing]]
