@@ -10,8 +10,6 @@
 
 [[Managing-Accounts]]
 
-[[Dashboard-Tutorial]]
-
 [[Bytomd-SIMD]]
 ## Issue
 

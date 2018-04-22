@@ -11,10 +11,8 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 
 - [API Reference](API-Reference)
 - [Common Commands of Bytom](Common-Commands-of-Bytom)
-- [Dashboard Tutorial](Dashboard-Tutorial)
 - [FAQ in Testnet testing](FAQ-in-Testnet-testing)
-- [Managing Accounts](Managing-Accounts)
-- [Tensority](tensority-v1.2.pdf)
+- [Tensority Download](tensority-v1.2.pdf)
 
 ### Join us
 
