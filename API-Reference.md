@@ -1075,6 +1075,7 @@ curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444
     {
       "account_alias": "default",
       "account_id": "0BF1J9LCG0A02",
+      "address": "sm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97csrdy69",
       "amount": 624000000000,
       "asset_alias": "btm",
       "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1087,6 +1088,7 @@ curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444
     {
       "account_alias": "default",
       "account_id": "0BF1J9LCG0A02",
+      "address": "sm1qasn6ugm578a5dy9tqmrzqr6m376v6akunumy55",
       "amount": 563980000000,
       "asset_alias": "btm",
       "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1099,6 +1101,7 @@ curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444
     {
       "account_alias": "alice",
       "account_id": "0BF1JGC9G0A04",
+      "address": "sm1qq4n8j5ys2awj7hn3c8fq2k3z58l5u7p34chc5n",
       "amount": 60000000000,
       "asset_alias": "btm",
       "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1235,6 +1238,7 @@ curl -X POST list-transactions -d '{"tx_id": "1151ce5c7b32b8755b5e48109ec7ed956f
       {
         "account_alias": "default",
         "account_id": "0BMHBOBVG0A02",
+        "address": "sm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97csrdy69",
         "amount": 624000000000,
         "asset_alias": "btm",
         "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1247,6 +1251,7 @@ curl -X POST list-transactions -d '{"tx_id": "1151ce5c7b32b8755b5e48109ec7ed956f
       {
         "account_alias": "default",
         "account_id": "0BMHBOBVG0A02",
+        "address": "sm1qasn6ugm578a5dy9tqmrzqr6m376v6akunumy55",
         "amount": 563980000000,
         "asset_alias": "btm",
         "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1259,6 +1264,7 @@ curl -X POST list-transactions -d '{"tx_id": "1151ce5c7b32b8755b5e48109ec7ed956f
       {
         "account_alias": "alice",
         "account_id": "0BMHDI1P00A04",
+        "address": "sm1qq4n8j5ys2awj7hn3c8fq2k3z58l5u7p34chc5n",
         "amount": 60000000000,
         "asset_alias": "btm",
         "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
