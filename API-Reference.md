@@ -62,6 +62,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`get-block`](#get-block)
 * [`get-block-header`](#get-block-header)
 * [`get-difficulty`](#get-difficulty)
+* [`get-hash-rate`](#get-hash-rate)
 * [`net-info`](#net-info)
 * [`is-mining`](#is-mining)
 * [`set-mining`](#set-mining)
@@ -2002,23 +2003,25 @@ curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b2
 
 ##### Parameters
 
-`Object`: block_height | block_hash
+`Object`:
 
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `Integer`    - *block_height*, height of block.
+- `Integer` - *block_height*, height of block.
 
 ##### Returns
 
 `Object`:
 
-- `Boolean` - *bits*, bits of block.
-- `Boolean` - *difficulty*, difficulty of block.
-- `Boolean` - *hash*, block hash.
+- `Integer` - *bits*, bits of block.
+- `String` - *difficulty*, difficulty of block.
+- `String` - *hash*, block hash.
 - `Integer` - *height*, block height.
 
 ##### Example
+
+Get difficulty for current block or specified block hash / height.
 
 ```js
 // Request
@@ -2029,6 +2032,43 @@ curl -X POST get-difficulty -d '{"block_height": 506, "block_hash": "d1fce60caea
   "bits": 2161727821137910500,
   "difficulty": "15154807",
   "hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf",
+  "height": 506
+}
+```
+
+----
+
+#### `get-hash-rate`
+
+##### Parameters
+
+`Object`:
+
+optional:
+
+- `String` - *block_hash*, hash of block.
+- `Integer` - *block_height*, height of block.
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *hash_rate*, difficulty of block.
+- `String` - *hash*, block hash.
+- `Integer` - *height*, block height.
+
+##### Example
+
+Get hash rate for current block or specified block hash / height.
+
+```js
+// Request
+curl -X POST get-hash-rate -d '{"block_height": 506, "block_hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf"}'
+
+// Result
+{
+  "hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf",
+  "hash_rate": 7577403,
   "height": 506
 }
 ```
