@@ -43,6 +43,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-transactions`](#list-transactions)
 * [`backup-wallet`](#backup-wallet)
 * [`restore-wallet`](#restore-wallet)
+* [`sign-message`](#sign-message)
 
 ### available Whether or not the wallet is open
 
@@ -67,6 +68,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`is-mining`](#is-mining)
 * [`set-mining`](#set-mining)
 * [`gas-rate`](#gas-rate)
+* [`verify-message`](#verify-message)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
 
@@ -1456,6 +1458,38 @@ curl -X POST restore-wallet -d '{"account_image":{"slices":[{"account":{"type":"
 
 ----
 
+#### `sign-message`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *address*, address for account.
+- `String` - *message*, message for signature by address xpub.
+- `String` - *password*, password of account.
+
+##### Returns
+
+`Object`:
+
+- `String` - *derived_xpub*, derived xpub.
+- `String` - *signature*, signature of message.
+
+##### Example
+
+```js
+// Request
+curl -X POST sign-message -d '{"address":"sm1qex6s9t3dmc8yx60h6cpq2crset7wt2famrk3rh", "message":"886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9", "password":"123456"}'
+
+// Result
+{
+  "signature": "8df2876010ffbea15838263253a411335a234065c8a1633b226514fc9473bab07a12b8909cf295a0b85c915ee66f99a013ae0265f3d1d7ee7396e95e0b9caf05",
+  "derived_xpub": "387a9fa5906beb0dfaf2c38ec51435a5fe32b997cef905bfaa81cf8df4920abe62a459bdbf6c69ba4f131c4af080927b5b3da9b06f096a835ce6a155b684232e"
+}
+```
+
+----
+
 #### `create-access-token`
 
 ##### Parameters
@@ -2181,6 +2215,37 @@ curl -X POST gas-rate
 // Result
 {
   "gas_rate": 1000
+}
+```
+
+----
+
+#### `verify-message`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *address*, address for account.
+- `String` - *derived_xpub*, derived xpub.
+- `String` - *message*, message for signature by derived_xpub.
+- `String` - *signature*, signature for message.
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *result*, verify result.
+
+##### Example
+
+```js
+// Request
+curl -X POST verify-message -d '{"address":"sm1qex6s9t3dmc8yx60h6cpq2crset7wt2famrk3rh", "derived_xpub":"387a9fa5906beb0dfaf2c38ec51435a5fe32b997cef905bfaa81cf8df4920abe62a459bdbf6c69ba4f131c4af080927b5b3da9b06f096a835ce6a155b684232e","message":"886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9", "signature":"8df2876010ffbea15838263253a411335a234065c8a1633b226514fc9473bab07a12b8909cf295a0b85c915ee66f99a013ae0265f3d1d7ee7396e95e0b9caf05"}'
+
+// Result
+{
+  "result": true
 }
 ```
 
