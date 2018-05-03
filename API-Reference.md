@@ -61,6 +61,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
 * [`get-block-header`](#get-block-header)
+* [`get-difficulty`](#get-difficulty)
 * [`net-info`](#net-info)
 * [`is-mining`](#is-mining)
 * [`set-mining`](#set-mining)
@@ -1903,7 +1904,7 @@ curl -X POST get-block-hash
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `int`    - *block_height*, height of block.
+- `Integer`    - *block_height*, height of block.
 
 ##### Returns
 
@@ -1973,7 +1974,7 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `int`    - *block_height*, height of block.
+- `Integer`    - *block_height*, height of block.
 
 ##### Returns
 
@@ -1992,6 +1993,43 @@ curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b2
 {
   "block_header": "01019601e87da37e7d73f31d54304c719c9058ec7bc7de7819deda89a7c8834a99bc05b8fbdbe6d60540eba9e5d5cb79fd87b3c0fad32f6772c1e4483f2a070e093a6176d85226d986a8c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ad918480808080801e",
   "reward": 41250000000
+}
+```
+
+----
+
+#### `get-difficulty`
+
+##### Parameters
+
+`Object`: block_height | block_hash
+
+optional:
+
+- `String` - *block_hash*, hash of block.
+- `Integer`    - *block_height*, height of block.
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *bits*, bits of block.
+- `Boolean` - *difficulty*, difficulty of block.
+- `Boolean` - *hash*, block hash.
+- `Integer` - *height*, block height.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-difficulty -d '{"block_height": 506, "block_hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf"}'
+
+// Result
+{
+  "bits": 2161727821137910500,
+  "difficulty": "15154807",
+  "hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf",
+  "height": 506
 }
 ```
 
