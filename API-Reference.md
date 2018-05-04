@@ -43,6 +43,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-transactions`](#list-transactions)
 * [`backup-wallet`](#backup-wallet)
 * [`restore-wallet`](#restore-wallet)
+* [`sign-message`](#sign-message)
 
 ### available Whether or not the wallet is open
 
@@ -57,14 +58,18 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`update-transaction-feed`](#update-transaction-feed)
 * [`get-unconfirmed-transaction`](#get-unconfirmed-transaction)
 * [`list-unconfirmed-transactions`](#list-unconfirmed-transactions)
+* [`decode-raw-transaction`](#decode-raw-transaction)
 * [`get-block-count`](#get-block-count)
 * [`get-block-hash`](#get-block-hash)
 * [`get-block`](#get-block)
 * [`get-block-header`](#get-block-header)
+* [`get-difficulty`](#get-difficulty)
+* [`get-hash-rate`](#get-hash-rate)
 * [`net-info`](#net-info)
 * [`is-mining`](#is-mining)
 * [`set-mining`](#set-mining)
 * [`gas-rate`](#gas-rate)
+* [`verify-message`](#verify-message)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
 
@@ -1075,6 +1080,7 @@ curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444
     {
       "account_alias": "default",
       "account_id": "0BF1J9LCG0A02",
+      "address": "sm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97csrdy69",
       "amount": 624000000000,
       "asset_alias": "btm",
       "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1087,6 +1093,7 @@ curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444
     {
       "account_alias": "default",
       "account_id": "0BF1J9LCG0A02",
+      "address": "sm1qasn6ugm578a5dy9tqmrzqr6m376v6akunumy55",
       "amount": 563980000000,
       "asset_alias": "btm",
       "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1099,6 +1106,7 @@ curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444
     {
       "account_alias": "alice",
       "account_id": "0BF1JGC9G0A04",
+      "address": "sm1qq4n8j5ys2awj7hn3c8fq2k3z58l5u7p34chc5n",
       "amount": 60000000000,
       "asset_alias": "btm",
       "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1235,6 +1243,7 @@ curl -X POST list-transactions -d '{"tx_id": "1151ce5c7b32b8755b5e48109ec7ed956f
       {
         "account_alias": "default",
         "account_id": "0BMHBOBVG0A02",
+        "address": "sm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97csrdy69",
         "amount": 624000000000,
         "asset_alias": "btm",
         "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1247,6 +1256,7 @@ curl -X POST list-transactions -d '{"tx_id": "1151ce5c7b32b8755b5e48109ec7ed956f
       {
         "account_alias": "default",
         "account_id": "0BMHBOBVG0A02",
+        "address": "sm1qasn6ugm578a5dy9tqmrzqr6m376v6akunumy55",
         "amount": 563980000000,
         "asset_alias": "btm",
         "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1259,6 +1269,7 @@ curl -X POST list-transactions -d '{"tx_id": "1151ce5c7b32b8755b5e48109ec7ed956f
       {
         "account_alias": "alice",
         "account_id": "0BMHDI1P00A04",
+        "address": "sm1qq4n8j5ys2awj7hn3c8fq2k3z58l5u7p34chc5n",
         "amount": 60000000000,
         "asset_alias": "btm",
         "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
@@ -1444,6 +1455,38 @@ none if restore wallet success.
 curl -X POST restore-wallet -d '{"account_image":{"slices":[{"account":{"type":"account","xpubs":["395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"],"quorum":1,"key_index":1,"ID":"0CQTA3EOG0A02","Alias":"def"},"contract_index":2}]},"asset_image":{"assets":[]},"key_images":{"xkeys":[{"crypto":{"cipher":"aes-128-ctr","ciphertext":"bf44766fec149478af9500e25ce0a6bc50bb2fa04e40465781da6ff64e9b3a4c9af3d214cd92c5a41d8498db5f4376526740f960ff429b16e52876aec6860e1d","cipherparams":{"iv":"1b0fc61ae4dacb15f0f77d2b4ba67635"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"e133b1e7caae771ff1ab34b14824d6e27ef399f2b7ded4ad3500f080ede4a1dd"},"mac":"bc6bf411fb63e61a17bc15b94f29cf0d5a0f084c328955da1f7e2b26757cfc23"},"id":"1f40be59-7400-4fdc-b46b-15009f65363a","type":"bytom_kd","version":1,"alias":"default","xpub":"c4ec9bfd5df19d175e17ff7fed89193c37a4a64e1c0928387da01387ca76c3bfd99390e3373ec4d438522cc2d4644214cd2ec3b00965f7a1fa3546809583191c"},{"crypto":{"cipher":"aes-128-ctr","ciphertext":"f0887c8603cbbafc0a66d5b45f71488e089708c7dea4342625a67858a49d6d08c79cd3f1800627e3c8b4668e8df34fcf0be9df5d9d4503acff05373976c312a9","cipherparams":{"iv":"c111b46f9104f49f2c40aedb827e53b5"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"d9ef588b258b111dea1d99a4e4c5a4f968ab69072176bb95b111922e3bbea9e6"},"mac":"336f5fee643776e139f05ebe5e4f209d992ff97e16b906105fadac9e86133554"},"id":"611d407c-9e97-4297-a02a-13cd68e47983","type":"bytom_kd","version":1,"alias":"def","xpub":"395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"}]}}'
 
 // Result
+```
+
+----
+
+#### `sign-message`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *address*, address for account.
+- `String` - *message*, message for signature by address xpub.
+- `String` - *password*, password of account.
+
+##### Returns
+
+`Object`:
+
+- `String` - *derived_xpub*, derived xpub.
+- `String` - *signature*, signature of message.
+
+##### Example
+
+```js
+// Request
+curl -X POST sign-message -d '{"address":"sm1qex6s9t3dmc8yx60h6cpq2crset7wt2famrk3rh", "message":"886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9", "password":"123456"}'
+
+// Result
+{
+  "signature": "8df2876010ffbea15838263253a411335a234065c8a1633b226514fc9473bab07a12b8909cf295a0b85c915ee66f99a013ae0265f3d1d7ee7396e95e0b9caf05",
+  "derived_xpub": "387a9fa5906beb0dfaf2c38ec51435a5fe32b997cef905bfaa81cf8df4920abe62a459bdbf6c69ba4f131c4af080927b5b3da9b06f096a835ce6a155b684232e"
+}
 ```
 
 ----
@@ -1836,6 +1879,75 @@ curl -X POST list-unconfirmed-transactions -d {}
 
 ----
 
+#### `decode-raw-transaction`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *raw_transaction*, hexstring of raw transaction.
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *version*, version of transaction.
+- `String` - *size*, size of transaction.
+- `String` - *time_range*, time range of transaction.
+- `String` - *fee*, fee for sending transaction.
+- `Array of Object` - *inputs*, object of inputs for the transaction.
+- `Array of Object` - *outputs*, object of outputs for the transaction.
+
+##### Example
+
+```js
+// Request
+curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc8215913a270d3d953ef431626b19a89adf38e2486bb235da732f0afed515299ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8099c4d59901000116001456ac170c7965eeac1cc34928c9f464e3f88c17d8630240b1e99a3590d7db80126b273088937a87ba1e8d2f91021a2fd2c36579f7713926e8c7b46c047a43933b008ff16ecc2eb8ee888b4ca1fe3fdf082824e0b3899b02202fb851c6ed665fcd9ebc259da1461a1e284ac3b27f5e86c84164aa518648222602013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80bbd0ec980101160014c3d320e1dc4fe787e9f13c1464e3ea5aae96a58f00013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8084af5f01160014bb93cdb4eca74b068321eeb84ac5d33686281b6500"}'
+
+// Result
+{
+  "version": 1,
+  "size": 332,
+  "time_range": 0,
+  "fee": 20000000,
+  "inputs": [
+    {
+      "address": "tm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97c4yxp66",
+      "amount": 41250000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "001456ac170c7965eeac1cc34928c9f464e3f88c17d8",
+      "spent_output_id": "01bb3309666618a1507cb5be845b17dee5eb8028ee7e71b17d74b4dc97085bc8",
+      "type": "spend"
+    }
+  ],
+  "outputs": [
+    {
+      "address": "tm1qc0fjpcwuflnc06038s2xfcl2t2hfdfv06pfd70",
+      "amount": 41030000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "0014c3d320e1dc4fe787e9f13c1464e3ea5aae96a58f",
+      "id": "567b34857614d16292220beaca16ce34b939c75023a49cc43fa432fff51ca0dd",
+      "position": 0,
+      "type": "control"
+    },
+    {
+      "address": "tm1qhwfumd8v5a9sdqepa6uy43wnx6rzsxm9uhmk4q",
+      "amount": 200000000,
+      "asset_definition": {},
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "control_program": "0014bb93cdb4eca74b068321eeb84ac5d33686281b65",
+      "id": "a8069d412e48c2b2994d2816758078cff46b215421706b4bad41f72a32928d92",
+      "position": 1,
+      "type": "control"
+    }
+  ]
+}
+```
+
+----
+
 #### `get-block-count`
 
 ##### Parameters
@@ -1897,7 +2009,7 @@ curl -X POST get-block-hash
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `int`    - *block_height*, height of block.
+- `Integer`    - *block_height*, height of block.
 
 ##### Returns
 
@@ -1967,7 +2079,7 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `int`    - *block_height*, height of block.
+- `Integer`    - *block_height*, height of block.
 
 ##### Returns
 
@@ -1986,6 +2098,82 @@ curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b2
 {
   "block_header": "01019601e87da37e7d73f31d54304c719c9058ec7bc7de7819deda89a7c8834a99bc05b8fbdbe6d60540eba9e5d5cb79fd87b3c0fad32f6772c1e4483f2a070e093a6176d85226d986a8c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ad918480808080801e",
   "reward": 41250000000
+}
+```
+
+----
+
+#### `get-difficulty`
+
+##### Parameters
+
+`Object`:
+
+optional:
+
+- `String` - *block_hash*, hash of block.
+- `Integer` - *block_height*, height of block.
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *bits*, bits of block.
+- `String` - *difficulty*, difficulty of block.
+- `String` - *hash*, block hash.
+- `Integer` - *height*, block height.
+
+##### Example
+
+Get difficulty for current block or specified block hash / height.
+
+```js
+// Request
+curl -X POST get-difficulty -d '{"block_height": 506, "block_hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf"}'
+
+// Result
+{
+  "bits": 2161727821137910500,
+  "difficulty": "15154807",
+  "hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf",
+  "height": 506
+}
+```
+
+----
+
+#### `get-hash-rate`
+
+##### Parameters
+
+`Object`:
+
+optional:
+
+- `String` - *block_hash*, hash of block.
+- `Integer` - *block_height*, height of block.
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *hash_rate*, difficulty of block.
+- `String` - *hash*, block hash.
+- `Integer` - *height*, block height.
+
+##### Example
+
+Get hash rate for current block or specified block hash / height.
+
+```js
+// Request
+curl -X POST get-hash-rate -d '{"block_height": 506, "block_hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf"}'
+
+// Result
+{
+  "hash": "d1fce60caea5466eae2b812e4586b55120c52aca27b6c92bd7c51e9cda82dcdf",
+  "hash_rate": 7577403,
+  "height": 506
 }
 ```
 
@@ -2097,6 +2285,37 @@ curl -X POST gas-rate
 // Result
 {
   "gas_rate": 1000
+}
+```
+
+----
+
+#### `verify-message`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *address*, address for account.
+- `String` - *derived_xpub*, derived xpub.
+- `String` - *message*, message for signature by derived_xpub.
+- `String` - *signature*, signature for message.
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *result*, verify result.
+
+##### Example
+
+```js
+// Request
+curl -X POST verify-message -d '{"address":"sm1qex6s9t3dmc8yx60h6cpq2crset7wt2famrk3rh", "derived_xpub":"387a9fa5906beb0dfaf2c38ec51435a5fe32b997cef905bfaa81cf8df4920abe62a459bdbf6c69ba4f131c4af080927b5b3da9b06f096a835ce6a155b684232e","message":"886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9", "signature":"8df2876010ffbea15838263253a411335a234065c8a1633b226514fc9473bab07a12b8909cf295a0b85c915ee66f99a013ae0265f3d1d7ee7396e95e0b9caf05"}'
+
+// Result
+{
+  "result": true
 }
 ```
 
