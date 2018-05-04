@@ -7,6 +7,10 @@ suggestions and contributions are welcome.
 
 Bytom is software designed to operate and connect to highly scalable blockchain networks confirming to the Bytom Blockchain Protocol, which allows partipicants to define, issue and transfer digitial assets on a multi-asset shared ledger.
 
+### Getting Started
+
+
+
 ### Wiki Navigation
 
 - [API Reference](API-Reference)
@@ -25,3 +29,7 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 欢迎中国区块链开发者加入 Bytom 开发者社区！
 
 微信添加：_matrix2140_
+
+### License
+
+Byotm is [AGPL v3](https://github.com/Bytom/bytom/blob/master/LICENSE)
