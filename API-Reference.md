@@ -1480,12 +1480,12 @@ curl -X POST restore-wallet -d '{"account_image":{"slices":[{"account":{"type":"
 
 ```js
 // Request
-curl -X POST sign-message -d '{"address":"sm1qex6s9t3dmc8yx60h6cpq2crset7wt2famrk3rh", "message":"886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9", "password":"123456"}'
+curl -X POST sign-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5djs0a5jn", "message":"this is a test message", "password":"123456"}'
 
 // Result
 {
-  "signature": "8df2876010ffbea15838263253a411335a234065c8a1633b226514fc9473bab07a12b8909cf295a0b85c915ee66f99a013ae0265f3d1d7ee7396e95e0b9caf05",
-  "derived_xpub": "387a9fa5906beb0dfaf2c38ec51435a5fe32b997cef905bfaa81cf8df4920abe62a459bdbf6c69ba4f131c4af080927b5b3da9b06f096a835ce6a155b684232e"
+  "signature": "74da3d6572233736e3a439166719244dab57dd0047f8751b1efa2da26eeab251d915c1211dcad77e8b013267b86d96e91ae67ff0be520ef4ec326e911410b609",
+  "derived_xpub": "6ff8c3d1321ce39a3c3550f57ba70b67dcbcef821e9b85f6150edb7f2f3f91009e67f3075e6e76ed5f657ee4b1a5f4749b7a8c74c8e7e6a1b0e5918ebd5df4d0"
 }
 ```
 
@@ -2311,7 +2311,7 @@ curl -X POST gas-rate
 
 ```js
 // Request
-curl -X POST verify-message -d '{"address":"sm1qex6s9t3dmc8yx60h6cpq2crset7wt2famrk3rh", "derived_xpub":"387a9fa5906beb0dfaf2c38ec51435a5fe32b997cef905bfaa81cf8df4920abe62a459bdbf6c69ba4f131c4af080927b5b3da9b06f096a835ce6a155b684232e","message":"886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9", "signature":"8df2876010ffbea15838263253a411335a234065c8a1633b226514fc9473bab07a12b8909cf295a0b85c915ee66f99a013ae0265f3d1d7ee7396e95e0b9caf05"}'
+curl -X POST verify-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5djs0a5jn", "derived_xpub":"6ff8c3d1321ce39a3c3550f57ba70b67dcbcef821e9b85f6150edb7f2f3f91009e67f3075e6e76ed5f657ee4b1a5f4749b7a8c74c8e7e6a1b0e5918ebd5df4d0", "message":"this is a test message", "signature":"74da3d6572233736e3a439166719244dab57dd0047f8751b1efa2da26eeab251d915c1211dcad77e8b013267b86d96e91ae67ff0be520ef4ec326e911410b609"}'
 
 // Result
 {
