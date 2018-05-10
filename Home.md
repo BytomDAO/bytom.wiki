@@ -7,17 +7,18 @@ suggestions and contributions are welcome.
 
 Bytom is software designed to operate and connect to highly scalable blockchain networks confirming to the Bytom Blockchain Protocol, which allows partipicants to define, issue and transfer digitial assets on a multi-asset shared ledger.
 
-### Getting Started
-
-
-
 ### Wiki Navigation
 
+- [White Paper](white-paper/Bytom-White-Paper)
 - [API Reference](API-Reference)
 - [Common Commands of Bytom](Common-Commands-of-Bytom)
 - [FAQ in Testnet testing](FAQ-in-Testnet-testing)
-- [Tensority Download](tensority-v1.2.pdf)
-- [User Guide Download](Bytom-User-Guidev1.0.pdf)
+
+### Download
+
+- [Tensority Paper](download/tensority-v1.2.pdf)
+- [User Guide](download/Bytom-User-manual-V1.0.pdf)
+- [比原用户手册](download/Bytom-User-GuideV1.0.pdf)
 
 ### Join us
 
