@@ -9,7 +9,7 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 
 ### Wiki Navigation
 
-- [White Paper](https://github.com/Bytom/bytom/wiki/white-paper/Bytom-White-Paper)
+- [White Paper](Bytom-White-Paper)
 - [API Reference](API-Reference)
 - [Common Commands of Bytom](Common-Commands-of-Bytom)
 - [FAQ in Testnet testing](FAQ-in-Testnet-testing)
