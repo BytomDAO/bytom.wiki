@@ -12,7 +12,7 @@
 
 [[Managing-Accounts]]
 
-[[Transaction Basics]]
+[[Normal-Transaction]]
 
 [[Bytomd-SIMD]]
 
