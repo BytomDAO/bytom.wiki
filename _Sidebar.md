@@ -12,6 +12,8 @@
 
 [[Managing-Accounts]]
 
+[[Transaction Basics]]
+
 [[Bytomd-SIMD]]
 
 ## Issue
