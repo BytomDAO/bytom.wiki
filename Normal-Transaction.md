@@ -48,3 +48,8 @@ you can press "New" button on the right of Transactions page to create a new tra
 	- Fast: double standard fee,if you choose Fast,it will be confirmed priority
 	- Customize: you can specify transaction fee yourself.and it's very obvious that more gas you paid faster your transaction comfirmed,but upper limit is 0.4 BTM,if you give more than 0.4 BTM,it's no help for accelerating transaction confirmation
 - **Password**:used for protecting private key,only you have your password,you can use your balances to create a transaction
+
+## Transaction record
+
+if the transaction is comfirmed by miner, It will show in your transaction list(you have to synchronize the highest block)
+
