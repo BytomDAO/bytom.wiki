@@ -1061,8 +1061,32 @@ curl -X POST estimate-transaction-gas -d '{"transaction_template":{"allow_additi
 - `Integer` - *block_index*, position of the transaction in the block.
 - `Boolean` - *status_fail*, whether the state of the request has failed.
 - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+- `Integer` - *size*, size of transaction.
 - `Array of Object` - *inputs*, object of inputs for the transaction.
+  - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
+  - `String` - *asset_id*, asset id.
+  - `String` - *asset_alias*, name of asset.
+  - `Object` - *asset_definition*, definition of asset(json object).
+  - `Integer` - *amount*, amount of asset.
+  - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+  - `String` - *control_program*, control program, it only exist when type is 'spend'.
+  - `String` - *address*, address of account.
+  - `String` - *spent_output_id*, the front of SpentOutputID, it only exist when type is 'spend'.
+  - `String` - *account_id*, account id.
+  - `String` - *account_alias*, name of account.
+  - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
 - `Array of Object` - *outputs*, object of outputs for the transaction.
+  - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
+  - `String` - *id*, outputid related to utxo.
+  - `String` - *position*, position of outputs.
+  - `String` - *asset_id*, asset id.
+  - `String` - *asset_alias*, name of asset.
+  - `Object` - *asset_definition*, definition of asset(json object).
+  - `Integer` - *amount*, amount of asset.
+  - `String` - *account_id*, account id.
+  - `String` - *account_alias*, name of account.
+  - `String` - *control_program*, control program of account.
+  - `String` - *address*, address of account.
 
 ##### Example
 
@@ -1156,6 +1180,7 @@ optional:
     - `Integer` - *block_index*, position of the transaction in the block.
     - `Boolean` - *status_fail*, whether the state of the request has failed.
     - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+    - `Integer` - *size*, size of transaction.
     - `Array of Object` - *inputs*, object of inputs for the transaction.
     - `Array of Object` - *outputs*, object of outputs for the transaction.
 
@@ -2009,11 +2034,54 @@ curl -X POST get-block-hash
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `Integer`    - *block_height*, height of block.
+- `Integer` - *block_height*, height of block.
 
 ##### Returns
 
 `Object`:
+
+- `String` - *hash*, hash of block.
+- `Integer` - *size*, size of block.
+- `Integer` - *version*, version of block.
+- `Integer` - *height*, height of block.
+- `String` - *previous_block_hash*, previous block hash.
+- `Integer` - *timestamp*, timestamp of block.
+- `Integer` - *nonce*, nonce value.
+- `Integer` - *bits*, bits of difficulty.
+- `String` - *difficulty*, difficulty value(String type).
+- `String` - *transaction_merkle_root*, merkle root of transaction.
+- `String` - *transaction_status_hash*, merkle root of transaction status.
+- `Array of Object` - *transactions*, transaction object:
+  - `String` - *id*, transaction id, hash of the transaction.
+  - `String` - *version*, version of transaction.
+  - `String` - *size*, size of transaction.
+  - `String` - *time_range*, the unix timestamp for when the requst was responsed. 
+  - `String` - *status_fail*, whether the state of the request has failed.
+  - `Array of Object` - *inputs*, object of inputs for the transaction.
+    - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
+    - `String` - *asset_id*, asset id.
+    - `String` - *asset_alias*, name of asset.
+    - `Object` - *asset_definition*, definition of asset(json object).
+    - `Integer` - *amount*, amount of asset.
+    - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+    - `String` - *control_program*, control program, it only exist when type is 'spend'.
+    - `String` - *address*, address of account.
+    - `String` - *spent_output_id*, the front of SpentOutputID, it only exist when type is 'spend'.
+    - `String` - *account_id*, account id.
+    - `String` - *account_alias*, name of account.
+    - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+  - `Array of Object` - *outputs*, object of outputs for the transaction.
+    - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
+    - `String` - *id*, outputid related to utxo.
+    - `String` - *position*, position of outputs.
+    - `String` - *asset_id*, asset id.
+    - `String` - *asset_alias*, name of asset.
+    - `Object` - *asset_definition*, definition of asset(json object).
+    - `Integer` - *amount*, amount of asset.
+    - `String` - *account_id*, account id.
+    - `String` - *account_alias*, name of account.
+    - `String` - *control_program*, control program of account.
+    - `String` - *address*, address of account.
 
 ##### Example
 
@@ -2079,7 +2147,7 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `Integer`    - *block_height*, height of block.
+- `Integer` - *block_height*, height of block.
 
 ##### Returns
 
