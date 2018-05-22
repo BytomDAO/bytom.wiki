@@ -796,7 +796,7 @@ curl -X POST list-unspent-outputs -d '{"id": "58f29f0f85f7bd2a91088bcbe536dee41c
 `Object`:
 
 - `String` - *base_transaction*, base data for the transaction, default is null.
-- `Integer` - *ttl*, integer of the time to live in seconds, if ttl is 0, it will be set to 5 minutes(300 seconds) defaultly.
+- `Integer` - *ttl*, integer of the time to live in seconds, it means utxo will be reserved(locked) for builded transaction in this time range, if the transaction will not to be submitted into block, it will be auto unlocked for build transaction again after this ttl time. it will be set to 5 minutes(300 seconds) defaultly when ttl is 0.
 - `Integer` - *time_range*, time stamp for delayed to wrap this transaction, the transaction will be submit into block after this time stamp.
 - `Arrary of Object` - *actions*:
   - `Object`:
