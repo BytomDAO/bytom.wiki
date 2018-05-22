@@ -1054,13 +1054,13 @@ curl -X POST estimate-transaction-gas -d '{"transaction_template":{"allow_additi
 
 `Object`:
 
-- `Integer` - *block_height*, block height where this transaction was in.
-- `String` - *block_hash*, hash of the block where this transaction was in.
-- `String` - *block_transactions_count*, transaction count where this transaction was in the block.
 - `String` - *tx_id*, transaction id, hash of the transaction.
-- `Integer` - *block_index*, position of the transaction in the block.
-- `Boolean` - *status_fail*, whether the state of the request has failed.
 - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+- `String` - *block_hash*, hash of the block where this transaction was in.
+- `Integer` - *block_height*, block height where this transaction was in.
+- `Integer` - *block_index*, position of the transaction in the block.
+- `String` - *block_transactions_count*, transactions count where this transaction was in the block.
+- `Boolean` - *status_fail*, whether the state of the transaction request has failed.
 - `Integer` - *size*, size of transaction.
 - `Array of Object` - *inputs*, object of inputs for the transaction.
   - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
@@ -1069,9 +1069,9 @@ curl -X POST estimate-transaction-gas -d '{"transaction_template":{"allow_additi
   - `Object` - *asset_definition*, definition of asset(json object).
   - `Integer` - *amount*, amount of asset.
   - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
-  - `String` - *control_program*, control program, it only exist when type is 'spend'.
-  - `String` - *address*, address of account.
-  - `String` - *spent_output_id*, the front of SpentOutputID, it only exist when type is 'spend'.
+  - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+  - `String` - *address*, address of account, it only exist when type is 'spend'.
+  - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
   - `String` - *account_id*, account id.
   - `String` - *account_alias*, name of account.
   - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
@@ -1169,20 +1169,43 @@ optional:
   - `Object`:(summary transaction)
     - `String` - *tx_id*, transaction id, hash of the transaction.
     - `String` - *block_time*, the unix timestamp for when the requst was responsed.
-    - `Array of Object` - *inputs*, object of inputs for the transaction.
-    - `Array of Object` - *outputs*, object of outputs for the transaction.
+    - `Array of Object` - *inputs*, object of summary inputs for the transaction.
+    - `Array of Object` - *outputs*, object of summary outputs for the transaction.
 
   - `Object`:(detail transaction)
-    - `Integer` - *block_height*, block height where this transaction was in.
-    - `String` - *block_hash*, hash of the block where this transaction was in.
-    - `String` - *block_transactions_count*, transaction count where this transaction was in the block.
     - `String` - *tx_id*, transaction id, hash of the transaction.
-    - `Integer` - *block_index*, position of the transaction in the block.
-    - `Boolean` - *status_fail*, whether the state of the request has failed.
     - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+    - `String` - *block_hash*, hash of the block where this transaction was in.
+    - `Integer` - *block_height*, block height where this transaction was in.
+    - `Integer` - *block_index*, position of the transaction in the block.
+    - `String` - *block_transactions_count*, transactions count where this transaction was in the block.
+    - `Boolean` - *status_fail*, whether the state of the transaction request has failed.
     - `Integer` - *size*, size of transaction.
     - `Array of Object` - *inputs*, object of inputs for the transaction.
+      - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
+      - `String` - *asset_id*, asset id.
+      - `String` - *asset_alias*, name of asset.
+      - `Object` - *asset_definition*, definition of asset(json object).
+      - `Integer` - *amount*, amount of asset.
+      - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+      - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+      - `String` - *address*, address of account, it only exist when type is 'spend'.
+      - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
+      - `String` - *account_id*, account id.
+      - `String` - *account_alias*, name of account.
+      - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
     - `Array of Object` - *outputs*, object of outputs for the transaction.
+      - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
+      - `String` - *id*, outputid related to utxo.
+      - `String` - *position*, position of outputs.
+      - `String` - *asset_id*, asset id.
+      - `String` - *asset_alias*, name of asset.
+      - `Object` - *asset_definition*, definition of asset(json object).
+      - `Integer` - *amount*, amount of asset.
+      - `String` - *account_id*, account id.
+      - `String` - *account_alias*, name of account.
+      - `String` - *control_program*, control program of account.
+      - `String` - *address*, address of account.
 
 ##### Example
 
@@ -2064,9 +2087,9 @@ optional:
     - `Object` - *asset_definition*, definition of asset(json object).
     - `Integer` - *amount*, amount of asset.
     - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
-    - `String` - *control_program*, control program, it only exist when type is 'spend'.
-    - `String` - *address*, address of account.
-    - `String` - *spent_output_id*, the front of SpentOutputID, it only exist when type is 'spend'.
+    - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+    - `String` - *address*, address of account, it only exist when type is 'spend'.
+    - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
     - `String` - *account_id*, account id.
     - `String` - *account_alias*, name of account.
     - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
