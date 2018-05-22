@@ -795,16 +795,17 @@ curl -X POST list-unspent-outputs -d '{"id": "58f29f0f85f7bd2a91088bcbe536dee41c
 
 `Object`:
 
-- `String` - *base_transaction*, base data for the transaction.
-- `Integer` - *ttl*, integer of the time to live in seconds.
+- `String` - *base_transaction*, base data for the transaction, default is null.
+- `Integer` - *ttl*, integer of the time to live in seconds, if ttl is 0, it will be set to 5 minutes(300 seconds) defaultly.
+- `Integer` - *time_range*, time stamp for delayed to wrap this transaction, the transaction will be submit into block after this time stamp.
 - `Arrary of Object` - *actions*:
   - `Object`:
     - `String` - *account_id* | *account_alias*, alias or ID of account.
     - `String` - *asset_id* | *asset_alias*, alias or ID of asset.
     - `Integer` - *amount*, the specified asset of the amount sent with this transaction.
-    - `String`- *type*, type of transaction, valid types: 'issue', 'spend', 'address'.
-    - `String` - *address*, (type is address) address of receiver.
-    - `String` - *receiver*, (type is spend) program of receiver.
+    - `String`- *type*, type of transaction, valid types: 'spend_account', 'issue', 'spend_account_unspent_output', 'control_address', 'control_program', 'retire'.
+    - `String` - *address*, (type is control_address) address of receiver.
+    - `String` - *control_program*, (type is control_program) control program of receiver.
 
 ##### Returns
 
