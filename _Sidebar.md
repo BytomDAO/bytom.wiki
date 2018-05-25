@@ -14,8 +14,6 @@
 
 [[Normal-Transaction]]
 
-[[Bytomd-SIMD]]
-
 ## Issue
 
 [[FAQ-in-Testnet-Testing]]
