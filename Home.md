@@ -12,7 +12,7 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 - [White Paper](Bytom-White-Paper)
 - [API Reference](API-Reference)
 - [Common Commands of Bytom](Common-Commands-of-Bytom)
-- [Running in Docker](Running-in-Docker.md)
+- [Running in Docker](Running-in-Docker)
 - [FAQ in Testnet testing](FAQ-in-Testnet-testing)
 
 ### Download
