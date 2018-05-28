@@ -1,46 +1,56 @@
 ## Running in Docker
 
 ### Build the image
-```Dockerfile
+```bash
 docker build -t bytom .
 ```
 
-###
-# Build Bytom in a stock Go builder container
-FROM golang:1.9-alpine as builder
+### Init bytom
+```bash
+docker run -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest bytomd init --chain_id <chainId>
+```
 
-RUN apk add --no-cache make git
-
-ADD . /go/src/github.com/bytom
-RUN cd /go/src/github.com/bytom && make bytomd && make bytomcli
-
-# Pull Bytom into a second stage deploy alpine container
-FROM alpine:latest
-
-RUN apk add --no-cache ca-certificates
-COPY --from=builder /go/src/github.com/bytom/cmd/bytomd/bytomd /usr/local/bin/
-COPY --from=builder /go/src/github.com/bytom/cmd/bytomcli/bytomcli /usr/local/bin/
-
-EXPOSE 1999 46656 46657 9888
-
-
-
-## sample commands
-# docker run -v ~/.bytomd:/.bytomd bytom:latest bytomd init --chain_id testnet
-# docker run -it -p 9888:9888 -v ~/.bytomd:/.bytomd bytom:latest
-# bytomcli create-access-token xxx
-# bytomd node --web.closed --auth.disable
-# exit
-
-# docker run -d -p 9888:9888 -v ~/.bytomd:/.bytomd bytom:latest bytomd node --web.closed --auth.disable
-# docker container ls
-# docker stop <containerId>
-
-# docker ps
-# docker exec -it <containerId> bytomcli create-access-token <tokenId>
-
-
+The default Bytom data directory (on the host) is:
 
 + Mac: `~/Library/Bytom`
 + Linux: `~/.bytom` 
 + Windows: `%APPDATA%\Bytom`
+
+### Enter the iterative mode
+```bash
+docker run -it -p 9888:9888 -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest
+```
+
+Then you can use bytomd and bytomcli following [Readme](https://github.com/Bytom/bytom/blob/master/README.md)
+
+Use `exit` to exit Docker's iterative mode
+
+### Daemon mode
+For example,
+```bash
+docker run -d -p 9888:9888 -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest bytomd node --web.closed --auth.disable
+```
+
+__To list the running containners and check their container id, image, corresponding command, created time, status, name and ports being used:__
+```bash
+docker container ls
+```
+or 
+```bash
+docker ps
+```
+
+__To execute a command inside a containner, for example:__
+```bash
+docker exec -it <containerId> bytomcli create-access-token <tokenId>
+```
+
+__To stop a running containner:__
+```bash
+docker stop <containerId>
+```
+
+__To remove a containner:__
+```bash
+docker rm <containerId>
+```

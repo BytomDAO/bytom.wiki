@@ -14,6 +14,8 @@
 
 [[Normal-Transaction]]
 
+[[Running-in-Docker]]
+
 ## Issue
 
 [[FAQ-in-Testnet-Testing]]
