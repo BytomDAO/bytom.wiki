@@ -53,3 +53,4 @@ you can press "New" button on the right of Transactions page to create a new tra
 
 if the transaction is comfirmed by miner, It will show in your transaction list(you have to synchronize the highest block)
 
+![](images/transaction_record.png)

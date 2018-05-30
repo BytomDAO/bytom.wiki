@@ -14,6 +14,8 @@
 
 [[Normal-Transaction]]
 
+[[Advanced-Transaction]]
+
 [[Bytomd-SIMD]]
 
 ## Issue
