@@ -35,18 +35,18 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`update-asset-alias`](#update-asset-alias)
 * [`list-balances`](#list-balances)
 * [`list-unspent-outputs`](#list-unspent-outputs)
-* [`build-transaction`](#build-transaction)
-* [`sign-transaction`](#sign-transaction)
-* [`submit-transaction`](#submit-transaction)
-* [`estimate-transaction-gas`](#estimate-transaction-gas)
-* [`get-transaction`](#get-transaction)
-* [`list-transactions`](#list-transactions)
 * [`backup-wallet`](#backup-wallet)
 * [`restore-wallet`](#restore-wallet)
 * [`sign-message`](#sign-message)
+* [`build-transaction`](#build-transaction)
+* [`sign-transaction`](#sign-transaction)
+* [`get-transaction`](#get-transaction)
+* [`list-transactions`](#list-transactions)
 
 ### available Whether or not the wallet is open
 
+* [`submit-transaction`](#submit-transaction)
+* [`estimate-transaction-gas`](#estimate-transaction-gas)
 * [`create-access-token`](#create-access-token)
 * [`list-access-tokens`](#list-access-tokens)
 * [`delete-access-token`](#delete-access-token)
@@ -180,7 +180,9 @@ curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51
 
 ##### Returns
 
-none if the key password is reset successfully.
+`Object`:
+
+- `Boolean` - *changed*, result of reset key password, true is reset successfully, otherwise is false.
 
 ##### Example
 
@@ -189,6 +191,9 @@ none if the key password is reset successfully.
 curl -X POST reset-key-password -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "old_password": "123456", "new_password": "654321"}'
 
 // Result
+{
+  "changed": true
+}
 ```
 
 ----
@@ -789,22 +794,177 @@ curl -X POST list-unspent-outputs -d '{"id": "58f29f0f85f7bd2a91088bcbe536dee41c
 
 ----
 
+#### `backup-wallet`
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Object` - *account_image*, account image.
+- `Object` - *asset_image*, asset image.
+- `Object` - *key_images*, key image.
+
+##### Example
+
+```js
+// Request
+curl -X backup-wallet -d {}
+
+// Result
+{
+  "account_image": {
+    "slices": [
+      {
+        "account": {
+          "type": "account",
+          "xpubs": [
+            "395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"
+          ],
+          "quorum": 1,
+          "key_index": 1,
+          "ID": "0CQTA3EOG0A02",
+          "Alias": "def"
+        },
+        "contract_index": 2
+      }
+    ]
+  },
+  "asset_image": {
+    "assets": []
+  },
+  "key_images": {
+    "xkeys": [
+      {
+        "crypto": {
+          "cipher": "aes-128-ctr",
+          "ciphertext": "bf44766fec149478af9500e25ce0a6bc50bb2fa04e40465781da6ff64e9b3a4c9af3d214cd92c5a41d8498db5f4376526740f960ff429b16e52876aec6860e1d",
+          "cipherparams": {
+            "iv": "1b0fc61ae4dacb15f0f77d2b4ba67635"
+          },
+          "kdf": "scrypt",
+          "kdfparams": {
+            "dklen": 32,
+            "n": 4096,
+            "p": 6,
+            "r": 8,
+            "salt": "e133b1e7caae771ff1ab34b14824d6e27ef399f2b7ded4ad3500f080ede4a1dd"
+          },
+          "mac": "bc6bf411fb63e61a17bc15b94f29cf0d5a0f084c328955da1f7e2b26757cfc23"
+        },
+        "id": "1f40be59-7400-4fdc-b46b-15009f65363a",
+        "type": "bytom_kd",
+        "version": 1,
+        "alias": "default",
+        "xpub": "c4ec9bfd5df19d175e17ff7fed89193c37a4a64e1c0928387da01387ca76c3bfd99390e3373ec4d438522cc2d4644214cd2ec3b00965f7a1fa3546809583191c"
+      },
+      {
+        "crypto": {
+          "cipher": "aes-128-ctr",
+          "ciphertext": "f0887c8603cbbafc0a66d5b45f71488e089708c7dea4342625a67858a49d6d08c79cd3f1800627e3c8b4668e8df34fcf0be9df5d9d4503acff05373976c312a9",
+          "cipherparams": {
+            "iv": "c111b46f9104f49f2c40aedb827e53b5"
+          },
+          "kdf": "scrypt",
+          "kdfparams": {
+            "dklen": 32,
+            "n": 4096,
+            "p": 6,
+            "r": 8,
+            "salt": "d9ef588b258b111dea1d99a4e4c5a4f968ab69072176bb95b111922e3bbea9e6"
+          },
+          "mac": "336f5fee643776e139f05ebe5e4f209d992ff97e16b906105fadac9e86133554"
+        },
+        "id": "611d407c-9e97-4297-a02a-13cd68e47983",
+        "type": "bytom_kd",
+        "version": 1,
+        "alias": "def",
+        "xpub": "395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"
+      }
+    ]
+  }
+}
+```
+
+----
+
+#### `restore-wallet`
+
+##### Parameters
+
+`Object`:
+
+- `Object` - *account_image*, account image.
+- `Object` - *asset_image*, asset image.
+- `Object` - *key_images*, key image.
+
+##### Returns
+
+none if restore wallet success.
+
+##### Example
+
+```js
+// Request
+curl -X POST restore-wallet -d '{"account_image":{"slices":[{"account":{"type":"account","xpubs":["395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"],"quorum":1,"key_index":1,"ID":"0CQTA3EOG0A02","Alias":"def"},"contract_index":2}]},"asset_image":{"assets":[]},"key_images":{"xkeys":[{"crypto":{"cipher":"aes-128-ctr","ciphertext":"bf44766fec149478af9500e25ce0a6bc50bb2fa04e40465781da6ff64e9b3a4c9af3d214cd92c5a41d8498db5f4376526740f960ff429b16e52876aec6860e1d","cipherparams":{"iv":"1b0fc61ae4dacb15f0f77d2b4ba67635"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"e133b1e7caae771ff1ab34b14824d6e27ef399f2b7ded4ad3500f080ede4a1dd"},"mac":"bc6bf411fb63e61a17bc15b94f29cf0d5a0f084c328955da1f7e2b26757cfc23"},"id":"1f40be59-7400-4fdc-b46b-15009f65363a","type":"bytom_kd","version":1,"alias":"default","xpub":"c4ec9bfd5df19d175e17ff7fed89193c37a4a64e1c0928387da01387ca76c3bfd99390e3373ec4d438522cc2d4644214cd2ec3b00965f7a1fa3546809583191c"},{"crypto":{"cipher":"aes-128-ctr","ciphertext":"f0887c8603cbbafc0a66d5b45f71488e089708c7dea4342625a67858a49d6d08c79cd3f1800627e3c8b4668e8df34fcf0be9df5d9d4503acff05373976c312a9","cipherparams":{"iv":"c111b46f9104f49f2c40aedb827e53b5"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"d9ef588b258b111dea1d99a4e4c5a4f968ab69072176bb95b111922e3bbea9e6"},"mac":"336f5fee643776e139f05ebe5e4f209d992ff97e16b906105fadac9e86133554"},"id":"611d407c-9e97-4297-a02a-13cd68e47983","type":"bytom_kd","version":1,"alias":"def","xpub":"395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"}]}}'
+
+// Result
+```
+
+----
+
+#### `sign-message`
+
+##### Parameters
+
+`Object`:
+
+- `String` - *address*, address for account.
+- `String` - *message*, message for signature by address xpub.
+- `String` - *password*, password of account.
+
+##### Returns
+
+`Object`:
+
+- `String` - *derived_xpub*, derived xpub.
+- `String` - *signature*, signature of message.
+
+##### Example
+
+```js
+// Request
+curl -X POST sign-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5djs0a5jn", "message":"this is a test message", "password":"123456"}'
+
+// Result
+{
+  "signature": "74da3d6572233736e3a439166719244dab57dd0047f8751b1efa2da26eeab251d915c1211dcad77e8b013267b86d96e91ae67ff0be520ef4ec326e911410b609",
+  "derived_xpub": "6ff8c3d1321ce39a3c3550f57ba70b67dcbcef821e9b85f6150edb7f2f3f91009e67f3075e6e76ed5f657ee4b1a5f4749b7a8c74c8e7e6a1b0e5918ebd5df4d0"
+}
+```
+
+----
+
 #### `build-transaction`
 
 ##### Parameters
 
 `Object`:
 
-- `String` - *base_transaction*, base data for the transaction.
-- `Integer` - *ttl*, integer of the time to live in seconds.
+- `String` - *base_transaction*, base data for the transaction, default is null.
+- `Integer` - *ttl*, integer of the time to live in seconds, it means utxo will be reserved(locked) for builded transaction in this time range, if the transaction will not to be submitted into block, it will be auto unlocked for build transaction again after this ttl time. it will be set to 5 minutes(300 seconds) defaultly when ttl is 0.
+- `Integer` - *time_range*, time stamp for delayed to wrap this transaction, the transaction will be submit into block after this time stamp.
 - `Arrary of Object` - *actions*:
   - `Object`:
     - `String` - *account_id* | *account_alias*, alias or ID of account.
     - `String` - *asset_id* | *asset_alias*, alias or ID of asset.
     - `Integer` - *amount*, the specified asset of the amount sent with this transaction.
-    - `String`- *type*, type of transaction, valid types: 'issue', 'spend', 'address'.
-    - `String` - *address*, (type is address) address of receiver.
-    - `String` - *receiver*, (type is spend) program of receiver.
+    - `String`- *type*, type of transaction, valid types: 'spend_account', 'issue', 'spend_account_unspent_output', 'control_address', 'control_program', 'retire'.
+    - `String` - *address*, (type is control_address) address of receiver.
+    - `String` - *control_program*, (type is control_program) control program of receiver.
 
 ##### Returns
 
@@ -982,66 +1142,6 @@ curl -X POST sign-transaction -d '{"password":"123456","transaction":{"allow_add
 
 ----
 
-#### `submit-transaction`
-
-##### Parameters
-
-`Object`:
-
-- `Object` - *raw_transaction*, raw_transaction of signed transaction.
-
-##### Returns
-
-`Object`:
-
-- `String` - *tx_id*, transaction id, hash of transaction.
-
-##### Example
-
-```js
-// Request
-curl -X POST submit-transaction -d '{"raw_transaction":"07010000010161015ffe8bdb49bbd08f711a54f0fbed4141b74c276de44c831999aac43bdd56f98309ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80c0b1ca94120001160014d61f9b3354771283461e6cb269bec98e7ee975f6630240403d7b35ec72a80816b21822d645adc98af2c1f07d5b379dda4527d8585ec12ef213ada312e3807ae0ccf7206575f313ffe2b405a286309d3172feabe07e7e0620d013706a314a57e84c2b262c2a291e8e2b063785aea9338476a66d41be4de4f202013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80bc82eb931201160014bdf260424fd2f322dbec9ce4ddbaed8618d8e959000139ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6301160014a3f9111f3b0ee96cbd119a3ea5c60058f506fb1900"}'
-
-// Result
-{
-  "tx_id": "2c0624a7d251c29d4d1ad14297c69919214e78d995affd57e73fbf84ece316cb"
-}
-```
-
-----
-
-#### `estimate-transaction-gas`
-
-##### Parameters
-
-`Object`:
-
-- `Object` - *transaction_template*, builded transaction response.
-
-##### Returns
-
-`Object`:
-
-- `Integer` - *total_neu*, total consumed neu(1BTM = 10^8NEU) for execute transaction.
-- `Integer` - *storage_neu*, consumed neu for storage transaction .
-- `Integer` - *vm_neu*, consumed neu for execute VM.
-
-##### Example
-
-```js
-// Request
-curl -X POST estimate-transaction-gas -d '{"transaction_template":{"allow_additional_actions":false,"raw_transaction":"070100010161015ffe8a1209937a6a8b22e8c01f056fd5f1730734ba8964d6b79de4a639032cecddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8099c4d59901000116001485eb6eee8023332da85df60157dc9b16cc553fb2010002013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80afa08b4f011600142b4fd033bc76b4ddf5cb00f625362c4bc7b10efa00013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8090dfc04a011600146eea1ce6cfa5b718ae8094376be9bc1a87c9c82700","signing_instructions":[{"position":0,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0100000000000000"],"xpub":"cb4e5932d808ee060df9552963d87f60edac42360b11d4ad89558ef2acea4d4aaf4818f2ebf5a599382b8dfce0a0c798c7e44ec2667b3a1d34c61ba57609de55"}],"quorum":1,"signatures":null,"type":"raw_tx_signature"},{"type":"data","value":"1c9b5c1db7f4afe31fd1b7e0495a8bb042a271d8d7924d4fc1ff7cf1bff15813"}]}]}}'
-
-// Result
-{
-  "storage_neu": 3840000,
-  "total_neu": 5259000,
-  "vm_neu": 1419000
-}
-```
-
-----
-
 #### `get-transaction`
 
 ##### Parameters
@@ -1054,15 +1154,39 @@ curl -X POST estimate-transaction-gas -d '{"transaction_template":{"allow_additi
 
 `Object`:
 
-- `Integer` - *block_height*, block height where this transaction was in.
-- `String` - *block_hash*, hash of the block where this transaction was in.
-- `String` - *block_transactions_count*, transaction count where this transaction was in the block.
 - `String` - *tx_id*, transaction id, hash of the transaction.
-- `Integer` - *block_index*, position of the transaction in the block.
-- `Boolean` - *status_fail*, whether the state of the request has failed.
 - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+- `String` - *block_hash*, hash of the block where this transaction was in.
+- `Integer` - *block_height*, block height where this transaction was in.
+- `Integer` - *block_index*, position of the transaction in the block.
+- `String` - *block_transactions_count*, transactions count where this transaction was in the block.
+- `Boolean` - *status_fail*, whether the state of the transaction request has failed.
+- `Integer` - *size*, size of transaction.
 - `Array of Object` - *inputs*, object of inputs for the transaction.
+  - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
+  - `String` - *asset_id*, asset id.
+  - `String` - *asset_alias*, name of asset.
+  - `Object` - *asset_definition*, definition of asset(json object).
+  - `Integer` - *amount*, amount of asset.
+  - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+  - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+  - `String` - *address*, address of account, it only exist when type is 'spend'.
+  - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
+  - `String` - *account_id*, account id.
+  - `String` - *account_alias*, name of account.
+  - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
 - `Array of Object` - *outputs*, object of outputs for the transaction.
+  - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
+  - `String` - *id*, outputid related to utxo.
+  - `String` - *position*, position of outputs.
+  - `String` - *asset_id*, asset id.
+  - `String` - *asset_alias*, name of asset.
+  - `Object` - *asset_definition*, definition of asset(json object).
+  - `Integer` - *amount*, amount of asset.
+  - `String` - *account_id*, account id.
+  - `String` - *account_alias*, name of account.
+  - `String` - *control_program*, control program of account.
+  - `String` - *address*, address of account.
 
 ##### Example
 
@@ -1145,19 +1269,43 @@ optional:
   - `Object`:(summary transaction)
     - `String` - *tx_id*, transaction id, hash of the transaction.
     - `String` - *block_time*, the unix timestamp for when the requst was responsed.
-    - `Array of Object` - *inputs*, object of inputs for the transaction.
-    - `Array of Object` - *outputs*, object of outputs for the transaction.
+    - `Array of Object` - *inputs*, object of summary inputs for the transaction.
+    - `Array of Object` - *outputs*, object of summary outputs for the transaction.
 
   - `Object`:(detail transaction)
-    - `Integer` - *block_height*, block height where this transaction was in.
-    - `String` - *block_hash*, hash of the block where this transaction was in.
-    - `String` - *block_transactions_count*, transaction count where this transaction was in the block.
     - `String` - *tx_id*, transaction id, hash of the transaction.
-    - `Integer` - *block_index*, position of the transaction in the block.
-    - `Boolean` - *status_fail*, whether the state of the request has failed.
     - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+    - `String` - *block_hash*, hash of the block where this transaction was in.
+    - `Integer` - *block_height*, block height where this transaction was in.
+    - `Integer` - *block_index*, position of the transaction in the block.
+    - `String` - *block_transactions_count*, transactions count where this transaction was in the block.
+    - `Boolean` - *status_fail*, whether the state of the transaction request has failed.
+    - `Integer` - *size*, size of transaction.
     - `Array of Object` - *inputs*, object of inputs for the transaction.
+      - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
+      - `String` - *asset_id*, asset id.
+      - `String` - *asset_alias*, name of asset.
+      - `Object` - *asset_definition*, definition of asset(json object).
+      - `Integer` - *amount*, amount of asset.
+      - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+      - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+      - `String` - *address*, address of account, it only exist when type is 'spend'.
+      - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
+      - `String` - *account_id*, account id.
+      - `String` - *account_alias*, name of account.
+      - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
     - `Array of Object` - *outputs*, object of outputs for the transaction.
+      - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
+      - `String` - *id*, outputid related to utxo.
+      - `String` - *position*, position of outputs.
+      - `String` - *asset_id*, asset id.
+      - `String` - *asset_alias*, name of asset.
+      - `Object` - *asset_definition*, definition of asset(json object).
+      - `Integer` - *amount*, amount of asset.
+      - `String` - *account_id*, account id.
+      - `String` - *account_alias*, name of account.
+      - `String` - *control_program*, control program of account.
+      - `String` - *address*, address of account.
 
 ##### Example
 
@@ -1337,155 +1485,61 @@ curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
 
 ----
 
-#### `backup-wallet`
+#### `submit-transaction`
 
 ##### Parameters
 
-none
+`Object`:
+
+- `Object` - *raw_transaction*, raw_transaction of signed transaction.
 
 ##### Returns
 
 `Object`:
 
-- `Object` - *account_image*, account image.
-- `Object` - *asset_image*, asset image.
-- `Object` - *key_images*, key image.
+- `String` - *tx_id*, transaction id, hash of transaction.
 
 ##### Example
 
 ```js
 // Request
-curl -X backup-wallet -d {}
+curl -X POST submit-transaction -d '{"raw_transaction":"07010000010161015ffe8bdb49bbd08f711a54f0fbed4141b74c276de44c831999aac43bdd56f98309ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80c0b1ca94120001160014d61f9b3354771283461e6cb269bec98e7ee975f6630240403d7b35ec72a80816b21822d645adc98af2c1f07d5b379dda4527d8585ec12ef213ada312e3807ae0ccf7206575f313ffe2b405a286309d3172feabe07e7e0620d013706a314a57e84c2b262c2a291e8e2b063785aea9338476a66d41be4de4f202013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80bc82eb931201160014bdf260424fd2f322dbec9ce4ddbaed8618d8e959000139ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6301160014a3f9111f3b0ee96cbd119a3ea5c60058f506fb1900"}'
 
 // Result
 {
-  "account_image": {
-    "slices": [
-      {
-        "account": {
-          "type": "account",
-          "xpubs": [
-            "395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"
-          ],
-          "quorum": 1,
-          "key_index": 1,
-          "ID": "0CQTA3EOG0A02",
-          "Alias": "def"
-        },
-        "contract_index": 2
-      }
-    ]
-  },
-  "asset_image": {
-    "assets": []
-  },
-  "key_images": {
-    "xkeys": [
-      {
-        "crypto": {
-          "cipher": "aes-128-ctr",
-          "ciphertext": "bf44766fec149478af9500e25ce0a6bc50bb2fa04e40465781da6ff64e9b3a4c9af3d214cd92c5a41d8498db5f4376526740f960ff429b16e52876aec6860e1d",
-          "cipherparams": {
-            "iv": "1b0fc61ae4dacb15f0f77d2b4ba67635"
-          },
-          "kdf": "scrypt",
-          "kdfparams": {
-            "dklen": 32,
-            "n": 4096,
-            "p": 6,
-            "r": 8,
-            "salt": "e133b1e7caae771ff1ab34b14824d6e27ef399f2b7ded4ad3500f080ede4a1dd"
-          },
-          "mac": "bc6bf411fb63e61a17bc15b94f29cf0d5a0f084c328955da1f7e2b26757cfc23"
-        },
-        "id": "1f40be59-7400-4fdc-b46b-15009f65363a",
-        "type": "bytom_kd",
-        "version": 1,
-        "alias": "default",
-        "xpub": "c4ec9bfd5df19d175e17ff7fed89193c37a4a64e1c0928387da01387ca76c3bfd99390e3373ec4d438522cc2d4644214cd2ec3b00965f7a1fa3546809583191c"
-      },
-      {
-        "crypto": {
-          "cipher": "aes-128-ctr",
-          "ciphertext": "f0887c8603cbbafc0a66d5b45f71488e089708c7dea4342625a67858a49d6d08c79cd3f1800627e3c8b4668e8df34fcf0be9df5d9d4503acff05373976c312a9",
-          "cipherparams": {
-            "iv": "c111b46f9104f49f2c40aedb827e53b5"
-          },
-          "kdf": "scrypt",
-          "kdfparams": {
-            "dklen": 32,
-            "n": 4096,
-            "p": 6,
-            "r": 8,
-            "salt": "d9ef588b258b111dea1d99a4e4c5a4f968ab69072176bb95b111922e3bbea9e6"
-          },
-          "mac": "336f5fee643776e139f05ebe5e4f209d992ff97e16b906105fadac9e86133554"
-        },
-        "id": "611d407c-9e97-4297-a02a-13cd68e47983",
-        "type": "bytom_kd",
-        "version": 1,
-        "alias": "def",
-        "xpub": "395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"
-      }
-    ]
-  }
+  "tx_id": "2c0624a7d251c29d4d1ad14297c69919214e78d995affd57e73fbf84ece316cb"
 }
 ```
 
 ----
 
-#### `restore-wallet`
+#### `estimate-transaction-gas`
 
 ##### Parameters
 
 `Object`:
 
-- `Object` - *account_image*, account image.
-- `Object` - *asset_image*, asset image.
-- `Object` - *key_images*, key image.
-
-##### Returns
-
-none if restore wallet success.
-
-##### Example
-
-```js
-// Request
-curl -X POST restore-wallet -d '{"account_image":{"slices":[{"account":{"type":"account","xpubs":["395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"],"quorum":1,"key_index":1,"ID":"0CQTA3EOG0A02","Alias":"def"},"contract_index":2}]},"asset_image":{"assets":[]},"key_images":{"xkeys":[{"crypto":{"cipher":"aes-128-ctr","ciphertext":"bf44766fec149478af9500e25ce0a6bc50bb2fa04e40465781da6ff64e9b3a4c9af3d214cd92c5a41d8498db5f4376526740f960ff429b16e52876aec6860e1d","cipherparams":{"iv":"1b0fc61ae4dacb15f0f77d2b4ba67635"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"e133b1e7caae771ff1ab34b14824d6e27ef399f2b7ded4ad3500f080ede4a1dd"},"mac":"bc6bf411fb63e61a17bc15b94f29cf0d5a0f084c328955da1f7e2b26757cfc23"},"id":"1f40be59-7400-4fdc-b46b-15009f65363a","type":"bytom_kd","version":1,"alias":"default","xpub":"c4ec9bfd5df19d175e17ff7fed89193c37a4a64e1c0928387da01387ca76c3bfd99390e3373ec4d438522cc2d4644214cd2ec3b00965f7a1fa3546809583191c"},{"crypto":{"cipher":"aes-128-ctr","ciphertext":"f0887c8603cbbafc0a66d5b45f71488e089708c7dea4342625a67858a49d6d08c79cd3f1800627e3c8b4668e8df34fcf0be9df5d9d4503acff05373976c312a9","cipherparams":{"iv":"c111b46f9104f49f2c40aedb827e53b5"},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"d9ef588b258b111dea1d99a4e4c5a4f968ab69072176bb95b111922e3bbea9e6"},"mac":"336f5fee643776e139f05ebe5e4f209d992ff97e16b906105fadac9e86133554"},"id":"611d407c-9e97-4297-a02a-13cd68e47983","type":"bytom_kd","version":1,"alias":"def","xpub":"395d6e0ac25978c3f52f9c7bdfdf75ce6af02639fd7875b4b1f40778ab1120c6dcf461b7ab6fd310983afb54a9a0fb3e09b6ec0d4364c4808c94383d50fb0681"}]}}'
-
-// Result
-```
-
-----
-
-#### `sign-message`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *address*, address for account.
-- `String` - *message*, message for signature by address xpub.
-- `String` - *password*, password of account.
+- `Object` - *transaction_template*, builded transaction response.
 
 ##### Returns
 
 `Object`:
 
-- `String` - *derived_xpub*, derived xpub.
-- `String` - *signature*, signature of message.
+- `Integer` - *total_neu*, total consumed neu(1BTM = 10^8NEU) for execute transaction.
+- `Integer` - *storage_neu*, consumed neu for storage transaction .
+- `Integer` - *vm_neu*, consumed neu for execute VM.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST sign-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5djs0a5jn", "message":"this is a test message", "password":"123456"}'
+curl -X POST estimate-transaction-gas -d '{"transaction_template":{"allow_additional_actions":false,"raw_transaction":"070100010161015ffe8a1209937a6a8b22e8c01f056fd5f1730734ba8964d6b79de4a639032cecddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8099c4d59901000116001485eb6eee8023332da85df60157dc9b16cc553fb2010002013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80afa08b4f011600142b4fd033bc76b4ddf5cb00f625362c4bc7b10efa00013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8090dfc04a011600146eea1ce6cfa5b718ae8094376be9bc1a87c9c82700","signing_instructions":[{"position":0,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0100000000000000"],"xpub":"cb4e5932d808ee060df9552963d87f60edac42360b11d4ad89558ef2acea4d4aaf4818f2ebf5a599382b8dfce0a0c798c7e44ec2667b3a1d34c61ba57609de55"}],"quorum":1,"signatures":null,"type":"raw_tx_signature"},{"type":"data","value":"1c9b5c1db7f4afe31fd1b7e0495a8bb042a271d8d7924d4fc1ff7cf1bff15813"}]}]}}'
 
 // Result
 {
-  "signature": "74da3d6572233736e3a439166719244dab57dd0047f8751b1efa2da26eeab251d915c1211dcad77e8b013267b86d96e91ae67ff0be520ef4ec326e911410b609",
-  "derived_xpub": "6ff8c3d1321ce39a3c3550f57ba70b67dcbcef821e9b85f6150edb7f2f3f91009e67f3075e6e76ed5f657ee4b1a5f4749b7a8c74c8e7e6a1b0e5918ebd5df4d0"
+  "storage_neu": 3840000,
+  "total_neu": 5259000,
+  "vm_neu": 1419000
 }
 ```
 
@@ -2009,11 +2063,54 @@ curl -X POST get-block-hash
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `Integer`    - *block_height*, height of block.
+- `Integer` - *block_height*, height of block.
 
 ##### Returns
 
 `Object`:
+
+- `String` - *hash*, hash of block.
+- `Integer` - *size*, size of block.
+- `Integer` - *version*, version of block.
+- `Integer` - *height*, height of block.
+- `String` - *previous_block_hash*, previous block hash.
+- `Integer` - *timestamp*, timestamp of block.
+- `Integer` - *nonce*, nonce value.
+- `Integer` - *bits*, bits of difficulty.
+- `String` - *difficulty*, difficulty value(String type).
+- `String` - *transaction_merkle_root*, merkle root of transaction.
+- `String` - *transaction_status_hash*, merkle root of transaction status.
+- `Array of Object` - *transactions*, transaction object:
+  - `String` - *id*, transaction id, hash of the transaction.
+  - `String` - *version*, version of transaction.
+  - `String` - *size*, size of transaction.
+  - `String` - *time_range*, the unix timestamp for when the requst was responsed. 
+  - `String` - *status_fail*, whether the state of the request has failed.
+  - `Array of Object` - *inputs*, object of inputs for the transaction.
+    - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
+    - `String` - *asset_id*, asset id.
+    - `String` - *asset_alias*, name of asset.
+    - `Object` - *asset_definition*, definition of asset(json object).
+    - `Integer` - *amount*, amount of asset.
+    - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+    - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+    - `String` - *address*, address of account, it only exist when type is 'spend'.
+    - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
+    - `String` - *account_id*, account id.
+    - `String` - *account_alias*, name of account.
+    - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+  - `Array of Object` - *outputs*, object of outputs for the transaction.
+    - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
+    - `String` - *id*, outputid related to utxo.
+    - `String` - *position*, position of outputs.
+    - `String` - *asset_id*, asset id.
+    - `String` - *asset_alias*, name of asset.
+    - `Object` - *asset_definition*, definition of asset(json object).
+    - `Integer` - *amount*, amount of asset.
+    - `String` - *account_id*, account id.
+    - `String` - *account_alias*, name of account.
+    - `String` - *control_program*, control program of account.
+    - `String` - *address*, address of account.
 
 ##### Example
 
@@ -2079,7 +2176,7 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
 optional:
 
 - `String` - *block_hash*, hash of block.
-- `Integer`    - *block_height*, height of block.
+- `Integer` - *block_height*, height of block.
 
 ##### Returns
 
