@@ -61,6 +61,47 @@ this action is used for paying transaction fee,advanced transaction is known as 
 
 now we complete the action and submit the transaction,wait for miner confirm.
 
-after the transaction confirmed,you can see your assert in your balance page
+after the transaction confirmed,you can see your assert in your balance page.
 
 ![](images/advanced_transaction_new_assert_balance.png)
+
+## Batch transaction
+
+you can send several asserts to several addresses in one transaction by using advanced transaction.for example, I will send 0.1 BTM and 500 MYASSERT to more than one addresses.
+
+new transaction,choose advanced transaction.
+
+**create two "Spend from account" actions**:
+
+![](images/advanced_transaction_batch_transaction.png)
+
+**create two "Control with address" actions**
+notice that the sum of output action must equal to the input amount(the sum must 0.1BTM and 500 MYASSERT)
+
+![](images/advanced_transaction_batch_address.png)
+
+**Don't forget transaction fee**
+
+create a "Control with address" action,fill in the BTM amount
+
+submit the transaction and wait for confirming
+
+## Destrory assert
+
+if the assert has finished its misson(mainnet launch and destrory ERC20 token),Bytom wallet has support destrorying assert.
+
+new transaction,choose advanced transaction
+
+create a "retire" action,choose what you want to destrory.
+
+![](images/advanced_transaction_retire.png)
+
+also don't forget to pay the fee
+
+## Summary
+
+we have introduced four actions of advanced transaction and three use scenarios, It is convenient and flexible.
+
+but notice that it is just an ability, the asserts you regiestered are not certified by a professional institution,also have no legal effect, and no one will receive it if he can't trust you.so we must wait for professional application in Bytom blockchain.
+
+
