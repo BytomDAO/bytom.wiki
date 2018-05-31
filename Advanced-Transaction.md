@@ -82,7 +82,7 @@ notice that the sum of output action must equal to the input amount(the sum must
 
 **Don't forget transaction fee**
 
-create a "Control with address" action,fill in the BTM amount
+create a "Spend by account" action,fill in the BTM amount
 
 submit the transaction and wait for confirming
 
