@@ -34,4 +34,4 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 
 ### License
 
-Byotm is [AGPL v3](https://github.com/Bytom/bytom/blob/master/LICENSE)
+Bytom is [AGPL v3](https://github.com/Bytom/bytom/blob/master/LICENSE)
