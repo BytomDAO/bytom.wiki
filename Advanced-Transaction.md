@@ -92,7 +92,11 @@ if the assert has finished its misson(mainnet launch and destrory ERC20 token),B
 
 new transaction,choose advanced transaction
 
-create a "retire" action,choose what you want to destrory.
+create a "Spend from account" action, fill in the assert you want to destrory
+
+![](images/advanced_transaction_retire_assert.png)
+
+create a "retire" action,choose what you want to destrory. the amount must equal to the input amount 
 
 ![](images/advanced_transaction_retire.png)
 
