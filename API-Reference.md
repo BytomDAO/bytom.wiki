@@ -77,6 +77,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 #### `create-key`
 
+It is to create private key essentially, returns the information of key. The private key is encrypted in the file and not visible to the user.
+
 ##### Parameters
 
 `Object`:
@@ -89,7 +91,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 `Object`:
 
 - `String` - *alias*, name of the key.
-- `String` - *xpub*, pubkey of the key.
+- `String` - *xpub*, root pubkey of the key.
 - `String` - *file*, path to the file of key.
 
 ##### Example
@@ -109,6 +111,8 @@ curl -X POST create-key -d '{"alias": "alice", "password": "123456"}'
 ----
 
 #### `list-keys`
+
+Returns the list of keys.
 
 ##### Parameters
 
@@ -146,6 +150,8 @@ curl -X POST list-keys
 
 #### `delete-key`
 
+Delete existed key, please make sure that there is no balance in the related accounts.
+
 ##### Parameters
 
 `Object`:
@@ -169,6 +175,8 @@ curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51
 ----
 
 #### `reset-key-password`
+
+Reset key password.
 
 ##### Parameters
 
@@ -199,6 +207,8 @@ curl -X POST reset-key-password -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd
 ----
 
 #### `create-account`
+
+Create account to manage addresses. single sign account contain only one root_xpubs and quorum; however multi sign account contain many number of root_xpubs and quorum, quorum is the number of verify signature, the range is [1, len(root_xpubs)].
 
 ##### Parameters
 
@@ -243,6 +253,8 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
 ----
 
 #### `list-accounts`
+
+Returns the list of accounts.
 
 ##### Parameters
 
@@ -293,6 +305,8 @@ curl -X POST list-accounts -d {}
 
 #### `delete-account`
 
+Delete existed account, please make sure that there is no balance in the related addresses.
+
 ##### Parameters
 
 `Object`:
@@ -317,6 +331,8 @@ curl -X POST delete-account -d '{"account_info": "08FO663C00A02"}'
 ----
 
 #### `create-account-receiver`
+
+create address and control program, the address and control program is are one to one relationship. in build-transaction API, receiver is address when action type is control_address, and receiver is control program when action type is control_program, they are the same result.
 
 ##### Parameters
 
@@ -352,6 +368,8 @@ curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id"
 
 #### `list-addresses`
 
+Returns the list of addresses by account.
+
 ##### Parameters
 
 - `String` - *account_alias*, alias of account.
@@ -367,29 +385,6 @@ curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id"
     - `Boolean` - *change*, whether the account address is change.
 
 ##### Example
-
-list all the addresses:
-
-```js
-// Request
-curl -X POST list-addresses -d {}
-
-// Result
-[
-  {
-    "account_alias": "alice",
-    "account_id": "086KQD75G0A02",
-    "address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55",
-    "change": false
-  },
-  {
-    "account_alias": "bob",
-    "account_id": "086KQD75G0A04",
-    "address": "bm1qfkf3tyc95m0axv2mfnjsnu7l0h5tyfnpgpud4lsz5m0xkqmhgy9sd4x24h",
-    "change": false
-  }
-]
-```
 
 list all the addresses by account_id or account_alias:
 
@@ -423,6 +418,8 @@ curl -X POST list-addresses -d '{"account_alias": "alice", "account_id": "086KQD
 ----
 
 #### `validate-address`
+
+Verify the address is valid, and judge address is own.
 
 ##### Parameters
 
