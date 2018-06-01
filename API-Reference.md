@@ -1878,6 +1878,8 @@ curl -X POST update-transaction-feed -d '{"alias": "test1", "filter": "asset_id=
 
 #### `get-unconfirmed-transaction`
 
+Query mempool transaction by transaction ID.
+
 ##### Parameters
 
 `Object`:
@@ -1949,6 +1951,8 @@ curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372
 
 #### `list-unconfirmed-transactions`
 
+Returns the total number of mempool transactions and the list of transaction IDs.
+
 ##### Parameters
 
 none
@@ -1979,6 +1983,8 @@ curl -X POST list-unconfirmed-transactions -d {}
 ----
 
 #### `decode-raw-transaction`
+
+Decode a serialized transaction hex string into a JSON object describing the transaction.
 
 ##### Parameters
 
@@ -2049,6 +2055,8 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
 
 #### `get-block-count`
 
+Returns the current block height for blockchain.
+
 ##### Parameters
 
 none
@@ -2075,6 +2083,8 @@ curl -X POST get-block-count
 
 #### `get-block-hash`
 
+Returns the current block hash for blockchain.
+
 ##### Parameters
 
 none
@@ -2100,6 +2110,8 @@ curl -X POST get-block-hash
 ----
 
 #### `get-block`
+
+Returns the detail block by block height or block hash.
 
 ##### Parameters
 
@@ -2214,6 +2226,8 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
 
 #### `get-block-header`
 
+Returns the detail block header by block height or block hash.
+
 ##### Parameters
 
 `Object`: block_height | block_hash
@@ -2246,6 +2260,8 @@ curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b2
 ----
 
 #### `get-difficulty`
+
+Returns the block difficulty by block height or block hash, it returns the current block difficulty when request is empty.
 
 ##### Parameters
 
@@ -2286,6 +2302,8 @@ curl -X POST get-difficulty -d '{"block_height": 506, "block_hash": "d1fce60caea
 
 #### `get-hash-rate`
 
+Returns the block hash rate by block height or block hash, it returns the current block hash rate when request is empty.
+
 ##### Parameters
 
 `Object`:
@@ -2322,6 +2340,8 @@ curl -X POST get-hash-rate -d '{"block_height": 506, "block_hash": "d1fce60caea5
 ----
 
 #### `net-info`
+
+Returns the information of current network node.
 
 ##### Parameters
 
@@ -2363,6 +2383,8 @@ curl -X POST net-info
 
 #### `is-mining`
 
+Returns the mining status.
+
 ##### Parameters
 
 none
@@ -2389,6 +2411,8 @@ curl -X POST is-mining
 
 ### `set-mining`
 
+Start up node mining.
+
 ##### Parameters
 
 `Object`:
@@ -2407,6 +2431,8 @@ curl -X POST set-mining -d '{"is_mining": true}'
 ----
 
 #### `gas-rate`
+
+Quary gas rate.
 
 ##### Parameters
 
@@ -2467,6 +2493,8 @@ curl -X POST verify-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5dj
 
 #### `get-work`
 
+Get the proof of work.
+
 ##### Parameters
 
 none
@@ -2501,6 +2529,8 @@ curl -X POST get-work -d '{}'
 ----
 
 #### `submit-work`
+
+Submit the proof of work.
 
 ##### Parameters
 
