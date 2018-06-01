@@ -38,10 +38,10 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`backup-wallet`](#backup-wallet)
 * [`restore-wallet`](#restore-wallet)
 * [`sign-message`](#sign-message)
-* [`build-transaction`](#build-transaction)
-* [`sign-transaction`](#sign-transaction)
 * [`get-transaction`](#get-transaction)
 * [`list-transactions`](#list-transactions)
+* [`build-transaction`](#build-transaction)
+* [`sign-transaction`](#sign-transaction)
 
 ### available Whether or not the wallet is open
 
@@ -112,7 +112,7 @@ curl -X POST create-key -d '{"alias": "alice", "password": "123456"}'
 
 #### `list-keys`
 
-Returns the list of keys.
+Returns the list of all available keys.
 
 ##### Parameters
 
@@ -254,7 +254,7 @@ curl -X POST create-account -d '{"root_xpubs":["2d6c07cb1ff7800b0793e300cd62b6ec
 
 #### `list-accounts`
 
-Returns the list of accounts.
+Returns the list of all available accounts.
 
 ##### Parameters
 
@@ -368,7 +368,7 @@ curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id"
 
 #### `list-addresses`
 
-Returns the list of addresses by account.
+Returns the list of all available addresses by account.
 
 ##### Parameters
 
@@ -419,7 +419,7 @@ curl -X POST list-addresses -d '{"account_alias": "alice", "account_id": "086KQD
 
 #### `validate-address`
 
-Verify the address is valid, and judge address is own.
+Verify the address is valid, and judge the address is own.
 
 ##### Parameters
 
@@ -452,6 +452,8 @@ curl -X POST validate-address -d {"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm
 ----
 
 #### `create-asset`
+
+Create asset definition, it prepares for the issuance of asset.
 
 ##### Parameters
 
@@ -508,6 +510,8 @@ curl -X POST create-asset -d '{"alias": "GOLD", "root_xpubs": ["f6a16704f745a168
 
 #### `get-asset`
 
+Query detail asset by asset ID.
+
 ##### Parameters
 
 `Object`:
@@ -557,6 +561,8 @@ curl -X POST get-asset -d '{"id": "50ec80b6bc48073f6aa8fa045131a71213c33f3681203
 ----
 
 #### `list-assets`
+
+Returns the list of all available assets.
 
 ##### Parameters
 
@@ -625,6 +631,8 @@ curl -X POST list-assets -d {}
 
 #### `update-asset-alias`
 
+Update asset alias by assetID.
+
 ##### Parameters
 
 `Object`:
@@ -650,6 +658,8 @@ curl -X POST update-asset-alias -d '{"id":"50ec80b6bc48073f6aa8fa045131a71213c33
 ----
 
 #### `list-balances`
+
+Returns the list of all available account balances.
 
 ##### Parameters
 
@@ -695,6 +705,8 @@ curl -X POST list-balances -d {}
 ----
 
 #### `list-unspent-outputs`
+
+Returns the list of all available unspent outputs for all accounts in your wallet.
 
 ##### Parameters
 
@@ -793,6 +805,8 @@ curl -X POST list-unspent-outputs -d '{"id": "58f29f0f85f7bd2a91088bcbe536dee41c
 
 #### `backup-wallet`
 
+Backup wallet to image file, it contain accounts image, assets image and keys image.
+
 ##### Parameters
 
 none
@@ -890,6 +904,8 @@ curl -X backup-wallet -d {}
 
 #### `restore-wallet`
 
+Restore wallet by image file.
+
 ##### Parameters
 
 `Object`:
@@ -914,6 +930,8 @@ curl -X POST restore-wallet -d '{"account_image":{"slices":[{"account":{"type":"
 ----
 
 #### `sign-message`
+
+Sign a message with the key password(decode encrypted private key) of an address.
 
 ##### Parameters
 
@@ -945,201 +963,9 @@ curl -X POST sign-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5djs0
 
 ----
 
-#### `build-transaction`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *base_transaction*, base data for the transaction, default is null.
-- `Integer` - *ttl*, integer of the time to live in seconds, it means utxo will be reserved(locked) for builded transaction in this time range, if the transaction will not to be submitted into block, it will be auto unlocked for build transaction again after this ttl time. it will be set to 5 minutes(300 seconds) defaultly when ttl is 0.
-- `Integer` - *time_range*, time stamp for delayed to wrap this transaction, the transaction will be submit into block after this time stamp.
-- `Arrary of Object` - *actions*:
-  - `Object`:
-    - `String` - *account_id* | *account_alias*, alias or ID of account.
-    - `String` - *asset_id* | *asset_alias*, alias or ID of asset.
-    - `Integer` - *amount*, the specified asset of the amount sent with this transaction.
-    - `String`- *type*, type of transaction, valid types: 'spend_account', 'issue', 'spend_account_unspent_output', 'control_address', 'control_program', 'retire'.
-    - `String` - *address*, (type is control_address) address of receiver.
-    - `String` - *control_program*, (type is control_program) control program of receiver.
-
-##### Returns
-
-- `Object of build-transaction` - *transaction*, builded transaction.
-
-##### Example
-
-- `spend` - transaction type is spend
-```js
-// Request
-curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"spend_account"},{"amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","receiver":{"control_program":"0014a3f9111f3b0ee96cbd119a3ea5c60058f506fb19"},"type":"control_receiver"}],"ttl":0,"time_range": 1521625823}'
-```
-
-- `issue` - transaction type is issue
-```js
-// Request
-curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"amount":10000,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"issue"},{"account_id":"0BF63M2U00A04","amount":10000,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"control_account"}],"ttl":0,"time_range": 1521625823}'
-```
-
-- `address` - transaction type is address
-```js
-// Request
-curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"spend_account"},{"amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","address":"bm1q50u3z8empm5ke0g3ngl2t3sqtr6sd7cepd3z68","type":"control_address"}],"ttl":0,"time_range": 1521625823}'
-```
-
-- `retire` - transaction type is retire
-```js
-// Request
-curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"retire"}],"ttl":0,"time_range":1521625823}'
-```
-
-```js
-// Result(this type is spend, the other types are similar.)
-{
-  "allow_additional_actions": false,
-  "local": true,
-  "raw_transaction": "07010000020161015fb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80fc93afdf01000116001426bd1b851cf6eb8a701c20c184352ad8720eeee90100015d015bb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa33152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680c03e0101160014489a678741ccc844f9e5c502f7fac0a665bedb25010003013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80a2cfa5df0101160014948fb4f500e66d20fbacb903fe108ee81f9b6d9500013a3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680dd3d01160014cd5a822b34e3084413506076040d508bb12232c70001393152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc436806301160014a3f9111f3b0ee96cbd119a3ea5c60058f506fb1900",
-  "signing_instructions": [
-    {
-      "position": 0,
-      "witness_components": [
-        {
-          "keys": [
-            {
-              "derivation_path": [
-                "010100000000000000",
-                "0500000000000000"
-              ],
-              "xpub": "ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"
-            }
-          ],
-          "quorum": 1,
-          "signatures": null,
-          "type": "raw_tx_signature"
-        },
-        {
-          "type": "data",
-          "value": "62a73b6b7ffe52b6ad782b0e0efdc8309bf2f057d88f9a17d125e41bb11dbb88"
-        }
-      ]
-    },
-    {
-      "position": 1,
-      "witness_components": [
-        {
-          "keys": [
-            {
-              "derivation_path": [
-                "010100000000000000",
-                "0600000000000000"
-              ],
-              "xpub": "ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"
-            }
-          ],
-          "quorum": 1,
-          "signatures": null,
-          "type": "raw_tx_signature"
-        },
-        {
-          "type": "data",
-          "value": "ba5a63e7416caeb945eefc2ce874f40bc4aaf6005a1fc792557e41046f7e502f"
-        }
-      ]
-    }
-  ]
-}
-```
-
-----
-
-#### `sign-transaction`
-
-##### Parameters
-
-`Object`:
-
-- `String` - *password*, signature of the password.
-- `Object` - *transaction*, builded transaction.
-
-##### Returns
-
-`Object`:
-
-- `Boolean` - *sign_complete*, returns true if sign succesfully and false otherwise.
-- `Object of sign-transaction` - *transaction*, signed transaction.
-
-##### Example
-
-```js
-// Request
-curl -X POST sign-transaction -d '{"password":"123456","transaction":{"allow_additional_actions":false,"local":true,"raw_transaction":"07010000020161015fb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80fc93afdf01000116001426bd1b851cf6eb8a701c20c184352ad8720eeee90100015d015bb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa33152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680c03e0101160014489a678741ccc844f9e5c502f7fac0a665bedb25010003013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80a2cfa5df0101160014948fb4f500e66d20fbacb903fe108ee81f9b6d9500013a3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680dd3d01160014cd5a822b34e3084413506076040d508bb12232c70001393152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc436806301160014a3f9111f3b0ee96cbd119a3ea5c60058f506fb1900","signing_instructions":[{"position":0,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0500000000000000"],"xpub":"ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"}],"quorum":1,"signatures":null,"type":"raw_tx_signature"},{"type":"data","value":"62a73b6b7ffe52b6ad782b0e0efdc8309bf2f057d88f9a17d125e41bb11dbb88"}]},{"position":1,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0600000000000000"],"xpub":"ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"}],"quorum":1,"signatures":null,"type":"raw_tx_signature"},{"type":"data","value":"ba5a63e7416caeb945eefc2ce874f40bc4aaf6005a1fc792557e41046f7e502f"}]}]}}'
-
-// Result
-{
-  "sign_complete": true,
-  "transaction": {
-    "allow_additional_actions": false,
-    "local": true,
-    "raw_transaction": "07010000020161015fb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80fc93afdf01000116001426bd1b851cf6eb8a701c20c184352ad8720eeee96302400d432e6f0e22da3168d76552273e60d23d432d61b4dac53e6769d39a1097f1cd1bd8e54c7d39eda334803e5c904bc2de2f27ff29748166e0334dcfded20e980b2062a73b6b7ffe52b6ad782b0e0efdc8309bf2f057d88f9a17d125e41bb11dbb88015d015bb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa33152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680c03e0101160014489a678741ccc844f9e5c502f7fac0a665bedb256302401eadd84ad07c3643f71a35cc5669a2c1def96ae98e790d287217e6a3543fe602dd90afffe853c729bd5237a28f33538df631572847d9870829fb1fd1100ff20820ba5a63e7416caeb945eefc2ce874f40bc4aaf6005a1fc792557e41046f7e502f03013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80a2cfa5df0101160014948fb4f500e66d20fbacb903fe108ee81f9b6d9500013a3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680dd3d01160014cd5a822b34e3084413506076040d508bb12232c70001393152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc436806301160014a3f9111f3b0ee96cbd119a3ea5c60058f506fb1900",
-    "signing_instructions": [
-      {
-        "position": 0,
-        "witness_components": [
-          {
-            "keys": [
-              {
-                "derivation_path": [
-                  "010100000000000000",
-                  "0500000000000000"
-                ],
-                "xpub": "ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"
-              }
-            ],
-            "quorum": 1,
-            "signatures": [
-              "0d432e6f0e22da3168d76552273e60d23d432d61b4dac53e6769d39a1097f1cd1bd8e54c7d39eda334803e5c904bc2de2f27ff29748166e0334dcfded20e980b"
-            ],
-            "type": "raw_tx_signature"
-          },
-          {
-            "type": "data",
-            "value": "62a73b6b7ffe52b6ad782b0e0efdc8309bf2f057d88f9a17d125e41bb11dbb88"
-          }
-        ]
-      },
-      {
-        "position": 1,
-        "witness_components": [
-          {
-            "keys": [
-              {
-                "derivation_path": [
-                  "010100000000000000",
-                  "0600000000000000"
-                ],
-                "xpub": "ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"
-              }
-            ],
-            "quorum": 1,
-            "signatures": [
-              "1eadd84ad07c3643f71a35cc5669a2c1def96ae98e790d287217e6a3543fe602dd90afffe853c729bd5237a28f33538df631572847d9870829fb1fd1100ff208"
-            ],
-            "type": "raw_tx_signature"
-          },
-          {
-            "type": "data",
-            "value": "ba5a63e7416caeb945eefc2ce874f40bc4aaf6005a1fc792557e41046f7e502f"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-----
-
 #### `get-transaction`
+
+Query the account related transaction by transaction ID.
 
 ##### Parameters
 
@@ -1246,6 +1072,8 @@ curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444
 ----
 
 #### `list-transactions`
+
+Returns the list of all the account related transactions.
 
 ##### Parameters
 
@@ -1482,7 +1310,207 @@ curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
 
 ----
 
+#### `build-transaction`
+
+Build transaction.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *base_transaction*, base data for the transaction, default is null.
+- `Integer` - *ttl*, integer of the time to live in seconds, it means utxo will be reserved(locked) for builded transaction in this time range, if the transaction will not to be submitted into block, it will be auto unlocked for build transaction again after this ttl time. it will be set to 5 minutes(300 seconds) defaultly when ttl is 0.
+- `Integer` - *time_range*, time stamp for delayed to wrap this transaction, the transaction will be submit into block after this time stamp.
+- `Arrary of Object` - *actions*:
+  - `Object`:
+    - `String` - *account_id* | *account_alias*, alias or ID of account.
+    - `String` - *asset_id* | *asset_alias*, alias or ID of asset.
+    - `Integer` - *amount*, the specified asset of the amount sent with this transaction.
+    - `String`- *type*, type of transaction, valid types: 'spend_account', 'issue', 'spend_account_unspent_output', 'control_address', 'control_program', 'retire'.
+    - `String` - *address*, (type is control_address) address of receiver, the style of address is P2PKH or P2SH.
+    - `String` - *control_program*, (type is control_program) control program of receiver.
+
+##### Returns
+
+- `Object of build-transaction` - *transaction*, builded transaction.
+
+##### Example
+
+- `spend` - transaction type is spend
+```js
+// Request
+curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"spend_account"},{"amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","receiver":{"control_program":"0014a3f9111f3b0ee96cbd119a3ea5c60058f506fb19"},"type":"control_receiver"}],"ttl":0,"time_range": 1521625823}'
+```
+
+- `issue` - transaction type is issue
+```js
+// Request
+curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"amount":10000,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"issue"},{"account_id":"0BF63M2U00A04","amount":10000,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"control_account"}],"ttl":0,"time_range": 1521625823}'
+```
+
+- `address` - transaction type is address
+```js
+// Request
+curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"spend_account"},{"amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","address":"bm1q50u3z8empm5ke0g3ngl2t3sqtr6sd7cepd3z68","type":"control_address"}],"ttl":0,"time_range": 1521625823}'
+```
+
+- `retire` - transaction type is retire
+```js
+// Request
+curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"retire"}],"ttl":0,"time_range":1521625823}'
+```
+
+```js
+// Result(this type is spend, the other types are similar.)
+{
+  "allow_additional_actions": false,
+  "local": true,
+  "raw_transaction": "07010000020161015fb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80fc93afdf01000116001426bd1b851cf6eb8a701c20c184352ad8720eeee90100015d015bb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa33152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680c03e0101160014489a678741ccc844f9e5c502f7fac0a665bedb25010003013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80a2cfa5df0101160014948fb4f500e66d20fbacb903fe108ee81f9b6d9500013a3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680dd3d01160014cd5a822b34e3084413506076040d508bb12232c70001393152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc436806301160014a3f9111f3b0ee96cbd119a3ea5c60058f506fb1900",
+  "signing_instructions": [
+    {
+      "position": 0,
+      "witness_components": [
+        {
+          "keys": [
+            {
+              "derivation_path": [
+                "010100000000000000",
+                "0500000000000000"
+              ],
+              "xpub": "ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"
+            }
+          ],
+          "quorum": 1,
+          "signatures": null,
+          "type": "raw_tx_signature"
+        },
+        {
+          "type": "data",
+          "value": "62a73b6b7ffe52b6ad782b0e0efdc8309bf2f057d88f9a17d125e41bb11dbb88"
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "witness_components": [
+        {
+          "keys": [
+            {
+              "derivation_path": [
+                "010100000000000000",
+                "0600000000000000"
+              ],
+              "xpub": "ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"
+            }
+          ],
+          "quorum": 1,
+          "signatures": null,
+          "type": "raw_tx_signature"
+        },
+        {
+          "type": "data",
+          "value": "ba5a63e7416caeb945eefc2ce874f40bc4aaf6005a1fc792557e41046f7e502f"
+        }
+      ]
+    }
+  ]
+}
+```
+
+----
+
+#### `sign-transaction`
+
+Sign transaction.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *password*, signature of the password.
+- `Object` - *transaction*, builded transaction.
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *sign_complete*, returns true if sign succesfully and false otherwise.
+- `Object of sign-transaction` - *transaction*, signed transaction.
+
+##### Example
+
+```js
+// Request
+curl -X POST sign-transaction -d '{"password":"123456","transaction":{"allow_additional_actions":false,"local":true,"raw_transaction":"07010000020161015fb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80fc93afdf01000116001426bd1b851cf6eb8a701c20c184352ad8720eeee90100015d015bb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa33152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680c03e0101160014489a678741ccc844f9e5c502f7fac0a665bedb25010003013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80a2cfa5df0101160014948fb4f500e66d20fbacb903fe108ee81f9b6d9500013a3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680dd3d01160014cd5a822b34e3084413506076040d508bb12232c70001393152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc436806301160014a3f9111f3b0ee96cbd119a3ea5c60058f506fb1900","signing_instructions":[{"position":0,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0500000000000000"],"xpub":"ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"}],"quorum":1,"signatures":null,"type":"raw_tx_signature"},{"type":"data","value":"62a73b6b7ffe52b6ad782b0e0efdc8309bf2f057d88f9a17d125e41bb11dbb88"}]},{"position":1,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0600000000000000"],"xpub":"ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"}],"quorum":1,"signatures":null,"type":"raw_tx_signature"},{"type":"data","value":"ba5a63e7416caeb945eefc2ce874f40bc4aaf6005a1fc792557e41046f7e502f"}]}]}}'
+
+// Result
+{
+  "sign_complete": true,
+  "transaction": {
+    "allow_additional_actions": false,
+    "local": true,
+    "raw_transaction": "07010000020161015fb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80fc93afdf01000116001426bd1b851cf6eb8a701c20c184352ad8720eeee96302400d432e6f0e22da3168d76552273e60d23d432d61b4dac53e6769d39a1097f1cd1bd8e54c7d39eda334803e5c904bc2de2f27ff29748166e0334dcfded20e980b2062a73b6b7ffe52b6ad782b0e0efdc8309bf2f057d88f9a17d125e41bb11dbb88015d015bb6a63a3361170afca03c9d5ce1f09fe510187d69545e09f95548b939cd7fffa33152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680c03e0101160014489a678741ccc844f9e5c502f7fac0a665bedb256302401eadd84ad07c3643f71a35cc5669a2c1def96ae98e790d287217e6a3543fe602dd90afffe853c729bd5237a28f33538df631572847d9870829fb1fd1100ff20820ba5a63e7416caeb945eefc2ce874f40bc4aaf6005a1fc792557e41046f7e502f03013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80a2cfa5df0101160014948fb4f500e66d20fbacb903fe108ee81f9b6d9500013a3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680dd3d01160014cd5a822b34e3084413506076040d508bb12232c70001393152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc436806301160014a3f9111f3b0ee96cbd119a3ea5c60058f506fb1900",
+    "signing_instructions": [
+      {
+        "position": 0,
+        "witness_components": [
+          {
+            "keys": [
+              {
+                "derivation_path": [
+                  "010100000000000000",
+                  "0500000000000000"
+                ],
+                "xpub": "ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"
+              }
+            ],
+            "quorum": 1,
+            "signatures": [
+              "0d432e6f0e22da3168d76552273e60d23d432d61b4dac53e6769d39a1097f1cd1bd8e54c7d39eda334803e5c904bc2de2f27ff29748166e0334dcfded20e980b"
+            ],
+            "type": "raw_tx_signature"
+          },
+          {
+            "type": "data",
+            "value": "62a73b6b7ffe52b6ad782b0e0efdc8309bf2f057d88f9a17d125e41bb11dbb88"
+          }
+        ]
+      },
+      {
+        "position": 1,
+        "witness_components": [
+          {
+            "keys": [
+              {
+                "derivation_path": [
+                  "010100000000000000",
+                  "0600000000000000"
+                ],
+                "xpub": "ee9dd8affdef7e0cacd0fbbf310217c7f588156c28e414db74c27afaedd8f876cf54547a672b431ff06ee8a146207df9595638a041b55ada1a764a8b5b30bda0"
+              }
+            ],
+            "quorum": 1,
+            "signatures": [
+              "1eadd84ad07c3643f71a35cc5669a2c1def96ae98e790d287217e6a3543fe602dd90afffe853c729bd5237a28f33538df631572847d9870829fb1fd1100ff208"
+            ],
+            "type": "raw_tx_signature"
+          },
+          {
+            "type": "data",
+            "value": "ba5a63e7416caeb945eefc2ce874f40bc4aaf6005a1fc792557e41046f7e502f"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+----
+
 #### `submit-transaction`
+
+Submit transaction.
 
 ##### Parameters
 
@@ -1512,6 +1540,8 @@ curl -X POST submit-transaction -d '{"raw_transaction":"07010000010161015ffe8bdb
 
 #### `estimate-transaction-gas`
 
+Estimate consumed neu(1BTM = 10^8NEU) for the transaction.
+
 ##### Parameters
 
 `Object`:
@@ -1522,7 +1552,7 @@ curl -X POST submit-transaction -d '{"raw_transaction":"07010000010161015ffe8bdb
 
 `Object`:
 
-- `Integer` - *total_neu*, total consumed neu(1BTM = 10^8NEU) for execute transaction.
+- `Integer` - *total_neu*, total consumed neu(1BTM = 10^8NEU) for execute transaction, total_neu is rounded up storage_neu + vm_neu.
 - `Integer` - *storage_neu*, consumed neu for storage transaction .
 - `Integer` - *vm_neu*, consumed neu for execute VM.
 
@@ -1544,6 +1574,8 @@ curl -X POST estimate-transaction-gas -d '{"transaction_template":{"allow_additi
 
 #### `create-access-token`
 
+Create access token, it provides basic access authentication for HTTP protocol, returns token contain username and password, they are separated by a colon. 
+
 ##### Parameters
 
 `Object`:
@@ -1558,7 +1590,7 @@ optional:
 
 `Object`:
 
-- `String` - *token*, access token.
+- `String` - *token*, access token, authentication username and password are separated by a colon.
 - `String` - *id*, token ID.
 - `String` - *type*, type of token.
 - `Object` - *created_at*, time to create token.
@@ -1582,6 +1614,8 @@ curl -X POST create-access-token -d '{"id":"token1"}'
 ----
 
 #### `list-access-tokens`
+
+Returns the list of all available access tokens.
 
 ##### Parameters
 
@@ -1623,6 +1657,8 @@ curl -X POST list-access-tokens -d {}
 
 #### `delete-access-token`
 
+Delete existed access token. 
+
 ##### Parameters
 
 `Object`:
@@ -1647,6 +1683,8 @@ curl -X POST delete-access-token -d '{"id": "token1"}'
 ----
 
 #### `check-access-token`
+
+Check access token is valid.
 
 ##### Parameters
 
@@ -1674,6 +1712,8 @@ curl -X POST check-access-token -d '{"id": "token1", "secret": "1fee70f537128a20
 
 #### `create-transaction-feed`
 
+Create transaction feed.
+
 ##### Parameters
 
 `Object`:
@@ -1697,6 +1737,8 @@ curl -X POST create-transaction-feed -d '{"alias": "test1", "filter": "asset_id=
 ----
 
 #### `get-transaction-feed`
+
+Query detail transaction feed by name.
 
 ##### Parameters
 
@@ -1736,6 +1778,8 @@ curl -X POST get-transaction-feed -d '{"alias": "test1"}'
 ----
 
 #### `list-transaction-feeds`
+
+Returns the list of all available transaction feeds.
 
 ##### Parameters
 
@@ -1781,6 +1825,8 @@ curl -X POST list-transaction-feeds -d {}
 
 #### `delete-transaction-feed`
 
+Delete transaction feed by name.
+
 ##### Parameters
 
 `Object`:
@@ -1803,6 +1849,8 @@ curl -X POST delete-transaction-feed -d '{"alias": "test1"}'
 ----
 
 #### `update-transaction-feed`
+
+Update transaction feed.
 
 ##### Parameters
 
@@ -2385,6 +2433,8 @@ curl -X POST gas-rate
 ----
 
 #### `verify-message`
+
+Verify a signed message with derived pubkey of the address.
 
 ##### Parameters
 
