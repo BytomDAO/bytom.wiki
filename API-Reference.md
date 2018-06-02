@@ -1081,7 +1081,7 @@ Returns the list of all the account related transactions.
 
 optional:
 
-- `String` - *tx_id*, transaction id, hash of transaction.
+- `String` - *id*, transaction id, hash of transaction.
 - `String` - *account_id*, id of account.
 - `Bool`   - *detail* , flag of required transactions data ,default false (only return transaction summary) 
 
@@ -1202,7 +1202,7 @@ list the transaction matching the given tx_id with detail:
 
 ```js
 // Request
-curl -X POST list-transactions -d '{"tx_id": "1151ce5c7b32b8755b5e48109ec7ed956fb1783eaea9558bf5a2ad957825e4b7","detail": true}'
+curl -X POST list-transactions -d '{"id": "1151ce5c7b32b8755b5e48109ec7ed956fb1783eaea9558bf5a2ad957825e4b7","detail": true}'
 
 // Result
 [
