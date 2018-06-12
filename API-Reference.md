@@ -440,7 +440,7 @@ check whether the address is vaild or not.
 
 ```js
 // Request
-curl -X POST validate-address -d {"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"}
+curl -X POST validate-address -d '{"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"}'
 
 // Result
 {
