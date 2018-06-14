@@ -70,6 +70,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`set-mining`](#set-mining)
 * [`gas-rate`](#gas-rate)
 * [`verify-message`](#verify-message)
+* [`decode-program`](#decode-program)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
 
@@ -2535,7 +2536,7 @@ none
 
 ```js
 // Request
-curl -X POST gas-rate
+curl -X POST gas-rate -d '{}'
 
 // Result
 {
@@ -2573,6 +2574,36 @@ curl -X POST verify-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5dj
 // Result
 {
   "result": true
+}
+```
+
+----
+
+#### `decode-program`
+
+decode program.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *program*, program for account.
+
+##### Returns
+
+`Object`:
+
+- `String` - *instructions*, instructions and data for program.
+
+##### Example
+
+```js
+// Request
+curl -X POST decode-program -d '{"program":"0014a86c83ee12e6d790fb388345cc2e2b87056a0773"}'
+
+// Result
+{
+  "instructions": "DUP \nHASH160 \nDATA_20 a86c83ee12e6d790fb388345cc2e2b87056a0773\nEQUALVERIFY \nTXSIGHASH \nSWAP \nCHECKSIG \n"
 }
 ```
 
