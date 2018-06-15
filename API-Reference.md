@@ -1102,7 +1102,8 @@ optional:
 
 - `String` - *id*, transaction id, hash of transaction.
 - `String` - *account_id*, id of account.
-- `Boolean` - *detail* , flag of required transactions data ,default false (only return transaction summary) 
+- `Boolean` - *detail* , flag of detail transactions, default false (only return transaction summary) 
+- `Boolean` - *unconfirmed*, flag of unconfirmed transactions(query result include all confirmed and unconfirmed transactions), default false.
 
 ##### Returns
 
@@ -1309,83 +1310,213 @@ curl -X POST list-transactions -d '{"id": "7e9f9b999381da936e3cae48b5bac2b9bc28b
 ]
 ```
 
-list the transaction matching the given account_id:
+list the transaction matching the given account_id and unconfirmed flag(unconfirmed transaction's block_hash, block_height and block_index is default for zero):
 
 ```js
 // Request
-curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
+curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed": true, "detail": true}'
 
 // Result
 [
   {
-    "block_time": 1528528721,
+    "block_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "block_height": 0,
+    "block_index": 0,
+    "block_time": 1529032899,
     "inputs": [
       {
         "account_alias": "default",
-        "account_id": "0ER7MEFGG0A02",
+        "account_id": "0F1L5Q3V00A02",
+        "address": "sm1ql67n04pj8mfqzv3wjq8num3yrltdykemgrr45j",
         "amount": 41250000000,
         "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
+        "spent_output_id": "00570443cbac4f68638ff565e8b04db2062800b9e23b7701913ddf6b190dbe65",
+        "type": "spend"
+      },
+      {
+        "account_alias": "default",
+        "account_id": "0F1L5Q3V00A02",
+        "address": "sm1ql67n04pj8mfqzv3wjq8num3yrltdykemgrr45j",
+        "amount": 41250000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
+        "spent_output_id": "01df9011ca0bed4bb9b95dc84da4c5103fed06ca28c03d92d34ee3d61b945288",
         "type": "spend"
       }
     ],
     "outputs": [
       {
         "account_alias": "default",
-        "account_id": "0ER7MEFGG0A02",
-        "amount": 33549500000,
+        "account_id": "0F1L5Q3V00A02",
+        "address": "sm1qdcfprk7wjy6flavkzhcjh3dxyrwlm935trrs5m",
+        "amount": 41249100000,
         "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "00146e1211dbce91349ff59615f12bc5a620ddfd9634",
+        "id": "09fabb1a2bac44c45054175453e23e81a764557147523d8df70d8a190cf2eb17",
+        "position": 0,
+        "type": "control"
+      },
+      {
+        "account_alias": "default",
+        "account_id": "0F1L5Q3V00A02",
+        "address": "sm1qt92xx2f4ys63dyhy58jle87nttcf37zftweklh",
+        "amount": 39150000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014595463293524351692e4a1e5fc9fd35af098f849",
+        "id": "6efae48663e872193e8a672eb85b8bbf29d8aee98e42816340fa0b2340cc355d",
+        "position": 1,
         "type": "control"
       },
       {
         "account_alias": "alice",
-        "account_id": "0BMHDI1P00A04",
-        "amount": 7700000000,
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1qum6ly8aq9u9k7xrkuck9pq64xg67gw40khnnxu",
+        "amount": 2100000000,
         "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "id": "aca1ecc59d8bcf548e4f5afb8a97e38f0eb56e1387b17400fd3c693c074a703d",
+        "position": 2,
         "type": "control"
       }
     ],
-    "tx_id": "be91df0961891aebfcfcb799db599098297787a5ccd0f88d151464b5dcd9caa7"
+    "size": 1194,
+    "status_fail": false,
+    "tx_id": "9c28a6a2a039ed5bdebe81eea44cdb22a951c472bc25cb1e8188ae423a98f251"
   },
   {
-    "block_time": 1528528985,
+    "block_hash": "474b9c28b225fba02278ad3b097d561bf8f5c562ff2a548226fc10fc1d75b7ed",
+    "block_height": 255,
+    "block_index": 1,
+    "block_time": 1528963126,
+    "block_transactions_count": 2,
     "inputs": [
       {
         "account_alias": "alice",
-        "account_id": "0BMHDI1P00A04",
-        "amount": 60000000000,
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1qum6ly8aq9u9k7xrkuck9pq64xg67gw40khnnxu",
+        "amount": 10000000000,
         "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "spent_output_id": "767649aafdfe2c22d46d641a5b74d934e2590330f7280b0fc55b978812a99a58",
         "type": "spend"
       },
       {
-        "amount": 10000,
+        "account_alias": "alice",
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1qum6ly8aq9u9k7xrkuck9pq64xg67gw40khnnxu",
+        "amount": 1000000000000,
         "asset_alias": "GOLD",
-        "asset_id": "951a9b58ef06e5cc89dec48ea9b3e0b608cd4da06f0e06b7415245d8ba1e393c",
-        "type": "issue"
+        "asset_definition": {
+          "decimals": 8,
+          "description": {},
+          "name": "",
+          "symobol": ""
+        },
+        "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
+        "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "spent_output_id": "5d7a88851f5696ded279cb9bc380e050024c555258ea7851dfdedc2797b0d820",
+        "type": "spend"
       }
     ],
     "outputs": [
       {
         "account_alias": "alice",
-        "account_id": "0BMHDI1P00A04",
-        "amount": 59980000000,
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1q39sztlh4jq5nknstn2udvvpm6v5ugussx2djc0",
+        "amount": 9980000000,
         "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014896025fef590293b4e0b9ab8d6303bd329c47210",
+        "id": "2b44969d28d79544006e792411d6cd1d245f9af20419f6138494b4b5aac2a72e",
+        "position": 0,
         "type": "control"
       },
       {
         "account_alias": "alice",
-        "account_id": "0BMHDI1P00A04",
-        "amount": 10000,
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1q258yd0gvatje4pn0qc8z9w8cdv45j9tvhfpjh8",
+        "amount": 999999999901,
         "asset_alias": "GOLD",
-        "asset_id": "951a9b58ef06e5cc89dec48ea9b3e0b608cd4da06f0e06b7415245d8ba1e393c",
+        "asset_definition": {
+          "decimals": 8,
+          "description": {},
+          "name": "",
+          "symobol": ""
+        },
+        "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
+        "control_program": "0014550e46bd0ceae59a866f060e22b8f86b2b49156c",
+        "id": "54be1bc876d1deccb9845acec79eabf62d7eacd5935e337850233657914d0f9d",
+        "position": 1,
+        "type": "control"
+      },
+      {
+        "amount": 99,
+        "asset_alias": "GOLD",
+        "asset_definition": {
+          "decimals": 8,
+          "description": {},
+          "name": "",
+          "symobol": ""
+        },
+        "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
+        "control_program": "20e864761d8181103b6476435a805cba97361df9a05c40fae644c27f69ce045d3c16001464d928e181900d382fa33def66534c7323c778c4015820684d6683d014abb4e019878b50fbbb547bcbf9c4739498d8eeef565d37f9a82f741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0",
+        "id": "347553923bb550c236a703e46600d53f25161e3eb74ee3183884d398e5d894b0",
+        "position": 2,
         "type": "control"
       }
     ],
-    "tx_id": "ecfd146da57b0958d4f5495ab748e63616c229bc3cf771ffd9a7cbdcb2129ad1"
+    "size": 691,
+    "status_fail": false,
+    "tx_id": "383f8636842301b2fe292c5b8b2f540c6ed7867ba5751680b2e77827c300e41e"
   }
 ]
 ```
