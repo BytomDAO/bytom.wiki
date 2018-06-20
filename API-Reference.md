@@ -70,6 +70,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`set-mining`](#set-mining)
 * [`gas-rate`](#gas-rate)
 * [`verify-message`](#verify-message)
+* [`decode-program`](#decode-program)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
 
@@ -440,7 +441,7 @@ check whether the address is vaild or not.
 
 ```js
 // Request
-curl -X POST validate-address -d {"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"}
+curl -X POST validate-address -d '{"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yupm36qgsv55"}'
 
 // Result
 {
@@ -978,11 +979,11 @@ Query the account related transaction by transaction ID.
 `Object`:
 
 - `String` - *tx_id*, transaction id, hash of the transaction.
-- `String` - *block_time*, the unix timestamp for when the requst was responsed.
+- `Integer` - *block_time*, the unix timestamp for when the requst was responsed.
 - `String` - *block_hash*, hash of the block where this transaction was in.
 - `Integer` - *block_height*, block height where this transaction was in.
 - `Integer` - *block_index*, position of the transaction in the block.
-- `String` - *block_transactions_count*, transactions count where this transaction was in the block.
+- `Integer` - *block_transactions_count*, transactions count where this transaction was in the block.
 - `Boolean` - *status_fail*, whether the state of the transaction request has failed.
 - `Integer` - *size*, size of transaction.
 - `Array of Object` - *inputs*, object of inputs for the transaction.
@@ -991,81 +992,99 @@ Query the account related transaction by transaction ID.
   - `String` - *asset_alias*, name of asset.
   - `Object` - *asset_definition*, definition of asset(json object).
   - `Integer` - *amount*, amount of asset.
-  - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
-  - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+  - `Object` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+  - `Object` - *control_program*, control program of account, it only exist when type is 'spend'.
   - `String` - *address*, address of account, it only exist when type is 'spend'.
   - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
   - `String` - *account_id*, account id.
   - `String` - *account_alias*, name of account.
-  - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+  - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
 - `Array of Object` - *outputs*, object of outputs for the transaction.
   - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
   - `String` - *id*, outputid related to utxo.
-  - `String` - *position*, position of outputs.
+  - `Integer` - *position*, position of outputs.
   - `String` - *asset_id*, asset id.
   - `String` - *asset_alias*, name of asset.
   - `Object` - *asset_definition*, definition of asset(json object).
   - `Integer` - *amount*, amount of asset.
   - `String` - *account_id*, account id.
   - `String` - *account_alias*, name of account.
-  - `String` - *control_program*, control program of account.
+  - `Object` - *control_program*, control program of account.
   - `String` - *address*, address of account.
 
 ##### Example
 
 ```js
 // Request
-curl -X POST get-transaction -d '{"tx_id": "277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e"}'
+curl -X POST get-transaction -d '{"tx_id": "15b8d66e227feff47b3de0f278934ea16d6c828371ec6c13c8f84713dd11703b"}'
 
 // Result
 {
-  "block_hash": "0693cb1408d38e2df5a5e1302a51218a7f58b790367f610b028b7a0a931909f3",
-  "block_height": 30,
+  "block_hash": "1fa9bb389cf974a9b37b63ca38c0cf3453c30f394b9e8ae7f04f2d1b52c329b4",
+  "block_height": 530,
   "block_index": 1,
-  "block_time": 1516788453,
+  "block_time": 1528772056,
+  "block_transactions_count": 2,
   "inputs": [
     {
       "account_alias": "default",
-      "account_id": "0BF1J9LCG0A02",
-      "address": "sm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97csrdy69",
-      "amount": 624000000000,
-      "asset_alias": "btm",
-      "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+      "account_id": "0ER7MEFGG0A02",
+      "address": "sm1q4pkg8msjumtep7ecsdzuct3tsuzk5pmnm3p8nr",
+      "amount": 41250000000,
+      "asset_alias": "BTM",
+      "asset_definition": {
+        "decimals": 8,
+        "description": "Bytom Official Issue",
+        "name": "BTM",
+        "symbol": "BTM"
+      },
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "spent_output_id": "2072edd06054d7cd27b2f120d0b1a21d4cc3f8077dc5f495ece0fea833ad09d7",
+      "control_program": "0014a86c83ee12e6d790fb388345cc2e2b87056a0773",
+      "spent_output_id": "002025b727148d04197cc7b9cf7eafd9986041f07641ca82dc0a1d9e227b52f6",
       "type": "spend"
     }
   ],
   "outputs": [
     {
       "account_alias": "default",
-      "account_id": "0BF1J9LCG0A02",
-      "address": "sm1qasn6ugm578a5dy9tqmrzqr6m376v6akunumy55",
-      "amount": 563980000000,
-      "asset_alias": "btm",
-      "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+      "account_id": "0ER7MEFGG0A02",
+      "address": "sm1qmt6jxrr8etssufr8qp98emyaly3lknxyndh5cj",
+      "amount": 29450000000,
+      "asset_alias": "BTM",
+      "asset_definition": {
+        "decimals": 8,
+        "description": "Bytom Official Issue",
+        "name": "BTM",
+        "symbol": "BTM"
+      },
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "control_program": "0014e9d07f9fe967a962596e44ee6504fb08df45c3c4",
-      "id": "be671f65247dfdc0a71f38e90017eca00759f1b3940905ef4415522f31917911",
+      "control_program": "0014daf5230c67cae10e2467004a7cec9df923fb4cc4",
+      "id": "35a46dd36eb27b1ffdfdefbe5366175b6325e8f56e5bc3dd2aa1a47197e26e6c",
       "position": 0,
       "type": "control"
     },
     {
       "account_alias": "alice",
-      "account_id": "0BF1JGC9G0A04",
-      "address": "sm1qq4n8j5ys2awj7hn3c8fq2k3z58l5u7p34chc5n",
-      "amount": 60000000000,
-      "asset_alias": "btm",
-      "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+      "account_id": "0ER7OAK400A02",
+      "address": "sm1qxe4jwhkekgnxkezu7xutu5gqnnpmyc8ppq98me",
+      "amount": 11700000000,
+      "asset_alias": "BTM",
+      "asset_definition": {
+        "decimals": 8,
+        "description": "Bytom Official Issue",
+        "name": "BTM",
+        "symbol": "BTM"
+      },
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "control_program": "0014bfdaf76c1b853ce435ee7454acfbef873d487523",
-      "id": "63bcfec365913ef980ab95ad2bef5eba9bd8637723af138a695b5e9a0a5a571e",
+      "control_program": "0014366b275ed9b2266b645cf1b8be51009cc3b260e1",
+      "id": "ae791bbde0cc5b370e28a505933b85082d67be8db81bdcc56b8202f200b883e7",
       "position": 1,
       "type": "control"
     }
   ],
+  "size": 332,
   "status_fail": false,
-  "tx_id": "277aa67c2f9b1d340c0be53e81952706a444e12011a670181bc5fa0e7672a49e"
+  "tx_id": "15b8d66e227feff47b3de0f278934ea16d6c828371ec6c13c8f84713dd11703b"
 }
 ```
 
@@ -1083,7 +1102,8 @@ optional:
 
 - `String` - *id*, transaction id, hash of transaction.
 - `String` - *account_id*, id of account.
-- `Bool`   - *detail* , flag of required transactions data ,default false (only return transaction summary) 
+- `Boolean` - *detail* , flag of detail transactions, default false (only return transaction summary) 
+- `Boolean` - *unconfirmed*, flag of unconfirmed transactions(query result include all confirmed and unconfirmed transactions), default false.
 
 ##### Returns
 
@@ -1093,17 +1113,31 @@ optional:
 
   - `Object`:(summary transaction)
     - `String` - *tx_id*, transaction id, hash of the transaction.
-    - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+    - `Integer` - *block_time*, the unix timestamp for when the requst was responsed.
     - `Array of Object` - *inputs*, object of summary inputs for the transaction.
+      - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
+      - `String` - *asset_id*, asset id.
+      - `String` - *asset_alias*, name of asset.
+      - `Integer` - *amount*, amount of asset.
+      - `String` - *account_id*, account id.
+      - `String` - *account_alias*, name of account.
+      - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
     - `Array of Object` - *outputs*, object of summary outputs for the transaction.
+      - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
+      - `String` - *asset_id*, asset id.
+      - `String` - *asset_alias*, name of asset.
+      - `Integer` - *amount*, amount of asset.
+      - `String` - *account_id*, account id.
+      - `String` - *account_alias*, name of account.
+      - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is input 'coinbase'(this place is empty).
 
   - `Object`:(detail transaction)
     - `String` - *tx_id*, transaction id, hash of the transaction.
-    - `String` - *block_time*, the unix timestamp for when the requst was responsed.
+    - `Integer` - *block_time*, the unix timestamp for when the requst was responsed.
     - `String` - *block_hash*, hash of the block where this transaction was in.
     - `Integer` - *block_height*, block height where this transaction was in.
     - `Integer` - *block_index*, position of the transaction in the block.
-    - `String` - *block_transactions_count*, transactions count where this transaction was in the block.
+    - `Integer` - *block_transactions_count*, transactions count where this transaction was in the block.
     - `Boolean` - *status_fail*, whether the state of the transaction request has failed.
     - `Integer` - *size*, size of transaction.
     - `Array of Object` - *inputs*, object of inputs for the transaction.
@@ -1112,24 +1146,24 @@ optional:
       - `String` - *asset_alias*, name of asset.
       - `Object` - *asset_definition*, definition of asset(json object).
       - `Integer` - *amount*, amount of asset.
-      - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
-      - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+      - `Object` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+      - `Object` - *control_program*, control program of account, it only exist when type is 'spend'.
       - `String` - *address*, address of account, it only exist when type is 'spend'.
       - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
       - `String` - *account_id*, account id.
       - `String` - *account_alias*, name of account.
-      - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+      - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
     - `Array of Object` - *outputs*, object of outputs for the transaction.
       - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
       - `String` - *id*, outputid related to utxo.
-      - `String` - *position*, position of outputs.
+      - `Integer` - *position*, position of outputs.
       - `String` - *asset_id*, asset id.
       - `String` - *asset_alias*, name of asset.
       - `Object` - *asset_definition*, definition of asset(json object).
       - `Integer` - *amount*, amount of asset.
       - `String` - *account_id*, account id.
       - `String` - *account_alias*, name of account.
-      - `String` - *control_program*, control program of account.
+      - `Object` - *control_program*, control program of account.
       - `String` - *address*, address of account.
 
 ##### Example
@@ -1146,7 +1180,7 @@ curl -X POST list-transactions -d {}
     "block_time": 1521771059,
     "inputs": [
       {
-        "arbitrary": "c4a4",
+        "arbitrary": "06",
         "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
         "type": "coinbase"
       }
@@ -1155,8 +1189,8 @@ curl -X POST list-transactions -d {}
       {
         "account_alias": "default",
         "account_id": "0BMHBOBVG0A02",
-        "amount": 624000000000,
-        "asset_alias": "btm",
+        "amount": 41250000000,
+        "asset_alias": "BTM",
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "type": "control"
       }
@@ -1169,8 +1203,8 @@ curl -X POST list-transactions -d {}
       {
         "account_alias": "default",
         "account_id": "0BMHBOBVG0A02",
-        "amount": 624000000000,
-        "asset_alias": "btm",
+        "amount": 41250000000,
+        "asset_alias": "BTM",
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "type": "spend"
       }
@@ -1179,16 +1213,16 @@ curl -X POST list-transactions -d {}
       {
         "account_alias": "default",
         "account_id": "0BMHBOBVG0A02",
-        "amount": 563980000000,
-        "asset_alias": "btm",
+        "amount": 34649500000,
+        "asset_alias": "BTM",
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "type": "control"
       },
       {
         "account_alias": "alice",
         "account_id": "0BMHDI1P00A04",
-        "amount": 60000000000,
-        "asset_alias": "btm",
+        "amount": 6600000000,
+        "asset_alias": "BTM",
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "type": "control"
       }
@@ -1202,108 +1236,287 @@ list the transaction matching the given tx_id with detail:
 
 ```js
 // Request
-curl -X POST list-transactions -d '{"id": "1151ce5c7b32b8755b5e48109ec7ed956fb1783eaea9558bf5a2ad957825e4b7","detail": true}'
+curl -X POST list-transactions -d '{"id": "7e9f9b999381da936e3cae48b5bac2b9bc28bb56c6c862be6c110448f7e2f6b3","detail": true}'
 
 // Result
 [
   {
-    "block_hash": "aef9ef8440c22eea79a608b11224015d72f80d117afc94e2c1e243d2a4b4264f",
-    "block_height": 65,
+    "block_hash": "1b2d0efa025256603e9330273d37f5a900cd3dfb213e015ac53cf645e2315a6d",
+    "block_height": 72,
     "block_index": 1,
-    "block_time": 1521770515,
+    "block_time": 1528528584,
     "block_transactions_count": 2,
     "inputs": [
       {
         "account_alias": "default",
-        "account_id": "0BMHBOBVG0A02",
-        "address": "sm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97csrdy69",
-        "amount": 624000000000,
-        "asset_alias": "btm",
-        "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+        "account_id": "0ER7MEFGG0A02",
+        "address": "sm1q4pkg8msjumtep7ecsdzuct3tsuzk5pmnm3p8nr",
+        "amount": 41250000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "spent_output_id": "075bb0f790b973f212ce4790df38579d0675011c1cc57f7870b05086a8d9781c",
+        "control_program": "0014a86c83ee12e6d790fb388345cc2e2b87056a0773",
+        "spent_output_id": "0072a2c1cee30a7c7b7b006ca08a48c2b479bc81c0ec6463fe4865ef37626ab6",
         "type": "spend"
       }
     ],
     "outputs": [
       {
         "account_alias": "default",
-        "account_id": "0BMHBOBVG0A02",
-        "address": "sm1qasn6ugm578a5dy9tqmrzqr6m376v6akunumy55",
-        "amount": 563980000000,
-        "asset_alias": "btm",
-        "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+        "account_id": "0ER7MEFGG0A02",
+        "address": "sm1qskj096x5w7ejcmk746g3djmv84dpxts62dewvd",
+        "amount": 34649500000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "control_program": "0014b1c61390b550b04f7185fff188347fbefae4a6e0",
-        "id": "9b74c3b319359031bc2a05ea3301390929c9671dee6ecadcf8487bcb3f83effc",
+        "control_program": "001485a4f2e8d477b32c6edeae9116cb6c3d5a132e1a",
+        "id": "b08c9bfc816064ca33da8b569998229774fc9552da7d4f16870b2c5a8f645b3b",
         "position": 0,
         "type": "control"
       },
       {
         "account_alias": "alice",
-        "account_id": "0BMHDI1P00A04",
-        "address": "sm1qq4n8j5ys2awj7hn3c8fq2k3z58l5u7p34chc5n",
-        "amount": 60000000000,
-        "asset_alias": "btm",
-        "asset_definition": "7b0a202022646563696d616c73223a20382c0a2020226465736372697074696f6e223a20224279746f6d204f6666696369616c204973737565222c0a2020226e616d65223a202262746d222c0a20202273796d626f6c223a202262746d220a7d",
+        "account_id": "0ER7OAK400A02",
+        "address": "sm1qxe4jwhkekgnxkezu7xutu5gqnnpmyc8ppq98me",
+        "amount": 6600000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "control_program": "001495f14dd5327a7e0ec09e313d118448076a49d45c",
-        "id": "b550565e376b0077e992963b78986129d94cc3ffecf12e3008c9ccd0b2c0c47e",
+        "control_program": "0014366b275ed9b2266b645cf1b8be51009cc3b260e1",
+        "id": "0e8f8dc83a39b2b6d00a77759a797102d047f82f800fe21f5b1d80bb4d5e2e39",
         "position": 1,
         "type": "control"
       }
     ],
+    "size": 333,
     "status_fail": false,
-    "tx_id": "1151ce5c7b32b8755b5e48109ec7ed956fb1783eaea9558bf5a2ad957825e4b7"
+    "tx_id": "7e9f9b999381da936e3cae48b5bac2b9bc28bb56c6c862be6c110448f7e2f6b3"
   }
 ]
 ```
 
-list the transaction matching the given account_id:
+list the transaction matching the given account_id and unconfirmed flag(unconfirmed transaction's block_hash, block_height and block_index is default for zero):
 
 ```js
 // Request
-curl -X POST list-transactions -d '{"account_id": "0BMHDI1P00A04"}'
+curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed": true, "detail": true}'
 
 // Result
 [
   {
-    "block_time": 1521770566,
+    "block_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "block_height": 0,
+    "block_index": 0,
+    "block_time": 1529032899,
     "inputs": [
       {
-        "account_alias": "alice",
-        "account_id": "0BMHDI1P00A04",
-        "amount": 60000000000,
-        "asset_alias": "btm",
+        "account_alias": "default",
+        "account_id": "0F1L5Q3V00A02",
+        "address": "sm1ql67n04pj8mfqzv3wjq8num3yrltdykemgrr45j",
+        "amount": 41250000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
+        "spent_output_id": "00570443cbac4f68638ff565e8b04db2062800b9e23b7701913ddf6b190dbe65",
         "type": "spend"
       },
       {
-        "amount": 10000,
-        "asset_alias": "gold",
-        "asset_id": "951a9b58ef06e5cc89dec48ea9b3e0b608cd4da06f0e06b7415245d8ba1e393c",
-        "type": "issue"
+        "account_alias": "default",
+        "account_id": "0F1L5Q3V00A02",
+        "address": "sm1ql67n04pj8mfqzv3wjq8num3yrltdykemgrr45j",
+        "amount": 41250000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
+        "spent_output_id": "01df9011ca0bed4bb9b95dc84da4c5103fed06ca28c03d92d34ee3d61b945288",
+        "type": "spend"
+      }
+    ],
+    "outputs": [
+      {
+        "account_alias": "default",
+        "account_id": "0F1L5Q3V00A02",
+        "address": "sm1qdcfprk7wjy6flavkzhcjh3dxyrwlm935trrs5m",
+        "amount": 41249100000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "00146e1211dbce91349ff59615f12bc5a620ddfd9634",
+        "id": "09fabb1a2bac44c45054175453e23e81a764557147523d8df70d8a190cf2eb17",
+        "position": 0,
+        "type": "control"
+      },
+      {
+        "account_alias": "default",
+        "account_id": "0F1L5Q3V00A02",
+        "address": "sm1qt92xx2f4ys63dyhy58jle87nttcf37zftweklh",
+        "amount": 39150000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014595463293524351692e4a1e5fc9fd35af098f849",
+        "id": "6efae48663e872193e8a672eb85b8bbf29d8aee98e42816340fa0b2340cc355d",
+        "position": 1,
+        "type": "control"
+      },
+      {
+        "account_alias": "alice",
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1qum6ly8aq9u9k7xrkuck9pq64xg67gw40khnnxu",
+        "amount": 2100000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "id": "aca1ecc59d8bcf548e4f5afb8a97e38f0eb56e1387b17400fd3c693c074a703d",
+        "position": 2,
+        "type": "control"
+      }
+    ],
+    "size": 1194,
+    "status_fail": false,
+    "tx_id": "9c28a6a2a039ed5bdebe81eea44cdb22a951c472bc25cb1e8188ae423a98f251"
+  },
+  {
+    "block_hash": "474b9c28b225fba02278ad3b097d561bf8f5c562ff2a548226fc10fc1d75b7ed",
+    "block_height": 255,
+    "block_index": 1,
+    "block_time": 1528963126,
+    "block_transactions_count": 2,
+    "inputs": [
+      {
+        "account_alias": "alice",
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1qum6ly8aq9u9k7xrkuck9pq64xg67gw40khnnxu",
+        "amount": 10000000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
+        "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "spent_output_id": "767649aafdfe2c22d46d641a5b74d934e2590330f7280b0fc55b978812a99a58",
+        "type": "spend"
+      },
+      {
+        "account_alias": "alice",
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1qum6ly8aq9u9k7xrkuck9pq64xg67gw40khnnxu",
+        "amount": 1000000000000,
+        "asset_alias": "GOLD",
+        "asset_definition": {
+          "decimals": 8,
+          "description": {},
+          "name": "",
+          "symobol": ""
+        },
+        "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
+        "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "spent_output_id": "5d7a88851f5696ded279cb9bc380e050024c555258ea7851dfdedc2797b0d820",
+        "type": "spend"
       }
     ],
     "outputs": [
       {
         "account_alias": "alice",
-        "account_id": "0BMHDI1P00A04",
-        "amount": 59980000000,
-        "asset_alias": "btm",
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1q39sztlh4jq5nknstn2udvvpm6v5ugussx2djc0",
+        "amount": 9980000000,
+        "asset_alias": "BTM",
+        "asset_definition": {
+          "decimals": 8,
+          "description": "Bytom Official Issue",
+          "name": "BTM",
+          "symbol": "BTM"
+        },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "control_program": "0014896025fef590293b4e0b9ab8d6303bd329c47210",
+        "id": "2b44969d28d79544006e792411d6cd1d245f9af20419f6138494b4b5aac2a72e",
+        "position": 0,
         "type": "control"
       },
       {
         "account_alias": "alice",
-        "account_id": "0BMHDI1P00A04",
-        "amount": 10000,
-        "asset_alias": "gold",
-        "asset_id": "951a9b58ef06e5cc89dec48ea9b3e0b608cd4da06f0e06b7415245d8ba1e393c",
+        "account_id": "0F1MQVI500A02",
+        "address": "sm1q258yd0gvatje4pn0qc8z9w8cdv45j9tvhfpjh8",
+        "amount": 999999999901,
+        "asset_alias": "GOLD",
+        "asset_definition": {
+          "decimals": 8,
+          "description": {},
+          "name": "",
+          "symobol": ""
+        },
+        "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
+        "control_program": "0014550e46bd0ceae59a866f060e22b8f86b2b49156c",
+        "id": "54be1bc876d1deccb9845acec79eabf62d7eacd5935e337850233657914d0f9d",
+        "position": 1,
+        "type": "control"
+      },
+      {
+        "amount": 99,
+        "asset_alias": "GOLD",
+        "asset_definition": {
+          "decimals": 8,
+          "description": {},
+          "name": "",
+          "symobol": ""
+        },
+        "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
+        "control_program": "20e864761d8181103b6476435a805cba97361df9a05c40fae644c27f69ce045d3c16001464d928e181900d382fa33def66534c7323c778c4015820684d6683d014abb4e019878b50fbbb547bcbf9c4739498d8eeef565d37f9a82f741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0",
+        "id": "347553923bb550c236a703e46600d53f25161e3eb74ee3183884d398e5d894b0",
+        "position": 2,
         "type": "control"
       }
     ],
-    "tx_id": "ecfd146da57b0958d4f5495ab748e63616c229bc3cf771ffd9a7cbdcb2129ad1"
+    "size": 691,
+    "status_fail": false,
+    "tx_id": "383f8636842301b2fe292c5b8b2f540c6ed7867ba5751680b2e77827c300e41e"
   }
 ]
 ```
@@ -1320,7 +1533,7 @@ Build transaction.
 
 - `String` - *base_transaction*, base data for the transaction, default is null.
 - `Integer` - *ttl*, integer of the time to live in milliseconds, it means utxo will be reserved(locked) for builded transaction in this time range, if the transaction will not to be submitted into block, it will be auto unlocked for build transaction again after this ttl time. it will be set to 5 minutes(300 seconds) defaultly when ttl is 0.
-- `Integer` - *time_range*, time stamp for delayed to wrap this transaction, the transaction will be submit into block after this time stamp.
+- `Integer` - *time_range*, time stamp(block height)is maximum survival time for the transaction, the transaction will be not submit into block after this time stamp.
 - `Arrary of Object` - *actions*:
   - `Object`:
     - `String` - *account_id* | *account_alias*, alias or ID of account.
@@ -1358,6 +1571,18 @@ curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account
 ```js
 // Request
 curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"account_id":"0BF63M2U00A04","amount":20000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"spend_account"},{"account_id":"0BF63M2U00A04","amount":99,"asset_id":"3152a15da72be51b330e1c0f8e1c0db669269809da4f16443ff266e07cc43680","type":"retire"}],"ttl":0,"time_range":1521625823}'
+```
+
+- `spend_account_unspent_output` - transaction type is spend_account_unspent_output(user can get UTXO information by call `list-unspent-outputs` API)
+
+   attention:
+   - action field `output_id` correspond to UTXO result `id` field
+   - UTXO asset and amount will be spent in this transaction
+   - transaction fee is (utxo asset_amount - output asset_amount)
+
+```js
+// Request
+curl -X POST build-transaction -d '{"base_transaction":null,"actions":[{"type":"spend_account_unspent_output","output_id":"01c6ccc6f522228cd4518bba87e9c43fbf55fdf7eb17f5aa300a037db7dca0cb"},{"amount":41243000000,"asset_id":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","address":"sm1qmw8c5s29zlexknfahrze3ghvlqrtn2huuntvpn","type":"control_address"}],"ttl":0,"time_range":0}'
 ```
 
 ```js
@@ -1895,8 +2120,9 @@ Query mempool transaction by transaction ID.
 - `Integer` - *size*, size of transaction.
 - `Integer` - *time_range*, the time range of transaction.
 - `Boolean` - *status_fail*, whether the state of the request has failed.
-- `Array of Object` - *inputs*, object of inputs for the transaction.
-- `Array of Object` - *outputs*, object of outputs for the transaction.
+- `String` - *mux_id*, the previous transaction mux id(wallet enable can be acquired, this place is empty).
+- `Array of Object` - *inputs*, object of inputs for the transaction(input struct please refer to get-transction API description).
+- `Array of Object` - *outputs*, object of outputs for the transaction(output struct please refer to get-transction API description).
 
 ##### Example
 
@@ -1918,6 +2144,7 @@ curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372
       "type": "spend"
     }
   ],
+  "mux_id": "0000000000000000000000000000000000000000000000000000000000000000",
   "outputs": [
     {
       "address": "bm1qehxd5cdnepckh5jc72ggn30havd78lsgcqmt7k",
@@ -2000,8 +2227,9 @@ Decode a serialized transaction hex string into a JSON object describing the tra
 - `String` - *size*, size of transaction.
 - `String` - *time_range*, time range of transaction.
 - `String` - *fee*, fee for sending transaction.
-- `Array of Object` - *inputs*, object of inputs for the transaction.
-- `Array of Object` - *outputs*, object of outputs for the transaction.
+- `Array of Object` - *inputs*, object of inputs for the transaction(input struct please refer to get-transction API description).
+- `Array of Object` - *outputs*, object of outputs for the transaction
+(output struct please refer to get-transction API description).
 
 ##### Example
 
@@ -2011,9 +2239,6 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
 
 // Result
 {
-  "version": 1,
-  "size": 332,
-  "time_range": 0,
   "fee": 20000000,
   "inputs": [
     {
@@ -2047,7 +2272,10 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
       "position": 1,
       "type": "control"
     }
-  ]
+  ],
+  "size": 332,
+  "time_range": 0,
+  "version": 1
 }
 ```
 
@@ -2139,34 +2367,35 @@ optional:
 - `String` - *transaction_status_hash*, merkle root of transaction status.
 - `Array of Object` - *transactions*, transaction object:
   - `String` - *id*, transaction id, hash of the transaction.
-  - `String` - *version*, version of transaction.
-  - `String` - *size*, size of transaction.
-  - `String` - *time_range*, the unix timestamp for when the requst was responsed. 
-  - `String` - *status_fail*, whether the state of the request has failed.
+  - `Integer` - *version*, version of transaction.
+  - `Integer` - *size*, size of transaction.
+  - `Integer` - *time_range*, the unix timestamp for when the requst was responsed. 
+  - `Boolean` - *status_fail*, whether the state of the request has failed.
+  - `String` - *mux_id*, the previous transaction mux id(source id of utxo).
   - `Array of Object` - *inputs*, object of inputs for the transaction.
     - `String` - *type*, the type of input action, available option include: 'spend', 'issue', 'coinbase'.
     - `String` - *asset_id*, asset id.
     - `String` - *asset_alias*, name of asset.
     - `Object` - *asset_definition*, definition of asset(json object).
     - `Integer` - *amount*, amount of asset.
-    - `String` - *issuance_program*, issuance program, it only exist when type is 'issue'.
-    - `String` - *control_program*, control program of account, it only exist when type is 'spend'.
+    - `Object` - *issuance_program*, issuance program, it only exist when type is 'issue'.
+    - `Object` - *control_program*, control program of account, it only exist when type is 'spend'.
     - `String` - *address*, address of account, it only exist when type is 'spend'.
     - `String` - *spent_output_id*, the front of outputID to be spent in this input, it only exist when type is 'spend'.
     - `String` - *account_id*, account id.
     - `String` - *account_alias*, name of account.
-    - `String` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+    - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
   - `Array of Object` - *outputs*, object of outputs for the transaction.
     - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
     - `String` - *id*, outputid related to utxo.
-    - `String` - *position*, position of outputs.
+    - `Integer` - *position*, position of outputs.
     - `String` - *asset_id*, asset id.
     - `String` - *asset_alias*, name of asset.
     - `Object` - *asset_definition*, definition of asset(json object).
     - `Integer` - *amount*, amount of asset.
     - `String` - *account_id*, account id.
     - `String` - *account_alias*, name of account.
-    - `String` - *control_program*, control program of account.
+    - `Object` - *control_program*, control program of account.
     - `String` - *address*, address of account.
 
 ##### Example
@@ -2180,7 +2409,7 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
 // Result
 {
   "bits": 2305843009222082600,
-  "difficulty": "57896037716911750921221705069588091649609539881711309849342236841432341020672",
+  "difficulty": "5549086336",
   "hash": "886a8e85b275e7d65b569ba510875c0e63dece1a94569914d7624c0dac8002f9",
   "height": 43,
   "nonce": 3,
@@ -2201,8 +2430,10 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
           "type": "coinbase"
         }
       ],
+      "mux_id": "2383cefe8a34ea5810cc0706f2cf8cf08a106f90fc3eb3441f723cecdbc61331",
       "outputs": [
         {
+          "address": "sm1q4pkg8msjumtep7ecsdzuct3tsuzk5pmnm3p8nr",
           "amount": 624000000000,
           "asset_definition": "7b7d",
           "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
@@ -2448,7 +2679,7 @@ none
 
 ```js
 // Request
-curl -X POST gas-rate
+curl -X POST gas-rate -d '{}'
 
 // Result
 {
@@ -2486,6 +2717,36 @@ curl -X POST verify-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5dj
 // Result
 {
   "result": true
+}
+```
+
+----
+
+#### `decode-program`
+
+decode program.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *program*, program for account.
+
+##### Returns
+
+`Object`:
+
+- `String` - *instructions*, instructions and data for program.
+
+##### Example
+
+```js
+// Request
+curl -X POST decode-program -d '{"program":"0014a86c83ee12e6d790fb388345cc2e2b87056a0773"}'
+
+// Result
+{
+  "instructions": "DUP \nHASH160 \nDATA_20 a86c83ee12e6d790fb388345cc2e2b87056a0773\nEQUALVERIFY \nTXSIGHASH \nSWAP \nCHECKSIG \n"
 }
 ```
 
