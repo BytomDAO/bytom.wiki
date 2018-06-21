@@ -22,7 +22,7 @@
 
 [[FAQ-in-Testnet-Testing]]
 
-[[Common-Commands-of-Bytom]]
+[[Command-Line-Options]]
 
 ## API
 
