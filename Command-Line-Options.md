@@ -27,7 +27,7 @@
 * [gas-rate](#gas-rate)
 * [set-mining](#set-mining)
 * [build-transaction](#build-transaction)
-* [sign-transaction](#sign-transaction
+* [sign-transaction](#sign-transaction)
 * [submit-transaction](#submit-transaction)
 
 
