@@ -22,6 +22,14 @@
 * [get-block-hash](#get-block-hash)
 * [get-block](#get-block)
 * [get-difficulty](#get-difficulty)
+* [get-block-header](#get-block-header)
+* [is-mining](#is-mining)
+* [gas-rate](#gas-rate)
+* [set-mining](#set-mining)
+* [build-transaction](#build-transaction)
+* [sign-transaction](#sign-transaction
+* [submit-transaction](#submit-transaction)
+
 
 more API detail:  [API Reference](https://github.com/bytom/bytom/wiki/API-Reference)
 
@@ -381,3 +389,97 @@ more API detail:  [API Reference](https://github.com/bytom/bytom/wiki/API-Refere
 |     height     |          block height      |
 
 **Example** `./bytomcli get-difficulty or ./bytomcli get-difficulty --height 8251 or ./bytomcli get-difficulty  --hash 13d8d75dd33fcd277cf9a2d86e71daeab9aac6f8eb06a7505b2766d564720028`
+
+##get-block-header
+
+|       Function       |       Description             |
+| :--------------: | :------------------------------: |
+| get-block-header | get block header detail info by block height or block hash |
+|     **Parameters**     |                            |
+|   block_height   |          block height,optional     |
+|    block_hash    |          block hash,optional      |
+|     **Returns**     |                                  |
+|   block_header   |             block header          |
+|      reward      |             block reward           |
+
+**Example** `./bytomcli get-block-header 12 or ./bytomcli get-block-header e3b7cbc56b355cce8f0c827edaa6a154298d5d42ec398b4a47fa4af2f14b0a36`
+
+## is-mining
+
+|   Function    |           Description                 |
+| :-------: | :-----------------------------------: |
+| is-mining |         check mining or not          |
+| **Parameters**  |                                   |
+|    none     |                                       |
+| **Returns**  |                                       |
+| is_mining | true mining，false not mining |
+
+**Example** `./bytomcli is-mining`
+
+## gas-rate
+
+|   Function   |     Description     |
+| :------: | :---------------: |
+| gas-rate | get gas account when you build this transaction |
+| **Parameters** |                   |
+|    none    |                   |
+| **Returns** |                   |
+| gas_rate |      gas account      |
+
+**Example** `./bytomcli gas-rate`
+
+## set-mining
+
+|    Function    |    Description    |
+| :--------: | :----------: |
+| set-mining | switch mining status |
+|   **Parameters**  |              |
+|    true    | start mining |
+|   false    | stop mining |
+|   **Returns** |              |
+|     success message       |    mining status          |
+
+**Example** `./bytomcli set-mining true or ./bytomcli set-mining false`
+
+## build-transaction
+
+|    Function    |    Description    |
+| :---------------: | :-------------------------------: |
+| build-transaction |             build transaction              |
+|   **Parameters**   |                                   |
+|       alias       |             account alias               |
+|       asset       |           asset alias            |
+|      amount       |  transaction amount 1BTM = 10^8NEU  |
+|      address      |     transaction target address       |
+|       type        |            transaction type              |
+|     receiver      | control program id，when type = spend |
+|   **Returns**   |                                   |
+|       json        |    return raw-transaction    |
+
+**Example** `./bytomcli build-transaction --alias zhang BTM 1000000000 --type spend --receiver 00145bb44b681e970cf1be37513fe9e39785f56bd72c 
+	or ./bytomcli build-transaction --alias zhang BTM 1000000000 --address sm1qtw6yk6q7jux0r03h2yl7ncuhsh6kh4ev92z7pk --type address`
+
+## sign-transaction
+
+|    Function    |    Description    |
+| :--------------: | :------------------: |
+| sign-transaction |    sign for transaction    |
+|     **Parameters**     |                      |
+| raw-transaction  | json data from build transaction  |
+|     password     |    key password     |
+|     **Returns**     |                      |
+|     json     | signed json data |
+
+**Example** `【notice:remember add '' in json,or it will show too many parameters】./bytomcli sign-transaction '{"allow_additional_actions":false,"raw_transaction":"070100010161015f65f1a7c13ebd9d687c853dd28fd125702a7d173439969d857cb01b0b98bd4372ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8099c4d5990100011600142412b41a0f48a6dfad726f7b502e557aa39df36b010002013effffffffffffffff   ffffffffffffffffffffffffffffffffffffffffffffffff80ab94ef950101160014a81d7084fcafaa32798e7355284639000aea0d5600013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8094ebdc03011600145bb44b681e970cf1be37513fe9e39785f56bd72c00","signing_instructions":[{"position":0,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0100000000000000"],"xpub":"145b584d3de371405e7b6ceba11d69a3ae6f0b22d2ec879f17977f3c51f5f2d14390c20ead68eb2ab4e210ca0958873b28a9635b8c4a29ba74934aa47137c80c"}],"quorum":1,"signatures":null,"type":"raw_tx_signature"},{"type":"data","value":"9817f7c9a9d8729374cfff24a4b2e400fdfd2cfb4ab09ee339925a9033ab7eb7"}]}]}' --password 12345`
+
+## submit-transaction
+
+|    Function    |    Description    |
+| :----------------: | :------------------------: |
+| submit-transaction |      broadcast transaction    |
+|      **Parameters**      |                            |
+|      json     | the json return by sign-transaction |
+|      **Returns**      |                            |
+|        txid        |        transaction hash         |
+
+**Example** `【notice:remember add '' in json,or it will show too many parameters】./bytomcli submit-transaction '{"sign_complete":true,"transaction":{"allow_additional_actions":false,"raw_transaction":"070100010161015fedb1e3ea7fd526a6f5402f95e8b2fd870fa9a766c89b3555b016602aa45197e4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8099c4d5990100011600142412b41a0f48a6dfad726f7b502e557aa39df36b63024070eb4675106805bd6e72e63d45ee9ff30802106fd11be2d4deac192bc3cb75cbfe5180c9aa1285baae09a93997724d0c8a50cde99c1e619012af7fbce645f809209817f7c9a9d8729374cfff24a4b2e400fdfd2cfb4ab09ee339925a9033ab7eb702013effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80ab94ef9501011600140478426d17f952005f10a38e6779ecd2dd6bca6500013dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8094ebdc03011600145bb44b681e970cf1be37513fe9e39785f56bd72c00","signing_instructions":[{"position":0,"witness_components":[{"keys":[{"derivation_path":["010100000000000000","0100000000000000"],"xpub":"145b584d3de371405e7b6ceba11d69a3ae6f0b22d2ec879f17977f3c51f5f2d14390c20ead68eb2ab4e210ca0958873b28a9635b8c4a29ba74934aa47137c80c"}],"quorum":1,"signatures":["70eb4675106805bd6e72e63d45ee9ff30802106fd11be2d4deac192bc3cb75cbfe5180c9aa1285baae09a93997724d0c8a50cde99c1e619012af7fbce645f809"],"type":"raw_tx_signature"},{"type":"data","value":"9817f7c9a9d8729374cfff24a4b2e400fdfd2cfb4ab09ee339925a9033ab7eb7"}]}]}}'`
