@@ -2818,3 +2818,87 @@ curl -X POST submit-work -d '{"block_header": "0101870103f2c7495164c8f3af43697e8
 // Result
 true / error
 ```
+
+---------------
+
+#### `list-peers`
+
+List all the peers of current node.
+
+##### Parameters
+
+none
+
+##### Returns
+
+- `Array of Object`, peers of current node.
+  - `Object`:
+    - `String` - *id*, peer id.
+    - `String` - *remote_addr*, address of peer, such as "52.83.251.197:46656"
+    - `Integer` - *height*, block height of peer
+    - `Integer` - *delay*, network delay
+
+##### Example
+
+```js
+// Request
+curl -X POST list-peers -d '{}'
+
+// Result
+[{"id":"F41A09DE1E862A39C81AD3DB10D68EA76C34D9BE2BEC8D7B84B8F35624DB95F4","remote_addr":"52.83.251.197:46656","height":15074,"delay":0},{"id":"8691E76FD255C9B9A3533868C31DBA8450F1DF026D482EE19F47E2005C5D4F28","remote_addr":"52.83.158.112:46656","height":15074,"delay":0},{"id":"558C7632790A5348A2B7128837FBF322882DB0254DA40CA12C31653E105A40D6","remote_addr":"52.83.214.12:46656","height":15074,"delay":0},{"id":"4132F8CCE8ADD4347A0F587F3AB8941CEB2C1E6A35508288F1CEAFCFD6EBF113","remote_addr":"52.83.223.118:46656","height":15074,"delay":0},{"id":"5B607E7A20CEB4235FAA70D9890F6749DA230421F557C13AA987C0AE7459B6B8","remote_addr":"47.98.224.31:46656","height":15074,"delay":0}]
+```
+
+-----------------
+
+#### `disconnect-peer`
+
+Disconnect peer by peer id.
+
+##### Parameters
+
+- `Object`
+  - `String` - *peerId*, id of peer.
+
+##### Returns
+
+none if the peer is disconnect successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST disconnect-peer -d '{"peerId": "F41A09DE1E862A39C81AD3DB10D68EA76C34D9BE2BEC8D7B84B8F35624DB95F4"}'
+
+// Result
+```
+
+---------------
+
+#### `connect-peer`
+
+Connect peer by ip and port.
+
+##### Parameters
+
+- `Object`
+  - `String` - *ip*, ip of peer.
+  - `Integer` - *port*, port of peer.
+
+##### Returns
+
+peerInfo if connect successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST connect-peer -d '{"ip": "52.83.251.197a", "port": 46656}'
+
+// Result
+```
+{
+    "id": "F41A09DE1E862A39C81AD3DB10D68EA76C34D9BE2BEC8D7B84B8F35624DB95F4",
+    "remote_addr": "52.83.251.197:46656",
+    "height": 15074,
+    "delay": 0
+}
