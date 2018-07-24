@@ -432,12 +432,12 @@ Verify the address is valid, and judge the address is own.
 
 `Object`:
 
-- `Boolean` - *vaild*, whether the account address is vaild.
+- `Boolean` - *valid*, whether the account address is valid.
 - `Boolean` - *is_local*, whether the account address is local.
 
 ##### Example
 
-check whether the address is vaild or not.
+check whether the address is valid or not.
 
 ```js
 // Request
@@ -445,7 +445,7 @@ curl -X POST validate-address -d '{"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yup
 
 // Result
 {
-   "vaild": true,
+   "valid": true,
    "is_local": true,
 }
 ```
