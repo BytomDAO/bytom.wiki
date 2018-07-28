@@ -29,6 +29,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
 * [`validate-address`](#validate-address)
+* [`list-pubkeys`](#list-pubkeys)
 * [`create-asset`](#create-asset)
 * [`get-asset`](#get-asset)
 * [`list-assets`](#list-assets)
@@ -71,6 +72,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`gas-rate`](#gas-rate)
 * [`verify-message`](#verify-message)
 * [`decode-program`](#decode-program)
+* [`compile`](#compile)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
 
@@ -447,6 +449,66 @@ curl -X POST validate-address -d '{"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yup
 {
    "valid": true,
    "is_local": true,
+}
+```
+
+----
+
+#### `list-pubkeys`
+
+Returns the list of all available pubkeys by account.
+
+##### Parameters
+
+`Object`: account_alias | account_id
+
+optional:
+
+- `String` - *account_alias*, alias of account.
+- `String` - *account_id*, id of account.
+- `string` - *public_key*, public key.
+
+##### Returns
+
+`Object`:
+
+- `string` - *root_xpub*, root xpub.
+- `Array of Object` -*pubkey_infos*, public key array.
+  - `String` - *pubkey*, public key.
+  - `Object` - *derivation_path*, derivated path for root xpub.
+
+##### Example
+
+```js
+// Request
+curl -X POST list-pubkeys -d '{"account_id": "0GO0LLUV00A02"}'
+
+// Result
+{
+  "pubkey_infos": [
+    {
+      "derivation_path": [
+        "010100000000000000",
+        "0100000000000000"
+      ],
+      "pubkey": "b7730319feac582056379548360da5c08258e248e5c29de08a97a6614df1425d"
+    },
+    {
+      "derivation_path": [
+        "010100000000000000",
+        "0200000000000000"
+      ],
+      "pubkey": "5044a0d6113faaf4cb2550f63a820ab579a2af6134e503b76378490d5fe75af4"
+    },
+    {
+      "derivation_path": [
+        "010100000000000000",
+        "0300000000000000"
+      ],
+      "pubkey": "ff5c28ce257b25c2a6e172ded490a708a8e654253836d92eb0a68b81ce63bea3"
+    }
+  ],
+  "root_xpub": "94a909319eac179f7694b99b8367b9c02b4414b95961e2e3a5bd887e0616af05a7c5e4448df92cd6cdfd82e57cd7aefc1ee0a7fd0d6a2194b5e5faf82556bedc"
 }
 ```
 
@@ -2747,6 +2809,86 @@ curl -X POST decode-program -d '{"program":"0014a86c83ee12e6d790fb388345cc2e2b87
 // Result
 {
   "instructions": "DUP \nHASH160 \nDATA_20 a86c83ee12e6d790fb388345cc2e2b87056a0773\nEQUALVERIFY \nTXSIGHASH \nSWAP \nCHECKSIG \n"
+}
+```
+
+----
+
+#### `compile`
+
+compile equity contract.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *contract*, content of equity contract.
+
+Optional:
+
+- `Array of Object` - *args*, parameters of contract.
+  - `Boolean` - *boolean*, boolean parameter.
+  - `Integer` - *integer*, integer parameter.
+  - `String` - *string*, string parameter.
+
+##### Returns
+
+`Object`:
+
+- `String` - *name*, contract name.
+- `String` - *source*, source content of contract.
+- `String` - *program*, generated program by compiling contract.
+- `Array of Object` - *params*, parameters of contract.
+- `String` - *value*, locked value name of contract.
+- `Array of Object` - *clause_info*, clauses of contract.
+- `String` - *opcodes*, opcodes of contract.
+- `String` - *error*, returned error information for compiling contract.
+
+##### Example
+
+```js
+// Request
+{
+  "contract": "contract LockWithPublicKey(publicKey: PublicKey) locks locked { clause unlockWithSig(sig: Signature) { verify checkTxSig(publicKey, sig) unlock locked }}",
+  "args": [
+    {
+      "string": "e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78"
+    }
+  ]
+}
+
+// Result
+{
+  "name": "LockWithPublicKey",
+  "source": "contract LockWithPublicKey(publicKey: PublicKey) locks locked { clause unlockWithSig(sig: Signature) { verify checkTxSig(publicKey, sig) unlock locked }}",
+  "program": "20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e787403ae7cac00c0",
+  "params": [
+    {
+      "name": "publicKey",
+      "type": "PublicKey"
+    }
+  ],
+  "value": "locked",
+  "clause_info": [
+    {
+      "name": "unlockWithSig",
+      "args": [
+        {
+          "name": "sig",
+          "type": "Signature"
+        }
+      ],
+      "value_info": [
+        {
+          "name": "locked"
+        }
+      ],
+      "block_heights": [],
+      "hash_calls": null
+    }
+  ],
+  "opcodes": "0xe9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78 DEPTH 0xae7cac FALSE CHECKPREDICATE",
+  "error": ""
 }
 ```
 
