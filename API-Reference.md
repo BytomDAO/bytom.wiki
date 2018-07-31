@@ -2980,7 +2980,7 @@ none
 
 - `Array of Object`, connected peers.
   - `Object`:
-    - `String` - *peer_id*, peer id.
+    - `String` - *id*, peer id.
     - `String` - *remote_addr*, the address(IP and port) of connected peer.
     - `Integer` - *height*, the current height of connected peer.
     - `Integer` - *delay*, the delay time of connected peer.
@@ -2994,13 +2994,13 @@ curl -X POST list-peers -d '{}'
 // Result
 [
   {
-    "peer_id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
+    "id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
     "remote_addr": "139.198.177.164:46657",
     "height": 65941,
     "delay": 0
   },
   {
-    "peer_id": "58DBB4EEBDF9A58C20893538BBE93BDE5073732D6A351D70B0B3B1CC1FE2DFFB",
+    "id": "58DBB4EEBDF9A58C20893538BBE93BDE5073732D6A351D70B0B3B1CC1FE2DFFB",
     "remote_addr": "47.96.124.112:46659",
     "height": 65941,
     "delay": 0
@@ -3018,7 +3018,7 @@ Disconnect to specified peer.
 
 `Object`:
 
-- `String` - *peer_id*, peer id.
+- `String` - *peerId*, peer id.
 
 ##### Returns
 
@@ -3028,7 +3028,7 @@ none if disconnect peer successfully.
 
 ```js
 // Request
-curl -X POST disconnect-peer -d '{"peer_id":"29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594"}'
+curl -X POST disconnect-peer -d '{"peerId":"29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594"}'
 
 // Result
 ```
@@ -3050,7 +3050,7 @@ Connect to specified peer.
 
 `Object`:
 
-- `String` - *peer_id*, peer id.
+- `String` - *id*, peer id.
 - `String` - *remote_addr*, the address(IP and port) of connected peer.
 - `Integer` - *height*, the current height of connected peer.
 - `Integer` - *delay*, the delay time of connected peer.
@@ -3063,7 +3063,7 @@ curl -X POST connect-peer -d '{"ip":"139.198.177.164", "port":46657}'
 
 // Result
 {
-  "peer_id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
+  "id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
   "remote_addr": "139.198.177.164:46657",
   "height": 65941,
   "delay": 0
