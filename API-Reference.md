@@ -1116,6 +1116,7 @@ Query the account related transaction by transaction ID.
   - `String` - *account_id*, account id.
   - `String` - *account_alias*, name of account.
   - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+  - `String` - *input_id*, hash of input action.
 - `Array of Object` - *outputs*, object of outputs for the transaction.
   - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
   - `String` - *id*, outputid related to utxo.
@@ -1157,6 +1158,7 @@ curl -X POST get-transaction -d '{"tx_id": "15b8d66e227feff47b3de0f278934ea16d6c
       },
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "control_program": "0014a86c83ee12e6d790fb388345cc2e2b87056a0773",
+      "input_id": "02702fe116e052aaf4473b034ed40720bfb3aba77df64625311ca3947d367336",
       "spent_output_id": "002025b727148d04197cc7b9cf7eafd9986041f07641ca82dc0a1d9e227b52f6",
       "type": "spend"
     }
@@ -1270,6 +1272,7 @@ optional:
       - `String` - *account_id*, account id.
       - `String` - *account_alias*, name of account.
       - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+      - `String` - *input_id*, hash of input action.
     - `Array of Object` - *outputs*, object of outputs for the transaction.
       - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
       - `String` - *id*, outputid related to utxo.
@@ -1378,6 +1381,7 @@ curl -X POST list-transactions -d '{"id": "7e9f9b999381da936e3cae48b5bac2b9bc28b
         },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "control_program": "0014a86c83ee12e6d790fb388345cc2e2b87056a0773",
+        "input_id": "adcef046c3f61fb6ba0d6a7107122f6e31cd4b49c7a3b05aa3391e5b0529d69a",
         "spent_output_id": "0072a2c1cee30a7c7b7b006ca08a48c2b479bc81c0ec6463fe4865ef37626ab6",
         "type": "spend"
       }
@@ -1455,6 +1459,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
+        "input_id": "192ac93bad580cd53626b7f11c17e6eca64f66d1947add13a5620b78f666693e",
         "spent_output_id": "00570443cbac4f68638ff565e8b04db2062800b9e23b7701913ddf6b190dbe65",
         "type": "spend"
       },
@@ -1472,6 +1477,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
+        "input_id": "83713c02b52eb18f782de67b322c43571d83793e082596b6410e2d3a8a41387d",
         "spent_output_id": "01df9011ca0bed4bb9b95dc84da4c5103fed06ca28c03d92d34ee3d61b945288",
         "type": "spend"
       }
@@ -1557,6 +1563,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "input_id": "0705bb7f4aea4ef869f22ab5e4a26e051b066e41290c1b74734a82aee8c03dfc",
         "spent_output_id": "767649aafdfe2c22d46d641a5b74d934e2590330f7280b0fc55b978812a99a58",
         "type": "spend"
       },
@@ -1574,6 +1581,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         },
         "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
         "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "input_id": "35764d80217d0d2a3c1b000dc2dd47cf0c8bc152c842ce6e3a7783140087d3d6",
         "spent_output_id": "5d7a88851f5696ded279cb9bc380e050024c555258ea7851dfdedc2797b0d820",
         "type": "spend"
       }
@@ -2257,6 +2265,7 @@ curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372
       "asset_definition": {},
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "control_program": "001400f7e1f338378834161b5bb73da251e6d0566396",
+      "input_id": "a0c2fa0719bfe1446681537dcf1f8d0f03add093e29d12481eb807e07778d7b3",
       "spent_output_id": "161b44e547a6cc68d732eb64fa38031da98211a99319e088cfe632223f9ac6d8",
       "type": "spend"
     }
@@ -2340,6 +2349,7 @@ Decode a serialized transaction hex string into a JSON object describing the tra
 
 `Object`:
 
+- `String` - *tx_id*, transaction ID.
 - `Integer` - *version*, version of transaction.
 - `String` - *size*, size of transaction.
 - `String` - *time_range*, time range of transaction.
@@ -2364,6 +2374,7 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
       "asset_definition": {},
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "control_program": "001456ac170c7965eeac1cc34928c9f464e3f88c17d8",
+      "input_id": "fdcef046c3f61fb6ba0d6a7107122f6e31cd4b49c7a3b05aa3391e5b0529d69a",
       "spent_output_id": "01bb3309666618a1507cb5be845b17dee5eb8028ee7e71b17d74b4dc97085bc8",
       "type": "spend"
     }
@@ -2392,6 +2403,7 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
   ],
   "size": 332,
   "time_range": 0,
+  "tx_id": "0abfd9db4d226c17a842202691aa1cc1e299ead40978f97618bb1f20e505fb88",
   "version": 1
 }
 ```
@@ -2502,6 +2514,7 @@ optional:
     - `String` - *account_id*, account id.
     - `String` - *account_alias*, name of account.
     - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+    - `String` - *input_id*, hash of input action.
   - `Array of Object` - *outputs*, object of outputs for the transaction.
     - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
     - `String` - *id*, outputid related to utxo.
@@ -2544,6 +2557,7 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
           "arbitrary": "09",
           "asset_definition": "7b7d",
           "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "input_id": "6cb8491e4b1cbdc052c2fdb5f2849194d59118b954d5ea5244bbd20e3cff3b80",
           "type": "coinbase"
         }
       ],
