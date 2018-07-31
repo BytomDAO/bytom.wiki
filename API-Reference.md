@@ -75,6 +75,9 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`verify-message`](#verify-message)
 * [`decode-program`](#decode-program)
 * [`compile`](#compile)
+* [`list-peers`](#list-peers)
+* [`disconnect-peer`](#disconnect-peer)
+* [`connect-peer`](#connect-peer)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
 * [`get-work-json`](#get-work-json)
@@ -2857,7 +2860,7 @@ curl -X POST verify-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5dj
 
 #### `decode-program`
 
-decode program.
+Decode program.
 
 ##### Parameters
 
@@ -2887,7 +2890,7 @@ curl -X POST decode-program -d '{"program":"0014a86c83ee12e6d790fb388345cc2e2b87
 
 #### `compile`
 
-compile equity contract.
+Compile equity contract.
 
 ##### Parameters
 
@@ -2960,6 +2963,110 @@ Optional:
   ],
   "opcodes": "0xe9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78 DEPTH 0xae7cac FALSE CHECKPREDICATE",
   "error": ""
+}
+```
+
+----
+
+#### `list-peers`
+
+Returns the list of connected peers.
+
+##### Parameters
+
+none
+
+##### Returns
+
+- `Array of Object`, connected peers.
+  - `Object`:
+    - `String` - *id*, peer id.
+    - `String` - *remote_addr*, the address(IP and port) of connected peer.
+    - `Integer` - *height*, the current height of connected peer.
+    - `Integer` - *delay*, the delay time of connected peer.
+
+##### Example
+
+```js
+// Request
+curl -X POST list-peers -d '{}'
+
+// Result
+[
+  {
+    "id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
+    "remote_addr": "139.198.177.164:46657",
+    "height": 65941,
+    "delay": 0
+  },
+  {
+    "id": "58DBB4EEBDF9A58C20893538BBE93BDE5073732D6A351D70B0B3B1CC1FE2DFFB",
+    "remote_addr": "47.96.124.112:46659",
+    "height": 65941,
+    "delay": 0
+  }
+]
+```
+
+----
+
+#### `disconnect-peer`
+
+Disconnect to specified peer.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *peerId*, peer id.
+
+##### Returns
+
+none if disconnect peer successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST disconnect-peer -d '{"peerId":"29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594"}'
+
+// Result
+```
+
+----
+
+#### `connect-peer`
+
+Connect to specified peer.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *ip*, peer IP address.
+- `Integer` - *port*, peer port.
+
+##### Returns
+
+`Object`:
+
+- `String` - *id*, peer id.
+- `String` - *remote_addr*, the address(IP and port) of connected peer.
+- `Integer` - *height*, the current height of connected peer.
+- `Integer` - *delay*, the delay time of connected peer.
+
+##### Example
+
+```js
+// Request
+curl -X POST connect-peer -d '{"ip":"139.198.177.164", "port":46657}'
+
+// Result
+{
+  "id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
+  "remote_addr": "139.198.177.164:46657",
+  "height": 65941,
+  "delay": 0
 }
 ```
 
