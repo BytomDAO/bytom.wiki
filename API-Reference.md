@@ -77,6 +77,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`compile`](#compile)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
+* [`get-work-json`](#get-work-json)
+* [`submit-work-json`](#submit-work-json)
 
 ----
 
@@ -2976,7 +2978,7 @@ none
 `Object`:
 
 - `Object` - *block_header*, raw block header.
-- `Object` - *seed*, seed.
+- `String` - *seed*, seed.
 
 ```go
 type GetWorkResp struct {
@@ -3025,6 +3027,91 @@ true if success
 ```js
 // Request
 curl -X POST submit-work -d '{"block_header": "0101870103f2c7495164c8f3af43697e81faa21dcb2d60aa5e10ce4f233491e62420742fbeadfcd50540bef2670a5fade2e58ad4955e2375a04ad1e4cb9c104faddab43f4a79e35be253c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ffffff838080808020"}'
+
+// Result
+true / error
+```
+
+----
+
+#### `get-work-json`
+
+Get the proof of work by json.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Object` - *block_header*, Object of block header.
+  - `Integer` - *version*, version of block.
+  - `Integer` - *height*, height of block.
+  - `String` - *previous_block_hash*, previous block hash.
+  - `Integer` - *timestamp*, timestamp of block.
+  - `Integer` - *nonce*, nonce value.
+  - `Integer` - *bits*, bits of difficulty.
+  - `Object` - *block_commitment*, Object of block commitment.
+    - `String` - *transaction_merkle_root*, merkle root of transaction.
+    - `String` - *transaction_status_hash*, merkle root of transaction status.
+- `String` - *seed*, seed.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-work-json -d '{}'
+
+// Result
+{
+  "block_header": {
+    "version": 1,
+    "height": 62960,
+    "previous_block_hash": "dabdb926f8635791ac43f5d5fc62a4597e10e140f00aced3af621a77ead4e9fd",
+    "timestamp": 1533006396,
+    "nonce": 0,
+    "bits": 2017612633069711400,
+    "block_commitment": {
+      "transaction_merkle_root": "a13fc86af3852ab73e30c3ae30e8cedbe990560a3c0f20dc37c4c14562b94802",
+      "transaction_status_hash": "c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc"
+    }
+  },
+  "seed": "2e2010e11289d6b273b7b1ea947f98cc5ad60d206df184b1501f8ac903fa01a9"
+}
+```
+
+----
+
+#### `submit-work-json`
+
+Submit the proof of work by json.
+
+##### Parameters
+
+`Object`:
+
+- `Object` - *block_header*, Object of block header.
+  - `Integer` - *version*, version of block.
+  - `Integer` - *height*, height of block.
+  - `String` - *previous_block_hash*, previous block hash.
+  - `Integer` - *timestamp*, timestamp of block.
+  - `Integer` - *nonce*, nonce value.
+  - `Integer` - *bits*, bits of difficulty.
+  - `Object` - *block_commitment*, Object of block commitment.
+    - `String` - *transaction_merkle_root*, merkle root of transaction.
+    - `String` - *transaction_status_hash*, merkle root of transaction status.
+
+##### Returns
+
+true if success
+
+##### Example
+
+```js
+// Request
+curl -X POST submit-work-json -d '{"block_header":{"version":1,"height":62960,"previous_block_hash":"dabdb926f8635791ac43f5d5fc62a4597e10e140f00aced3af621a77ead4e9fd","timestamp":1533006396,"nonce":0,"bits":2017612633069711400,"block_commitment":{"transaction_merkle_root":"a13fc86af3852ab73e30c3ae30e8cedbe990560a3c0f20dc37c4c14562b94802","transaction_status_hash":"c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc"}}}'
 
 // Result
 true / error
