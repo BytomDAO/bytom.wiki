@@ -18,6 +18,14 @@
 
 [[Running-in-Docker]]
 
+## Smart contract
+
+[[Smart-Contract-Overview]]
+
+[[Smart-Contract-Build]]
+
+[[Smart-Contract-Template]]
+
 ## Issue
 
 [[FAQ-in-Testnet-Testing]]
