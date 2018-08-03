@@ -1,14 +1,3 @@
----
-title: Smart Contract Build
-tags: [publishing]
-keywords: building, serving, serve, build
-last_updated: July 3, 2016
-sidebar: mydoc_sidebar
-permalink: mydoc_smart_contract_build.html
-folder: mydoc
-
----
-
 ## Flow of building a contract
 
 ### Parameters of contract

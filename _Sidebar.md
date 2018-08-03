@@ -6,6 +6,8 @@
 
 [[Developers'-Guide]]
 
+[[Testnet]]
+
 ## Usage
 
 [[Set-Network]]
@@ -39,3 +41,13 @@
 ## Explorer
 
 [[Explorer-API]]
+
+## Design
+
+[[Connection]]
+
+[[Peer]]
+
+[[Discovery]]
+
+[[Node]]
