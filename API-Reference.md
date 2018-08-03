@@ -29,6 +29,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
 * [`validate-address`](#validate-address)
+* [`list-pubkeys`](#list-pubkeys)
 * [`create-asset`](#create-asset)
 * [`get-asset`](#get-asset)
 * [`list-assets`](#list-assets)
@@ -37,6 +38,8 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-unspent-outputs`](#list-unspent-outputs)
 * [`backup-wallet`](#backup-wallet)
 * [`restore-wallet`](#restore-wallet)
+* [`rescan-wallet`](#rescan-wallet)
+* [`wallet-info`](#wallet-info)
 * [`sign-message`](#sign-message)
 * [`get-transaction`](#get-transaction)
 * [`list-transactions`](#list-transactions)
@@ -71,8 +74,14 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`gas-rate`](#gas-rate)
 * [`verify-message`](#verify-message)
 * [`decode-program`](#decode-program)
+* [`compile`](#compile)
+* [`list-peers`](#list-peers)
+* [`disconnect-peer`](#disconnect-peer)
+* [`connect-peer`](#connect-peer)
 * [`get-work`](#get-work)
 * [`submit-work`](#submit-work)
+* [`get-work-json`](#get-work-json)
+* [`submit-work-json`](#submit-work-json)
 
 ----
 
@@ -447,6 +456,66 @@ curl -X POST validate-address -d '{"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yup
 {
    "valid": true,
    "is_local": true,
+}
+```
+
+----
+
+#### `list-pubkeys`
+
+Returns the list of all available pubkeys by account.
+
+##### Parameters
+
+`Object`: account_alias | account_id
+
+optional:
+
+- `String` - *account_alias*, alias of account.
+- `String` - *account_id*, id of account.
+- `string` - *public_key*, public key.
+
+##### Returns
+
+`Object`:
+
+- `string` - *root_xpub*, root xpub.
+- `Array of Object` -*pubkey_infos*, public key array.
+  - `String` - *pubkey*, public key.
+  - `Object` - *derivation_path*, derivated path for root xpub.
+
+##### Example
+
+```js
+// Request
+curl -X POST list-pubkeys -d '{"account_id": "0GO0LLUV00A02"}'
+
+// Result
+{
+  "pubkey_infos": [
+    {
+      "derivation_path": [
+        "010100000000000000",
+        "0100000000000000"
+      ],
+      "pubkey": "b7730319feac582056379548360da5c08258e248e5c29de08a97a6614df1425d"
+    },
+    {
+      "derivation_path": [
+        "010100000000000000",
+        "0200000000000000"
+      ],
+      "pubkey": "5044a0d6113faaf4cb2550f63a820ab579a2af6134e503b76378490d5fe75af4"
+    },
+    {
+      "derivation_path": [
+        "010100000000000000",
+        "0300000000000000"
+      ],
+      "pubkey": "ff5c28ce257b25c2a6e172ded490a708a8e654253836d92eb0a68b81ce63bea3"
+    }
+  ],
+  "root_xpub": "94a909319eac179f7694b99b8367b9c02b4414b95961e2e3a5bd887e0616af05a7c5e4448df92cd6cdfd82e57cd7aefc1ee0a7fd0d6a2194b5e5faf82556bedc"
 }
 ```
 
@@ -930,6 +999,59 @@ curl -X POST restore-wallet -d '{"account_image":{"slices":[{"account":{"type":"
 
 ----
 
+#### `rescan-wallet`
+
+Trigger to rescan block information into related wallet.
+
+##### Parameters
+
+none
+
+##### Returns
+
+none if restore wallet success.
+
+##### Example
+
+```js
+// Request
+curl -X POST rescan-wallet -d '{}'
+
+// Result
+```
+
+----
+
+#### `wallet-info`
+
+Return the information of wallet.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Integer` - *best_block_height*, current block height.
+- `Integer` - *wallet_height*, current block height for wallet.
+
+##### Example
+
+```js
+// Request
+curl -X POST wallet-info -d '{}'
+
+// Result
+{
+  "best_block_height": 150,
+  "wallet_height": 150
+}
+```
+
+----
+
 #### `sign-message`
 
 Sign a message with the key password(decode encrypted private key) of an address.
@@ -999,6 +1121,7 @@ Query the account related transaction by transaction ID.
   - `String` - *account_id*, account id.
   - `String` - *account_alias*, name of account.
   - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+  - `String` - *input_id*, hash of input action.
 - `Array of Object` - *outputs*, object of outputs for the transaction.
   - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
   - `String` - *id*, outputid related to utxo.
@@ -1040,6 +1163,7 @@ curl -X POST get-transaction -d '{"tx_id": "15b8d66e227feff47b3de0f278934ea16d6c
       },
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "control_program": "0014a86c83ee12e6d790fb388345cc2e2b87056a0773",
+      "input_id": "02702fe116e052aaf4473b034ed40720bfb3aba77df64625311ca3947d367336",
       "spent_output_id": "002025b727148d04197cc7b9cf7eafd9986041f07641ca82dc0a1d9e227b52f6",
       "type": "spend"
     }
@@ -1153,6 +1277,7 @@ optional:
       - `String` - *account_id*, account id.
       - `String` - *account_alias*, name of account.
       - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+      - `String` - *input_id*, hash of input action.
     - `Array of Object` - *outputs*, object of outputs for the transaction.
       - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
       - `String` - *id*, outputid related to utxo.
@@ -1261,6 +1386,7 @@ curl -X POST list-transactions -d '{"id": "7e9f9b999381da936e3cae48b5bac2b9bc28b
         },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "control_program": "0014a86c83ee12e6d790fb388345cc2e2b87056a0773",
+        "input_id": "adcef046c3f61fb6ba0d6a7107122f6e31cd4b49c7a3b05aa3391e5b0529d69a",
         "spent_output_id": "0072a2c1cee30a7c7b7b006ca08a48c2b479bc81c0ec6463fe4865ef37626ab6",
         "type": "spend"
       }
@@ -1338,6 +1464,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
+        "input_id": "192ac93bad580cd53626b7f11c17e6eca64f66d1947add13a5620b78f666693e",
         "spent_output_id": "00570443cbac4f68638ff565e8b04db2062800b9e23b7701913ddf6b190dbe65",
         "type": "spend"
       },
@@ -1355,6 +1482,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
+        "input_id": "83713c02b52eb18f782de67b322c43571d83793e082596b6410e2d3a8a41387d",
         "spent_output_id": "01df9011ca0bed4bb9b95dc84da4c5103fed06ca28c03d92d34ee3d61b945288",
         "type": "spend"
       }
@@ -1440,6 +1568,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         },
         "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "input_id": "0705bb7f4aea4ef869f22ab5e4a26e051b066e41290c1b74734a82aee8c03dfc",
         "spent_output_id": "767649aafdfe2c22d46d641a5b74d934e2590330f7280b0fc55b978812a99a58",
         "type": "spend"
       },
@@ -1457,6 +1586,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         },
         "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
         "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
+        "input_id": "35764d80217d0d2a3c1b000dc2dd47cf0c8bc152c842ce6e3a7783140087d3d6",
         "spent_output_id": "5d7a88851f5696ded279cb9bc380e050024c555258ea7851dfdedc2797b0d820",
         "type": "spend"
       }
@@ -2140,6 +2270,7 @@ curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372
       "asset_definition": {},
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "control_program": "001400f7e1f338378834161b5bb73da251e6d0566396",
+      "input_id": "a0c2fa0719bfe1446681537dcf1f8d0f03add093e29d12481eb807e07778d7b3",
       "spent_output_id": "161b44e547a6cc68d732eb64fa38031da98211a99319e088cfe632223f9ac6d8",
       "type": "spend"
     }
@@ -2223,6 +2354,7 @@ Decode a serialized transaction hex string into a JSON object describing the tra
 
 `Object`:
 
+- `String` - *tx_id*, transaction ID.
 - `Integer` - *version*, version of transaction.
 - `String` - *size*, size of transaction.
 - `String` - *time_range*, time range of transaction.
@@ -2247,6 +2379,7 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
       "asset_definition": {},
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "control_program": "001456ac170c7965eeac1cc34928c9f464e3f88c17d8",
+      "input_id": "fdcef046c3f61fb6ba0d6a7107122f6e31cd4b49c7a3b05aa3391e5b0529d69a",
       "spent_output_id": "01bb3309666618a1507cb5be845b17dee5eb8028ee7e71b17d74b4dc97085bc8",
       "type": "spend"
     }
@@ -2275,6 +2408,7 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
   ],
   "size": 332,
   "time_range": 0,
+  "tx_id": "0abfd9db4d226c17a842202691aa1cc1e299ead40978f97618bb1f20e505fb88",
   "version": 1
 }
 ```
@@ -2385,6 +2519,7 @@ optional:
     - `String` - *account_id*, account id.
     - `String` - *account_alias*, name of account.
     - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
+    - `String` - *input_id*, hash of input action.
   - `Array of Object` - *outputs*, object of outputs for the transaction.
     - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
     - `String` - *id*, outputid related to utxo.
@@ -2427,6 +2562,7 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
           "arbitrary": "09",
           "asset_definition": "7b7d",
           "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "input_id": "6cb8491e4b1cbdc052c2fdb5f2849194d59118b954d5ea5244bbd20e3cff3b80",
           "type": "coinbase"
         }
       ],
@@ -2724,7 +2860,7 @@ curl -X POST verify-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5dj
 
 #### `decode-program`
 
-decode program.
+Decode program.
 
 ##### Parameters
 
@@ -2752,6 +2888,190 @@ curl -X POST decode-program -d '{"program":"0014a86c83ee12e6d790fb388345cc2e2b87
 
 ----
 
+#### `compile`
+
+Compile equity contract.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *contract*, content of equity contract.
+
+Optional:
+
+- `Array of Object` - *args*, parameters of contract.
+  - `Boolean` - *boolean*, boolean parameter.
+  - `Integer` - *integer*, integer parameter.
+  - `String` - *string*, string parameter.
+
+##### Returns
+
+`Object`:
+
+- `String` - *name*, contract name.
+- `String` - *source*, source content of contract.
+- `String` - *program*, generated program by compiling contract.
+- `Array of Object` - *params*, parameters of contract.
+- `String` - *value*, locked value name of contract.
+- `Array of Object` - *clause_info*, clauses of contract.
+- `String` - *opcodes*, opcodes of contract.
+- `String` - *error*, returned error information for compiling contract.
+
+##### Example
+
+```js
+// Request
+{
+  "contract": "contract LockWithPublicKey(publicKey: PublicKey) locks locked { clause unlockWithSig(sig: Signature) { verify checkTxSig(publicKey, sig) unlock locked }}",
+  "args": [
+    {
+      "string": "e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78"
+    }
+  ]
+}
+
+// Result
+{
+  "name": "LockWithPublicKey",
+  "source": "contract LockWithPublicKey(publicKey: PublicKey) locks locked { clause unlockWithSig(sig: Signature) { verify checkTxSig(publicKey, sig) unlock locked }}",
+  "program": "20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e787403ae7cac00c0",
+  "params": [
+    {
+      "name": "publicKey",
+      "type": "PublicKey"
+    }
+  ],
+  "value": "locked",
+  "clause_info": [
+    {
+      "name": "unlockWithSig",
+      "args": [
+        {
+          "name": "sig",
+          "type": "Signature"
+        }
+      ],
+      "value_info": [
+        {
+          "name": "locked"
+        }
+      ],
+      "block_heights": [],
+      "hash_calls": null
+    }
+  ],
+  "opcodes": "0xe9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78 DEPTH 0xae7cac FALSE CHECKPREDICATE",
+  "error": ""
+}
+```
+
+----
+
+#### `list-peers`
+
+Returns the list of connected peers.
+
+##### Parameters
+
+none
+
+##### Returns
+
+- `Array of Object`, connected peers.
+  - `Object`:
+    - `String` - *id*, peer id.
+    - `String` - *remote_addr*, the address(IP and port) of connected peer.
+    - `Integer` - *height*, the current height of connected peer.
+    - `Integer` - *delay*, the delay time of connected peer.
+
+##### Example
+
+```js
+// Request
+curl -X POST list-peers -d '{}'
+
+// Result
+[
+  {
+    "id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
+    "remote_addr": "139.198.177.164:46657",
+    "height": 65941,
+    "delay": 0
+  },
+  {
+    "id": "58DBB4EEBDF9A58C20893538BBE93BDE5073732D6A351D70B0B3B1CC1FE2DFFB",
+    "remote_addr": "47.96.124.112:46659",
+    "height": 65941,
+    "delay": 0
+  }
+]
+```
+
+----
+
+#### `disconnect-peer`
+
+Disconnect to specified peer.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *peerId*, peer id.
+
+##### Returns
+
+none if disconnect peer successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST disconnect-peer -d '{"peerId":"29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594"}'
+
+// Result
+```
+
+----
+
+#### `connect-peer`
+
+Connect to specified peer.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *ip*, peer IP address.
+- `Integer` - *port*, peer port.
+
+##### Returns
+
+`Object`:
+
+- `String` - *id*, peer id.
+- `String` - *remote_addr*, the address(IP and port) of connected peer.
+- `Integer` - *height*, the current height of connected peer.
+- `Integer` - *delay*, the delay time of connected peer.
+
+##### Example
+
+```js
+// Request
+curl -X POST connect-peer -d '{"ip":"139.198.177.164", "port":46657}'
+
+// Result
+{
+  "id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
+  "remote_addr": "139.198.177.164:46657",
+  "height": 65941,
+  "delay": 0
+}
+```
+
+----
+
 #### `get-work`
 
 Get the proof of work.
@@ -2765,7 +3085,7 @@ none
 `Object`:
 
 - `Object` - *block_header*, raw block header.
-- `Object` - *seed*, seed.
+- `String` - *seed*, seed.
 
 ```go
 type GetWorkResp struct {
@@ -2814,6 +3134,91 @@ true if success
 ```js
 // Request
 curl -X POST submit-work -d '{"block_header": "0101870103f2c7495164c8f3af43697e81faa21dcb2d60aa5e10ce4f233491e62420742fbeadfcd50540bef2670a5fade2e58ad4955e2375a04ad1e4cb9c104faddab43f4a79e35be253c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc00ffffff838080808020"}'
+
+// Result
+true / error
+```
+
+----
+
+#### `get-work-json`
+
+Get the proof of work by json.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `Object` - *block_header*, Object of block header.
+  - `Integer` - *version*, version of block.
+  - `Integer` - *height*, height of block.
+  - `String` - *previous_block_hash*, previous block hash.
+  - `Integer` - *timestamp*, timestamp of block.
+  - `Integer` - *nonce*, nonce value.
+  - `Integer` - *bits*, bits of difficulty.
+  - `Object` - *block_commitment*, Object of block commitment.
+    - `String` - *transaction_merkle_root*, merkle root of transaction.
+    - `String` - *transaction_status_hash*, merkle root of transaction status.
+- `String` - *seed*, seed.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-work-json -d '{}'
+
+// Result
+{
+  "block_header": {
+    "version": 1,
+    "height": 62960,
+    "previous_block_hash": "dabdb926f8635791ac43f5d5fc62a4597e10e140f00aced3af621a77ead4e9fd",
+    "timestamp": 1533006396,
+    "nonce": 0,
+    "bits": 2017612633069711400,
+    "block_commitment": {
+      "transaction_merkle_root": "a13fc86af3852ab73e30c3ae30e8cedbe990560a3c0f20dc37c4c14562b94802",
+      "transaction_status_hash": "c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc"
+    }
+  },
+  "seed": "2e2010e11289d6b273b7b1ea947f98cc5ad60d206df184b1501f8ac903fa01a9"
+}
+```
+
+----
+
+#### `submit-work-json`
+
+Submit the proof of work by json.
+
+##### Parameters
+
+`Object`:
+
+- `Object` - *block_header*, Object of block header.
+  - `Integer` - *version*, version of block.
+  - `Integer` - *height*, height of block.
+  - `String` - *previous_block_hash*, previous block hash.
+  - `Integer` - *timestamp*, timestamp of block.
+  - `Integer` - *nonce*, nonce value.
+  - `Integer` - *bits*, bits of difficulty.
+  - `Object` - *block_commitment*, Object of block commitment.
+    - `String` - *transaction_merkle_root*, merkle root of transaction.
+    - `String` - *transaction_status_hash*, merkle root of transaction status.
+
+##### Returns
+
+true if success
+
+##### Example
+
+```js
+// Request
+curl -X POST submit-work-json -d '{"block_header":{"version":1,"height":62960,"previous_block_hash":"dabdb926f8635791ac43f5d5fc62a4597e10e140f00aced3af621a77ead4e9fd","timestamp":1533006396,"nonce":0,"bits":2017612633069711400,"block_commitment":{"transaction_merkle_root":"a13fc86af3852ab73e30c3ae30e8cedbe990560a3c0f20dc37c4c14562b94802","transaction_status_hash":"c9c377e5192668bc0a367e4a4764f11e7c725ecced1d7b6a492974fab1b6d5bc"}}}'
 
 // Result
 true / error
