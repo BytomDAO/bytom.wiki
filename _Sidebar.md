@@ -24,6 +24,8 @@
 
 [[Smart-Contract-Overview]]
 
+[[Equity-Language]]
+
 [[Smart-Contract-Build]]
 
 [[Smart-Contract-Template]]
