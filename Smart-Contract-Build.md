@@ -5,7 +5,7 @@
 
   The contract parameters mainly involve two aspects, one is to compile the parameters in the contract, and the other is to unlock the parameters in the contract clause. The types of contracts have been described briefly. There are only three types of parameter in the API interface for compiling contracts:
 
-  - `boolean` - Boolean contract parameter, including: 是`Boolean`.
+  - `boolean` - Boolean contract parameter, including: `Boolean`.
   - `integer` - the contract parameter of the integer type, including:`Integer`、`Amount`.
   - `string` - The contract parameter of the string type, including:`String`、`Asset`、`Hash`、`Program`、`PublicKey`.
 
