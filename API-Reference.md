@@ -378,12 +378,14 @@ curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id"
 
 #### `list-addresses`
 
-Returns the list of all available addresses by account.
+Returns the sub list of all available addresses by account.
 
 ##### Parameters
 
-- `String` - *account_alias*, alias of account.
-- `String` - *account_id*, id of account.
+- `String`  - *account_alias*, alias of account.
+- `String`  - *account_id*, id of account.
+- `Integer` - *from*, the start position of first address
+- `Integer` - *count*, the number of returned 
 
 ##### Returns
 
@@ -396,11 +398,11 @@ Returns the list of all available addresses by account.
 
 ##### Example
 
-list all the addresses by account_id or account_alias:
+list three addresses from first position by account_id or account_alias:
 
 ```js
 // Request
-curl -X POST list-addresses -d '{"account_alias": "alice", "account_id": "086KQD75G0A02"}'
+curl -X POST list-addresses -d '{"account_alias": "alice", "account_id": "086KQD75G0A02", "from": 0, "count": 3}'
 
 // Result
 [
@@ -776,7 +778,7 @@ curl -X POST list-balances -d {}
 
 #### `list-unspent-outputs`
 
-Returns the list of all available unspent outputs for all accounts in your wallet.
+Returns the sub list of all available unspent outputs for all accounts in your wallet.
 
 ##### Parameters
 
@@ -784,7 +786,11 @@ Returns the list of all available unspent outputs for all accounts in your walle
 
 optional:
 
-- `String` - *id*, id of unspent output.
+- `String`  - *id*, id of unspent output.
+- `Boolean` - *unconfirmed*, is include unconfirmed utxo
+- `Boolean` - *smart_contract*, is contract utxo
+- `Integer` - *from*, the start position of first utxo
+- `Integer` - *count*, the number of returned 
 
 ##### Returns
 
@@ -1216,7 +1222,7 @@ curl -X POST get-transaction -d '{"tx_id": "15b8d66e227feff47b3de0f278934ea16d6c
 
 #### `list-transactions`
 
-Returns the list of all the account related transactions.
+Returns the sub list of all the account related transactions.
 
 ##### Parameters
 
@@ -1228,6 +1234,8 @@ optional:
 - `String` - *account_id*, id of account.
 - `Boolean` - *detail* , flag of detail transactions, default false (only return transaction summary) 
 - `Boolean` - *unconfirmed*, flag of unconfirmed transactions(query result include all confirmed and unconfirmed transactions), default false.
+- `Integer` - *from*, the start position of first transaction
+- `Integer` - *count*, the number of returned
 
 ##### Returns
 
