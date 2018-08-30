@@ -3026,7 +3026,7 @@ Disconnect to specified peer.
 
 `Object`:
 
-- `String` - *peerId*, peer id.
+- `String` - *peer_id*, peer id.
 
 ##### Returns
 
