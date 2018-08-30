@@ -1974,7 +1974,8 @@ Set the current mining address, no matter whethere the address is a local one. I
 
 ```js
 // Request
-curl -X POST set-mining-address
+curl -X POST set-mining-address -d '{"mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"}'
+
 
 // Result
 {
