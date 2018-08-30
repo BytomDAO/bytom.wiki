@@ -22,6 +22,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`delete-key`](#delete-key)
+* [`check-key-password`](#check-key-password)
 * [`reset-key-password`](#reset-key-password)
 * [`create-account`](#create-account)
 * [`list-accounts`](#list-accounts)
@@ -184,6 +185,37 @@ curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51
 
 ----
 
+#### `check-key-password`
+
+Check key password.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *xpub*, pubkey of the key.
+- `String` - *password*, password of the key.
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *check_result*, result of check key password, true is check successfully, otherwise is false.
+
+##### Example
+
+```js
+// Request
+curl -X POST check-key-password -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "password": "123456"}'
+
+// Result
+{
+  "check_result": true
+}
+```
+
+----
+
 #### `reset-key-password`
 
 Reset key password.
@@ -268,7 +300,10 @@ Returns the list of all available accounts.
 
 ##### Parameters
 
-none
+Optional:
+
+- `String` - *id*, account id.
+- `String` - *alias*, name of account.
 
 ##### Returns
 
@@ -286,7 +321,7 @@ list all the available accounts:
 
 ```js
 // Request
-curl -X POST list-accounts -d {}
+curl -X POST list-accounts -d '{"alias":"alice"}'
 
 // Result
 [
@@ -294,15 +329,6 @@ curl -X POST list-accounts -d {}
     "alias": "alice",
     "id": "086KQD75G0A02",
     "key_index": 1,
-    "quorum": 1,
-    "xpubs": [
-      "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
-    ]
-  },
-  {
-    "alias": "bob",
-    "id": "086KQO67G0A04",
-    "key_index": 2,
     "quorum": 1,
     "xpubs": [
       "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
@@ -585,7 +611,7 @@ create asset by issuance_program:
 
 ```js
 // Request
-curl -X POST create-asset -d '{"alias":"TESTASSET","issuance_program":"20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78160014c5a5b563c4623018557fb299259542b8739f6bc20163201e074b22ed7ae8470c7ba5d8a7bc95e83431a753a17465e8673af68a82500c22741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0","definition":{"name":"TESTASSET","symobol":"TESTASSET","decimals":8,"description":{}}}'
+curl -X POST create-asset -d '{"alias": "TESTASSET","issuance_program": "20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78160014c5a5b563c4623018557fb299259542b8739f6bc20163201e074b22ed7ae8470c7ba5d8a7bc95e83431a753a17465e8673af68a82500c22741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0", "definition":{"name":"TESTASSET","symobol":"TESTASSET","decimals":8,"description":{}}}'
 
 // Result
 {
