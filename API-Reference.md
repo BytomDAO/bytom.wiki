@@ -3039,7 +3039,7 @@ none
 
 - `Array of Object`, connected peers.
   - `Object`:
-    - `String` - *id*, peer id.
+    - `String` - *peer_id*, peer id.
     - `String` - *remote_addr*, the address(IP and port) of connected peer.
     - `Integer` - *height*, the current height of connected peer.
     - `Integer` - *delay*, the delay time of connected peer.
@@ -3109,7 +3109,7 @@ Connect to specified peer.
 
 `Object`:
 
-- `String` - *id*, peer id.
+- `String` - *peer_id*, peer id.
 - `String` - *remote_addr*, the address(IP and port) of connected peer.
 - `Integer` - *height*, the current height of connected peer.
 - `Integer` - *delay*, the delay time of connected peer.
