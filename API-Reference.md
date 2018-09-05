@@ -1998,7 +1998,7 @@ none
 
 `Object`:
 
-- `String` - *arbitrary*, the abitrary data append to coinbase, in hexdecimal format.
+- `String` - *arbitrary*, the abitrary data append to coinbase, in hexdecimal format. (The full coinbase data for a block will be `0x00`&block_height&abitrary.)
 
 ##### Example
 
@@ -2028,7 +2028,7 @@ Set coinbase arbitrary.
 
 `Object`:
 
-- `String` - *arbitrary*, the abitrary data being appended to coinbase, in hexdecimal format.
+- `String` - *arbitrary*, the abitrary data being appended to coinbase, in hexdecimal format. (The full coinbase data for a block will be `0x00`&block_height&abitrary.)
 
 ##### Example
 
