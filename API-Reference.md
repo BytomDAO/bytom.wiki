@@ -6,7 +6,7 @@ Client | URL
 :----: | :----:
 Go     | http://localhost:9888
 
-A complete request example via `curl`:
+A complete haorequest example via `curl`:
 
 ### Go
 
@@ -2910,9 +2910,9 @@ none
 - `Object` - *version_info*, bytomd version information:
     * `String` - *version*, current version of the running `bytomd`.
     * `uint16` - *update*, whether there exists an update. 
-        + `0`: no update; 
-        + `1`: small update; 
-        + `2`: significant update.
+        + 0: no update; 
+        + 1: small update; 
+        + 2: significant update.
     * `String` - *new_version*, the newest version of `bytomd` if there is one.
 
 ##### Example
