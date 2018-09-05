@@ -2810,7 +2810,7 @@ curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b2
 
 #### `get-difficulty`
 
-Returns the block difficulty by block height or block hash, it returns the current block difficulty when request is empty.
+Returns the block difficulty by block height or block hash.
 
 ##### Parameters
 
@@ -2832,7 +2832,7 @@ optional:
 
 ##### Example
 
-Get difficulty for current block or specified block hash / height.
+Get difficulty for specified block hash / height.
 
 ```js
 // Request
@@ -2872,7 +2872,7 @@ optional:
 
 ##### Example
 
-Get hash rate for current block or specified block hash / height.
+Get hash rate for specified block hash / height.
 
 ```js
 // Request
@@ -2907,7 +2907,13 @@ none
 - `Integer` - *current_block*, current block height in the node's blockchain.
 - `Integer` - *highest_block*, current highest block of the connected peers.
 - `String` - *network_id*, network id.
-- `String` - *version*, bytom version.
+- `Object` - *version_info*, bytomd version information:
+    * `String` - *version*, current version of the running `bytomd`.
+    * `uint16` - *update*, whether there exists an update. 
+        + `0`: no update; 
+        + `1`: small update; 
+        + `2`: significant update.
+    * `String` - *new_version*, the newest version of `bytomd` if there is one.
 
 ##### Example
 
