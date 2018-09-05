@@ -6,7 +6,7 @@ Client | URL
 :----: | :----:
 Go     | http://localhost:9888
 
-A complete haorequest example via `curl`:
+A complete request example via `curl`:
 
 ### Go
 
