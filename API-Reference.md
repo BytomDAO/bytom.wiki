@@ -22,6 +22,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
 * [`delete-key`](#delete-key)
+* [`check-key-password`](#check-key-password)
 * [`reset-key-password`](#reset-key-password)
 * [`create-account`](#create-account)
 * [`list-accounts`](#list-accounts)
@@ -45,6 +46,10 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-transactions`](#list-transactions)
 * [`build-transaction`](#build-transaction)
 * [`sign-transaction`](#sign-transaction)
+* [`get-mining-address`](#get-mining-address)
+* [`set-mining-address`](#set-mining-address)
+* [`get-coinbase-arbitrary`](#get-coinbase-arbitrary)
+* [`set-coinbase-arbitrary`](#set-coinbase-arbitrary)
 
 ### available Whether or not the wallet is open
 
@@ -184,6 +189,37 @@ curl -X POST delete-key -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51
 
 ----
 
+#### `check-key-password`
+
+Check key password.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *xpub*, pubkey of the key.
+- `String` - *password*, password of the key.
+
+##### Returns
+
+`Object`:
+
+- `Boolean` - *check_result*, result of check key password, true is check successfully, otherwise is false.
+
+##### Example
+
+```js
+// Request
+curl -X POST check-key-password -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "password": "123456"}'
+
+// Result
+{
+  "check_result": true
+}
+```
+
+----
+
 #### `reset-key-password`
 
 Reset key password.
@@ -268,7 +304,10 @@ Returns the list of all available accounts.
 
 ##### Parameters
 
-none
+Optional:
+
+- `String` - *id*, account id.
+- `String` - *alias*, name of account.
 
 ##### Returns
 
@@ -286,7 +325,7 @@ list all the available accounts:
 
 ```js
 // Request
-curl -X POST list-accounts -d {}
+curl -X POST list-accounts -d '{"alias":"alice"}'
 
 // Result
 [
@@ -294,15 +333,6 @@ curl -X POST list-accounts -d {}
     "alias": "alice",
     "id": "086KQD75G0A02",
     "key_index": 1,
-    "quorum": 1,
-    "xpubs": [
-      "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
-    ]
-  },
-  {
-    "alias": "bob",
-    "id": "086KQO67G0A04",
-    "key_index": 2,
     "quorum": 1,
     "xpubs": [
       "180aab8bf247932a7cf68da5cc9a873266279155097612f1e5fdda4add88d5e91e2e7ce5b736f3ac933824cdee9effcf1531b90dfcb388e5cc306d14e9a2c85e"
@@ -378,12 +408,14 @@ curl -X POST create-account-receiver -d '{"account_alias": "alice", "account_id"
 
 #### `list-addresses`
 
-Returns the list of all available addresses by account.
+Returns the sub list of all available addresses by account.
 
 ##### Parameters
 
-- `String` - *account_alias*, alias of account.
-- `String` - *account_id*, id of account.
+- `String`  - *account_alias*, alias of account.
+- `String`  - *account_id*, id of account.
+- `Integer` - *from*, the start position of first address
+- `Integer` - *count*, the number of returned 
 
 ##### Returns
 
@@ -396,11 +428,11 @@ Returns the list of all available addresses by account.
 
 ##### Example
 
-list all the addresses by account_id or account_alias:
+list three addresses from first position by account_id or account_alias:
 
 ```js
 // Request
-curl -X POST list-addresses -d '{"account_alias": "alice", "account_id": "086KQD75G0A02"}'
+curl -X POST list-addresses -d '{"account_alias": "alice", "account_id": "086KQD75G0A02", "from": 0, "count": 3}'
 
 // Result
 [
@@ -529,14 +561,17 @@ Create asset definition, it prepares for the issuance of asset.
 
 `Object`:
 
-- `Array of String` - *root_xpubs*, pubkey array.
 - `String` - *alias*, name of the asset.
+- `Object` - *definition*, definition of asset.
+
+Optional:(please pick one form the following two ways)
+
+- `Array of String` - *root_xpubs*, xpub array.
 - `Integer` - *quorum*, the default value is `1`, threshold of keys that must sign a transaction to spend asset units controlled by the account.
 
-Optional:
+or
 
-- `Object` - *definition*, definition of asset.
-- `String` - *access_token*, if optional when creating asset locally. However, if you want to create asset remotely, it's indispensable.
+- `String` - *issuance_program*, user-defined contract program.
 
 ##### Returns
 
@@ -551,7 +586,7 @@ Optional:
 
 ##### Example
 
-create asset.
+create asset by xpubs:
 
 ```js
 // Request
@@ -573,6 +608,28 @@ curl -X POST create-asset -d '{"alias": "GOLD", "root_xpubs": ["f6a16704f745a168
   ],
   "quorum": 1,
   "definition": {}
+}
+```
+
+create asset by issuance_program:
+
+```js
+// Request
+curl -X POST create-asset -d '{"alias": "TESTASSET","issuance_program": "20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78160014c5a5b563c4623018557fb299259542b8739f6bc20163201e074b22ed7ae8470c7ba5d8a7bc95e83431a753a17465e8673af68a82500c22741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0", "definition":{"name":"TESTASSET","symobol":"TESTASSET","decimals":8,"description":{}}}'
+
+// Result
+{
+  "id": "59621aa82c047bd21f73711d4a7905b7a9fbb49bc1a3fdc309b13807cc8b9094",
+  "alias": "TESTASSET",
+  "issuance_program": "20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78160014c5a5b563c4623018557fb299259542b8739f6bc20163201e074b22ed7ae8470c7ba5d8a7bc95e83431a753a17465e8673af68a82500c22741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0",
+  "keys": null,
+  "quorum": 0,
+  "definition": {
+    "decimals": 8,
+    "description": {},
+    "name": "TESTASSET",
+    "symobol": "TESTASSET"
+  }
 }
 ```
 
@@ -776,7 +833,7 @@ curl -X POST list-balances -d {}
 
 #### `list-unspent-outputs`
 
-Returns the list of all available unspent outputs for all accounts in your wallet.
+Returns the sub list of all available unspent outputs for all accounts in your wallet.
 
 ##### Parameters
 
@@ -784,7 +841,11 @@ Returns the list of all available unspent outputs for all accounts in your walle
 
 optional:
 
-- `String` - *id*, id of unspent output.
+- `String`  - *id*, id of unspent output.
+- `Boolean` - *unconfirmed*, is include unconfirmed utxo
+- `Boolean` - *smart_contract*, is contract utxo
+- `Integer` - *from*, the start position of first utxo
+- `Integer` - *count*, the number of returned 
 
 ##### Returns
 
@@ -1216,7 +1277,7 @@ curl -X POST get-transaction -d '{"tx_id": "15b8d66e227feff47b3de0f278934ea16d6c
 
 #### `list-transactions`
 
-Returns the list of all the account related transactions.
+Returns the sub list of all the account related transactions.
 
 ##### Parameters
 
@@ -1228,6 +1289,8 @@ optional:
 - `String` - *account_id*, id of account.
 - `Boolean` - *detail* , flag of detail transactions, default false (only return transaction summary) 
 - `Boolean` - *unconfirmed*, flag of unconfirmed transactions(query result include all confirmed and unconfirmed transactions), default false.
+- `Integer` - *from*, the start position of first transaction
+- `Integer` - *count*, the number of returned
 
 ##### Returns
 
@@ -1860,6 +1923,125 @@ curl -X POST sign-transaction -d '{"password":"123456","transaction":{"allow_add
   }
 }
 ```
+
+----
+
+#### `get-mining-address`
+
+Query the current mining address.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `String` - *mining_address*, the current mining address being used.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-mining-address
+
+// Result
+{
+    "mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"
+}
+```
+
+----
+
+#### `set-mining-address`
+
+Set the current mining address, no matter whethere the address is a local one. It returns an error message if the address format is incorrect.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *mining_address*, mining address to set.
+
+##### Returns
+
+`Object`:
+
+- `String` - *mining_address*, the new mining address.
+
+##### Example
+
+```js
+// Request
+curl -X POST set-mining-address -d '{"mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"}'
+
+
+// Result
+{
+    "mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"
+}
+```
+
+
+----
+
+#### `get-coinbase-arbitrary`
+
+Get coinbase arbitrary.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `String` - *arbitrary*, the abitrary data append to coinbase, in hexdecimal format. (The full coinbase data for a block will be `0x00`&block_height&abitrary.)
+
+##### Example
+
+```js
+// Request
+curl -X POST get-coinbase-arbitrary
+
+// Result
+{
+    "arbitrary":"ff"
+}
+```
+
+----
+
+#### `set-coinbase-arbitrary`
+
+Set coinbase arbitrary.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *arbitrary*, the abitrary data to be appended to coinbase, in hexdecimal format.
+
+##### Returns
+
+`Object`:
+
+- `String` - *arbitrary*, the abitrary data being appended to coinbase, in hexdecimal format. (The full coinbase data for a block will be `0x00`&block_height&abitrary.)
+
+##### Example
+
+```js
+// Request
+curl -X POST set-coinbase-arbitrary -d '{"arbitrary":"ff"}'
+
+// Result
+{
+    "arbitrary":"ff"
+}
+```
+
 
 ----
 
@@ -2628,7 +2810,7 @@ curl -X POST get-block-header -d '{"block_height": 43, "block_hash": "886a8e85b2
 
 #### `get-difficulty`
 
-Returns the block difficulty by block height or block hash, it returns the current block difficulty when request is empty.
+Returns the block difficulty by block height or block hash.
 
 ##### Parameters
 
@@ -2650,7 +2832,7 @@ optional:
 
 ##### Example
 
-Get difficulty for current block or specified block hash / height.
+Get difficulty for specified block hash / height.
 
 ```js
 // Request
@@ -2690,7 +2872,7 @@ optional:
 
 ##### Example
 
-Get hash rate for current block or specified block hash / height.
+Get hash rate for specified block hash / height.
 
 ```js
 // Request
@@ -2725,7 +2907,13 @@ none
 - `Integer` - *current_block*, current block height in the node's blockchain.
 - `Integer` - *highest_block*, current highest block of the connected peers.
 - `String` - *network_id*, network id.
-- `String` - *version*, bytom version.
+- `Object` - *version_info*, bytomd version information:
+    * `String` - *version*, current version of the running `bytomd`.
+    * `uint16` - *update*, whether there exists an update. 
+        + 0: no update; 
+        + 1: small update; 
+        + 2: significant update.
+    * `String` - *new_version*, the newest version of `bytomd` if there is one.
 
 ##### Example
 
@@ -2980,7 +3168,7 @@ none
 
 - `Array of Object`, connected peers.
   - `Object`:
-    - `String` - *id*, peer id.
+    - `String` - *peer_id*, peer id.
     - `String` - *remote_addr*, the address(IP and port) of connected peer.
     - `Integer` - *height*, the current height of connected peer.
     - `Integer` - *delay*, the delay time of connected peer.
@@ -2994,13 +3182,13 @@ curl -X POST list-peers -d '{}'
 // Result
 [
   {
-    "id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
+    "peer_id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
     "remote_addr": "139.198.177.164:46657",
     "height": 65941,
     "delay": 0
   },
   {
-    "id": "58DBB4EEBDF9A58C20893538BBE93BDE5073732D6A351D70B0B3B1CC1FE2DFFB",
+    "peer_id": "58DBB4EEBDF9A58C20893538BBE93BDE5073732D6A351D70B0B3B1CC1FE2DFFB",
     "remote_addr": "47.96.124.112:46659",
     "height": 65941,
     "delay": 0
@@ -3018,7 +3206,7 @@ Disconnect to specified peer.
 
 `Object`:
 
-- `String` - *peerId*, peer id.
+- `String` - *peer_id*, peer id.
 
 ##### Returns
 
@@ -3028,7 +3216,7 @@ none if disconnect peer successfully.
 
 ```js
 // Request
-curl -X POST disconnect-peer -d '{"peerId":"29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594"}'
+curl -X POST disconnect-peer -d '{"peer_id":"29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594"}'
 
 // Result
 ```
@@ -3050,7 +3238,7 @@ Connect to specified peer.
 
 `Object`:
 
-- `String` - *id*, peer id.
+- `String` - *peer_id*, peer id.
 - `String` - *remote_addr*, the address(IP and port) of connected peer.
 - `Integer` - *height*, the current height of connected peer.
 - `Integer` - *delay*, the delay time of connected peer.
@@ -3063,7 +3251,7 @@ curl -X POST connect-peer -d '{"ip":"139.198.177.164", "port":46657}'
 
 // Result
 {
-  "id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
+  "peer_id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
   "remote_addr": "139.198.177.164:46657",
   "height": 65941,
   "delay": 0
