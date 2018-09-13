@@ -1,4 +1,4 @@
-The API provides you with a convenient, powerful and simple way to read data from the bytom network and build your own services with it.The API allows to use the real-time analytical data about bytom blockchain transactions, addresses and assets. Below is the list of APIs, accessible to you after the login. If you have specific needs, please let us know, we are ready to help you.
+The API provides you with a convenient, powerful and simple way to read data from the bytom network and build your own services with it. The API allows to use the real-time analytical data about bytom blockchain transactions, addresses and assets. Below is the list of APIs, 1 request per second. Please do not exceed the limits or you'll be banned. If you have specific needs, please let us know, we are ready to help you.
 
 ## API Host
 
