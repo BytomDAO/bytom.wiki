@@ -1,5 +1,3 @@
-#  Block Explorer
-
 The API provides you with a convenient, powerful and simple way to read data from the bytom network and build your own services with it.The API allows to use the real-time analytical data about bytom blockchain transactions, addresses and assets. Below is the list of APIs, accessible to you after the login. If you have specific needs, please let us know, we are ready to help you.
 
 ## API Host
@@ -8,15 +6,16 @@ Default api host:
 
 Client | URL
 :----: | :----:
-curl     | http://52.83.246.8:8081
+curl     | https://blockmeta.com/api/v2
 
 A complete request example via `curl`:
 
-```shell
+```bash
 // curl -X GET url/method
-curl -X GET http://52.83.246.8:8081/blocks
+curl -X GET https://blockmeta.com/api/v2/blocks
 ```
 ## API Methods
+
 * [`address`](#address)
 * [`asset`](#asset)
 * [`assets`](#assets)
@@ -52,13 +51,11 @@ optional:
 - `Integer` - *page*, page number of address transactions
 - `Integer` - *limit*, transaction number per page
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/address/bm1qsk6dj6pym7yng0ev7wne7tm3d54ea2sjz5tyxk?limit=1&page=1
+curl -X GET https://blockmeta.com/api/v2/address/bm1qsk6dj6pym7yng0ev7wne7tm3d54ea2sjz5tyxk?limit=1&page=1
 
 // Response
 {
@@ -129,13 +126,11 @@ optional:
 - `Integer` - *page*, page number of asset transactions
 - `Integer` - *limit*, transaction number per page
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/asset/04356941e62729a4099a45c5e9c1945545d4023da08bf270ab726d4162165141?page=1&limit=1
+curl -X GET https://blockmeta.com/api/v2/asset/04356941e62729a4099a45c5e9c1945545d4023da08bf270ab726d4162165141?page=1&limit=1
 
 // Response
 {
@@ -239,13 +234,11 @@ optional:
 - `Integer` - *page*, page number of assets
 - `Integer` - *limit*, asset number per page
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/assets?page=3&limit=10
+curl -X GET https://blockmeta.com/api/v2/assets?page=3&limit=10
 
 // Response
 {
@@ -305,14 +298,12 @@ Get block by block height or block hash
 - `Integer` - *height*, block height
 - `String` - *hash*, block hash
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/block/58680
-curl -X GET http://52.83.246.8:8081/block/844e8d97fa66980f603f5a8f626dc610d3891058e056e0aa13797196fe704754
+curl -X GET https://blockmeta.com/api/v2/block/58680
+curl -X GET https://blockmeta.com/api/v2/block/844e8d97fa66980f603f5a8f626dc610d3891058e056e0aa13797196fe704754
 
 // Response
 {
@@ -382,13 +373,11 @@ optional:
 - `Integer` - *page*, page number of blocks
 - `Integer` - *limit*, block number per page
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/blocks?page=1&limit=10
+curl -X GET https://blockmeta.com/api/v2/blocks?page=1&limit=10
 
 // Response
 {
@@ -578,13 +567,11 @@ optional:
 - `Integer` - *from*, start timestamp of statistic
 - `Integer` - *to*, end timestamp of statistic
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/stat/daily
+curl -X GET https://blockmeta.com/api/v2/stat/daily
 
 // Response
 [
@@ -618,13 +605,11 @@ optional:
 - `Integer` - *from*, start timestamp of statistic
 - `Integer` - *to*, end timestamp of statistic
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/stat/difficulty?from=1530874300&to=15312384200
+curl -X GET https://blockmeta.com/api/v2/stat/difficulty?from=1530874300&to=15312384200
 
 // Response
 [
@@ -687,13 +672,11 @@ optional:
 - `Integer` - *from*, start timestamp of statistic
 - `Integer` - *to*, end timestamp of statistic
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/stat/difficulty?from=1530874300&to=15312384200
+curl -X GET https://blockmeta.com/api/v2/stat/difficulty?from=1530874300&to=15312384200
 
 // Response
 [
@@ -792,13 +775,11 @@ optional:
 - `Integer` - *from*, start timestamp of statistic
 - `Integer` - *to*, end timestamp of statistic
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-curl -X GET http://52.83.246.8:8081/stat/miner?from=1533052800&to=1533139200
+curl -X GET https://blockmeta.com/api/v2/stat/miner?from=1533052800&to=1533139200
 
 // Response
 [
@@ -876,13 +857,11 @@ optional:
 - `Integer` - *page*, page number of rankings
 - `Integer` - *limit*, address number per page
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-http://52.83.246.8:8081/rank/04356941e62729a4099a45c5e9c1945545d4023da08bf270ab726d4162165141?page=1&limit=10
+https://blockmeta.com/api/v2/rank/04356941e62729a4099a45c5e9c1945545d4023da08bf270ab726d4162165141?page=1&limit=10
 
 // Response
 {
@@ -992,13 +971,11 @@ optional:
 - `Integer` - *from*, start timestamp of statistic
 - `Integer` - *to*, end timestamp of statistic
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-http://52.83.246.8:8081/stat/total
+https://blockmeta.com/api/v2/stat/total
 
 // Response
 {
@@ -1026,13 +1003,11 @@ Get transaction by transaction_id
 
 - `String` - *transaction_id*, transaction id
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-http://52.83.246.8:8081/transaction/88def07e14825e78d552245846fd2b88eb109049b7b0185a6ab893f2eae1eead
+https://blockmeta.com/api/v2/transaction/88def07e14825e78d552245846fd2b88eb109049b7b0185a6ab893f2eae1eead
 
 // Response
 {
@@ -1085,13 +1060,11 @@ optional:
 - `Integer` - *from*, start timestamp of statistic
 - `Integer` - *to*, end timestamp of statistic
 
-##### Returns
-
 ##### Example
 
-```js
+```bash
 // Request
-http://52.83.246.8:8081/stat/utxo
+https://blockmeta.com/api/v2/stat/utxo
 
 // Response
 [
