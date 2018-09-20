@@ -30,6 +30,10 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
 * [`validate-address`](#validate-address)
+* [`get-mining-address`](#get-mining-address)
+* [`set-mining-address`](#set-mining-address)
+* [`get-coinbase-arbitrary`](#get-coinbase-arbitrary)
+* [`set-coinbase-arbitrary`](#set-coinbase-arbitrary)
 * [`list-pubkeys`](#list-pubkeys)
 * [`create-asset`](#create-asset)
 * [`get-asset`](#get-asset)
@@ -46,10 +50,6 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`list-transactions`](#list-transactions)
 * [`build-transaction`](#build-transaction)
 * [`sign-transaction`](#sign-transaction)
-* [`get-mining-address`](#get-mining-address)
-* [`set-mining-address`](#set-mining-address)
-* [`get-coinbase-arbitrary`](#get-coinbase-arbitrary)
-* [`set-coinbase-arbitrary`](#set-coinbase-arbitrary)
 
 ### available Whether or not the wallet is open
 
@@ -488,6 +488,123 @@ curl -X POST validate-address -d '{"address": "bm1qcn9lf7nxhswratvmg6d78nq7r7yup
 {
    "valid": true,
    "is_local": true,
+}
+```
+
+----
+
+#### `get-mining-address`
+
+Query the current mining address.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `String` - *mining_address*, the current mining address being used.
+
+##### Example
+
+```js
+// Request
+curl -X POST get-mining-address
+
+// Result
+{
+    "mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"
+}
+```
+
+----
+
+#### `set-mining-address`
+
+Set the current mining address, no matter whethere the address is a local one. It returns an error message if the address format is incorrect.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *mining_address*, mining address to set.
+
+##### Returns
+
+`Object`:
+
+- `String` - *mining_address*, the new mining address.
+
+##### Example
+
+```js
+// Request
+curl -X POST set-mining-address -d '{"mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"}'
+
+
+// Result
+{
+    "mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"
+}
+```
+
+----
+
+#### `get-coinbase-arbitrary`
+
+Get coinbase arbitrary.
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object`:
+
+- `String` - *arbitrary*, the abitrary data append to coinbase, in hexdecimal format. (The full coinbase data for a block will be `0x00`&block_height&abitrary.)
+
+##### Example
+
+```js
+// Request
+curl -X POST get-coinbase-arbitrary
+
+// Result
+{
+    "arbitrary":"ff"
+}
+```
+
+----
+
+#### `set-coinbase-arbitrary`
+
+Set coinbase arbitrary.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *arbitrary*, the abitrary data to be appended to coinbase, in hexdecimal format.
+
+##### Returns
+
+`Object`:
+
+- `String` - *arbitrary*, the abitrary data being appended to coinbase, in hexdecimal format. (The full coinbase data for a block will be `0x00`&block_height&abitrary.)
+
+##### Example
+
+```js
+// Request
+curl -X POST set-coinbase-arbitrary -d '{"arbitrary":"ff"}'
+
+// Result
+{
+    "arbitrary":"ff"
 }
 ```
 
@@ -1923,125 +2040,6 @@ curl -X POST sign-transaction -d '{"password":"123456","transaction":{"allow_add
   }
 }
 ```
-
-----
-
-#### `get-mining-address`
-
-Query the current mining address.
-
-##### Parameters
-
-none
-
-##### Returns
-
-`Object`:
-
-- `String` - *mining_address*, the current mining address being used.
-
-##### Example
-
-```js
-// Request
-curl -X POST get-mining-address
-
-// Result
-{
-    "mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"
-}
-```
-
-----
-
-#### `set-mining-address`
-
-Set the current mining address, no matter whethere the address is a local one. It returns an error message if the address format is incorrect.
-
-##### Parameters
-
-`Object`:
-
-- `String` - *mining_address*, mining address to set.
-
-##### Returns
-
-`Object`:
-
-- `String` - *mining_address*, the new mining address.
-
-##### Example
-
-```js
-// Request
-curl -X POST set-mining-address -d '{"mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"}'
-
-
-// Result
-{
-    "mining_address":"bm1qnhr65jq3q9gf8uymza8vp0ew8tfyh642wddxh6"
-}
-```
-
-
-----
-
-#### `get-coinbase-arbitrary`
-
-Get coinbase arbitrary.
-
-##### Parameters
-
-none
-
-##### Returns
-
-`Object`:
-
-- `String` - *arbitrary*, the abitrary data append to coinbase, in hexdecimal format. (The full coinbase data for a block will be `0x00`&block_height&abitrary.)
-
-##### Example
-
-```js
-// Request
-curl -X POST get-coinbase-arbitrary
-
-// Result
-{
-    "arbitrary":"ff"
-}
-```
-
-----
-
-#### `set-coinbase-arbitrary`
-
-Set coinbase arbitrary.
-
-##### Parameters
-
-`Object`:
-
-- `String` - *arbitrary*, the abitrary data to be appended to coinbase, in hexdecimal format.
-
-##### Returns
-
-`Object`:
-
-- `String` - *arbitrary*, the abitrary data being appended to coinbase, in hexdecimal format. (The full coinbase data for a block will be `0x00`&block_height&abitrary.)
-
-##### Example
-
-```js
-// Request
-curl -X POST set-coinbase-arbitrary -d '{"arbitrary":"ff"}'
-
-// Result
-{
-    "arbitrary":"ff"
-}
-```
-
 
 ----
 
