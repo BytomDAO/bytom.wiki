@@ -8,7 +8,7 @@
 
 [[Network]]
 
-[[CLI_Tool]]
+[[CLI-Tool]]
 
 [[Mining]]
 
@@ -49,6 +49,12 @@
 [[Explorer-API]]
 
 ## Design
+
+[[Architecture-Overview]]
+
+[[Key]]
+
+[[Consensus]]
 
 [[Connection]]
 
