@@ -6,7 +6,11 @@
 
 [[Developers'-Guide]]
 
-[[Testnet]]
+[[Netnet]]
+
+[[CLI_Tool]]
+
+[[Mining]]
 
 ## Usage
 
