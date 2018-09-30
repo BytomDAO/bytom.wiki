@@ -1,47 +1,17 @@
-# Installation Instructions
+## Install from release
 
-Follow the appropriate link below to find installation instructions for your platform.
+You can install from [release](https://github.com/Bytom/bytom/releases), it offers some releases for 3 main operating system. 
 
-* [Installation Instructions for Mac OS X](Build-and-install#installation-instructions-for-mac-os-x)
-* [Installation Instructions for Windows](Build-and-install#installation-instructions-for-windows)
-* Installation Instructions for Linux
-  * [ubuntu](Build-and-install#installation-instructions-for-ubuntu)  
+Examples:
 
-* [Usage instructions for Docker](Build-and-install#Usage-instructions-for-Docker)
+- bytom-1.0.3-darwin_386.tgz
+- bytom-1.0.3-darwin_amd64.tgz
+- bytom-1.0.3-linux_386.tgz
+- bytom-1.0.3-linux_amd64.tgz
+- bytom-1.0.3-windows_386.zip
+- bytom-1.0.3-windows_amd64.zip
 
-# Installation Instructions for Mac OS X
-
-## Binaries
-
-Download the tgz, [release](https://github.com/Bytom/bytom/releases)
-
-open terminal
-
-```bash
-> ./bytom-0.4.5-darwin_amd64 init --chain_id testnet  
-> ./bytom-0.4.5-darwin_amd64 node --mining
-```
-You will see the dashboard open,It work!
-
-# Installation Instructions for Windows
-
-## Binaries
-
-Download the zip, [release](https://github.com/Bytom/bytom/releases)
-
-Unzip the file "bytomd-windows.exe"
-
-Open the cmd.exe(if you double click the exe,it will prompt you to open cmd.exe)
-
-```bash
-> bytomd-windows.exe init --chain_id testnet  
-> bytomd-windows.exe node --mining
-```
-You will see the dashboard open,It work!
-
-# Installation Instructions for ubuntu
-
-## Build from source
+## Install from source
 
 ### Requirements
 
@@ -51,20 +21,20 @@ You will see the dashboard open,It work!
 
 Ensure Go with the supported version is installed properly:
 
-```bash
+```
 $ go version
 $ go env GOROOT GOPATH
 ```
 
 #### Get the source code
 
-``` bash
-$ git clone https://github.com/Bytom/bytom $GOPATH/src/github.com/bytom
+```
+$ git clone https://github.com/Bytom/bytom.git $GOPATH/src/github.com/bytom
 ```
 
 #### Build
 
-``` bash
+```
 $ cd $GOPATH/src/github.com/bytom
 $ make bytomd    # build bytomd
 $ make bytomcli  # build bytomcli
@@ -72,4 +42,59 @@ $ make bytomcli  # build bytomcli
 
 When successfully building the project, the `bytom` and `bytomcli` binary should be present in `cmd/bytomd` and `cmd/bytomcli` directory, respectively.
 
-# Usage instructions for Docker
+## Running in Docker
+
+### Build the image
+```bash
+docker build -t bytom .
+```
+
+### Init bytom
+```bash
+docker run -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest bytomd init --chain_id <chainId>
+```
+
+The default Bytom data directory (on the host) is:
+
++ Mac: `~/Library/Bytom`
++ Linux: `~/.bytom` 
++ Windows: `%APPDATA%\Bytom`
+
+### Enter the iterative mode
+```bash
+docker run -it -p 9888:9888 -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest
+```
+
+Then you can use bytomd and bytomcli following [Readme](https://github.com/Bytom/bytom/blob/master/README.md)
+
+Use `exit` to exit Docker's iterative mode
+
+### Daemon mode
+For example,
+```bash
+docker run -d -p 9888:9888 -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest bytomd node --web.closed --auth.disable
+```
+
+__To list the running containners and check their container id, image, corresponding command, created time, status, name and ports being used:__
+```bash
+docker container ls
+```
+or 
+```bash
+docker ps
+```
+
+__To execute a command inside a containner, for example:__
+```bash
+docker exec -it <containerId> bytomcli create-access-token <tokenId>
+```
+
+__To stop a running containner:__
+```bash
+docker stop <containerId>
+```
+
+__To remove a containner:__
+```bash
+docker rm <containerId>
+```

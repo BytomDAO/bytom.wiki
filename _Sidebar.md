@@ -22,8 +22,6 @@
 
 [[Advanced-Transaction]]
 
-[[Running-in-Docker]]
-
 ## Smart contract
 
 [[Smart-Contract-Overview]]
