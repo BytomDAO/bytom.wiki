@@ -732,7 +732,7 @@ create asset by issuance_program:
 
 ```js
 // Request
-curl -X POST create-asset -d '{"alias": "TESTASSET","issuance_program": "20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78160014c5a5b563c4623018557fb299259542b8739f6bc20163201e074b22ed7ae8470c7ba5d8a7bc95e83431a753a17465e8673af68a82500c22741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0", "definition":{"name":"TESTASSET","symobol":"TESTASSET","decimals":8,"description":{}}}'
+curl -X POST create-asset -d '{"alias": "TESTASSET","issuance_program": "20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78160014c5a5b563c4623018557fb299259542b8739f6bc20163201e074b22ed7ae8470c7ba5d8a7bc95e83431a753a17465e8673af68a82500c22741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0", "definition":{"name":"TESTASSET","symbol":"TESTASSET","decimals":8,"description":{}}}'
 
 // Result
 {
@@ -745,7 +745,7 @@ curl -X POST create-asset -d '{"alias": "TESTASSET","issuance_program": "20e9108
     "decimals": 8,
     "description": {},
     "name": "TESTASSET",
-    "symobol": "TESTASSET"
+    "symbol": "TESTASSET"
   }
 }
 ```
@@ -1762,7 +1762,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
           "decimals": 8,
           "description": {},
           "name": "",
-          "symobol": ""
+          "symbol": ""
         },
         "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
         "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
@@ -1800,7 +1800,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
           "decimals": 8,
           "description": {},
           "name": "",
-          "symobol": ""
+          "symbol": ""
         },
         "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
         "control_program": "0014550e46bd0ceae59a866f060e22b8f86b2b49156c",
@@ -1815,7 +1815,7 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
           "decimals": 8,
           "description": {},
           "name": "",
-          "symobol": ""
+          "symbol": ""
         },
         "asset_id": "71deb74415f16a1f7bffb04c61d427bb1f93adfba257ffba2673f102d602e78f",
         "control_program": "20e864761d8181103b6476435a805cba97361df9a05c40fae644c27f69ce045d3c16001464d928e181900d382fa33def66534c7323c778c4015820684d6683d014abb4e019878b50fbbb547bcbf9c4739498d8eeef565d37f9a82f741a547a6413000000007b7b51547ac1631a000000547a547aae7cac00c0",
