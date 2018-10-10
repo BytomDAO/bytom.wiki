@@ -1300,6 +1300,7 @@ Query the account related transaction by transaction ID.
   - `String` - *account_alias*, name of account.
   - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
   - `String` - *input_id*, hash of input action.
+  - `Array of String` - *witness_arguments*, witness arguments.
 - `Array of Object` - *outputs*, object of outputs for the transaction.
   - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
   - `String` - *id*, outputid related to utxo.
@@ -1343,7 +1344,11 @@ curl -X POST get-transaction -d '{"tx_id": "15b8d66e227feff47b3de0f278934ea16d6c
       "control_program": "0014a86c83ee12e6d790fb388345cc2e2b87056a0773",
       "input_id": "02702fe116e052aaf4473b034ed40720bfb3aba77df64625311ca3947d367336",
       "spent_output_id": "002025b727148d04197cc7b9cf7eafd9986041f07641ca82dc0a1d9e227b52f6",
-      "type": "spend"
+      "type": "spend",
+      "witness_arguments": [
+        "944a35f256a49712f95319743671152b12360df859deedbfa9f37f9fe6a81b5ff2dce36d9ee6fc19e8be8b1dd5915719d4341f66f5569aad26283859d3c1bc05",
+        "bedfd27f48007c59555da672b6207ac997add62241894ff181bb9d8cba3b7e25"
+      ]
     }
   ],
   "outputs": [
@@ -1458,6 +1463,7 @@ optional:
       - `String` - *account_alias*, name of account.
       - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
       - `String` - *input_id*, hash of input action.
+      - `Array of String` - *witness_arguments*, witness arguments.
     - `Array of Object` - *outputs*, object of outputs for the transaction.
       - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
       - `String` - *id*, outputid related to utxo.
@@ -1568,7 +1574,11 @@ curl -X POST list-transactions -d '{"id": "7e9f9b999381da936e3cae48b5bac2b9bc28b
         "control_program": "0014a86c83ee12e6d790fb388345cc2e2b87056a0773",
         "input_id": "adcef046c3f61fb6ba0d6a7107122f6e31cd4b49c7a3b05aa3391e5b0529d69a",
         "spent_output_id": "0072a2c1cee30a7c7b7b006ca08a48c2b479bc81c0ec6463fe4865ef37626ab6",
-        "type": "spend"
+        "type": "spend",
+        "witness_arguments": [
+          "944a35f256a49712f95319743671152b12360df859deedbfa9f37f9fe6a81b5ff2dce36d9ee6fc19e8be8b1dd5915719d4341f66f5569aad26283859d3c1bc05",
+          "bedfd27f48007c59555da672b6207ac997add62241894ff181bb9d8cba3b7e25"
+        ]
       }
     ],
     "outputs": [
@@ -1646,7 +1656,11 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
         "input_id": "192ac93bad580cd53626b7f11c17e6eca64f66d1947add13a5620b78f666693e",
         "spent_output_id": "00570443cbac4f68638ff565e8b04db2062800b9e23b7701913ddf6b190dbe65",
-        "type": "spend"
+        "type": "spend",
+        "witness_arguments": [
+          "512a2b60324433de96cd4274bd298b4b109a29c4d9d68582952065dfd0d7c00663cbc49e8e42fdef740a7e1b78622ee31abf2e9b0d5609755f275afd6751590b",
+          "bedfd27f48007c59555da672b6207ac997add62241894ff181bb9d8cba3b7e25"
+        ]
       },
       {
         "account_alias": "default",
@@ -1664,7 +1678,11 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         "control_program": "0014febd37d4323ed201322e900f3e6e241fd6d25b3b",
         "input_id": "83713c02b52eb18f782de67b322c43571d83793e082596b6410e2d3a8a41387d",
         "spent_output_id": "01df9011ca0bed4bb9b95dc84da4c5103fed06ca28c03d92d34ee3d61b945288",
-        "type": "spend"
+        "type": "spend",
+        "witness_arguments": [
+          "512a2b60324433de96cd4274bd298b4b109a29c4d9d68582952065dfd0d7c00663cbc49e8e42fdef740a7e1b78622ee31abf2e9b0d5609755f275afd6751590b",
+          "bedfd27f48007c59555da672b6207ac997add62241894ff181bb9d8cba3b7e25"
+        ]
       }
     ],
     "outputs": [
@@ -1750,7 +1768,11 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
         "input_id": "0705bb7f4aea4ef869f22ab5e4a26e051b066e41290c1b74734a82aee8c03dfc",
         "spent_output_id": "767649aafdfe2c22d46d641a5b74d934e2590330f7280b0fc55b978812a99a58",
-        "type": "spend"
+        "type": "spend",
+        "witness_arguments": [
+          "a4d4f09a04371516d37e1d27f92c9cb41e4b1e7f62762cf23ed3904a9dfd2d794195862fffd00bf7ac373e5891c8d2eb660dc5ff9c040ec4e01f973bbfd31c23",
+          "2ecb3f55bfde18ec95a93c456dd3d44cb55da83148a68cbc059ea04e7b12d3bc"
+        ]
       },
       {
         "account_alias": "alice",
@@ -1768,7 +1790,11 @@ curl -X POST list-transactions -d '{"account_id": "0F1MQVI500A02", "unconfirmed"
         "control_program": "0014e6f5f21fa02f0b6f1876e62c5083553235e43aaf",
         "input_id": "35764d80217d0d2a3c1b000dc2dd47cf0c8bc152c842ce6e3a7783140087d3d6",
         "spent_output_id": "5d7a88851f5696ded279cb9bc380e050024c555258ea7851dfdedc2797b0d820",
-        "type": "spend"
+        "type": "spend",
+        "witness_arguments": [
+          "a4d4f09a04371516d37e1d27f92c9cb41e4b1e7f62762cf23ed3904a9dfd2d794195862fffd00bf7ac373e5891c8d2eb660dc5ff9c040ec4e01f973bbfd31c23",
+          "2ecb3f55bfde18ec95a93c456dd3d44cb55da83148a68cbc059ea04e7b12d3bc"
+        ]
       }
     ],
     "outputs": [
@@ -2459,10 +2485,14 @@ curl -X POST get-unconfirmed-transaction -d '{"tx_id": "382090f24fbfc2f737fa7372
       "control_program": "001400f7e1f338378834161b5bb73da251e6d0566396",
       "input_id": "a0c2fa0719bfe1446681537dcf1f8d0f03add093e29d12481eb807e07778d7b3",
       "spent_output_id": "161b44e547a6cc68d732eb64fa38031da98211a99319e088cfe632223f9ac6d8",
-      "type": "spend"
+      "type": "spend",
+      "witness_arguments": [
+        "cf0e1b217ab92ade8e81fab10f9f307bb5cc1ad947b5629e3f7a760aba722f5044f2ab59ec92fa4264ff5811de4361abb6eabd7e75ffd28a813a98ceff434c01",
+        "6890a19b21c326059eef211cd8414282a79d3b9203f2592064221fd360e778a7"
+      ]
     }
   ],
-  "mux_id": "0000000000000000000000000000000000000000000000000000000000000000",
+  "mux_id": "842cd07eed050b547377b5b123f14a5ec0d76933d564f030cf4d5d5c15769645",
   "outputs": [
     {
       "address": "bm1qehxd5cdnepckh5jc72ggn30havd78lsgcqmt7k",
@@ -2561,19 +2591,23 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
   "fee": 20000000,
   "inputs": [
     {
-      "address": "tm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97c4yxp66",
+      "address": "sm1q26kpwrrevhh2c8xrfy5vnaryu0ugc97csrdy69",
       "amount": 41250000000,
       "asset_definition": {},
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
       "control_program": "001456ac170c7965eeac1cc34928c9f464e3f88c17d8",
-      "input_id": "fdcef046c3f61fb6ba0d6a7107122f6e31cd4b49c7a3b05aa3391e5b0529d69a",
+      "input_id": "9963265eb601df48501cc240e1480780e9ed6e0c8f18fd7dd57954068c5dfd02",
       "spent_output_id": "01bb3309666618a1507cb5be845b17dee5eb8028ee7e71b17d74b4dc97085bc8",
-      "type": "spend"
+      "type": "spend",
+      "witness_arguments": [
+        "b1e99a3590d7db80126b273088937a87ba1e8d2f91021a2fd2c36579f7713926e8c7b46c047a43933b008ff16ecc2eb8ee888b4ca1fe3fdf082824e0b3899b02",
+        "2fb851c6ed665fcd9ebc259da1461a1e284ac3b27f5e86c84164aa5186482226"
+      ]
     }
   ],
   "outputs": [
     {
-      "address": "tm1qc0fjpcwuflnc06038s2xfcl2t2hfdfv06pfd70",
+      "address": "sm1qc0fjpcwuflnc06038s2xfcl2t2hfdfv0lxzg7s",
       "amount": 41030000000,
       "asset_definition": {},
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
@@ -2583,7 +2617,7 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
       "type": "control"
     },
     {
-      "address": "tm1qhwfumd8v5a9sdqepa6uy43wnx6rzsxm9uhmk4q",
+      "address": "sm1qhwfumd8v5a9sdqepa6uy43wnx6rzsxm9essn4l",
       "amount": 200000000,
       "asset_definition": {},
       "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
@@ -2595,7 +2629,7 @@ curl -X POST decode-raw-transaction -d '{"raw_transaction": "070100010161015fc82
   ],
   "size": 332,
   "time_range": 0,
-  "tx_id": "0abfd9db4d226c17a842202691aa1cc1e299ead40978f97618bb1f20e505fb88",
+  "tx_id": "4c97d7412b04d49acc33762fc748cd0780d8b44086c229c1a6d0f2adfaaac2db",
   "version": 1
 }
 ```
@@ -2707,6 +2741,7 @@ optional:
     - `String` - *account_alias*, name of account.
     - `Object` - *arbitrary*, arbitrary infomation can be set by miner, it only exist when type is 'coinbase'.
     - `String` - *input_id*, hash of input action.
+    - `Array of String` - *witness_arguments*, witness arguments.
   - `Array of Object` - *outputs*, object of outputs for the transaction.
     - `String` - *type*, the type of output action, available option include: 'retire', 'control'.
     - `String` - *id*, outputid related to utxo.
@@ -2750,7 +2785,8 @@ curl -X POST get-block -d '{"block_height": 43, "block_hash": "886a8e85b275e7d65
           "asset_definition": "7b7d",
           "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
           "input_id": "6cb8491e4b1cbdc052c2fdb5f2849194d59118b954d5ea5244bbd20e3cff3b80",
-          "type": "coinbase"
+          "type": "coinbase",
+          "witness_arguments": null
         }
       ],
       "mux_id": "2383cefe8a34ea5810cc0706f2cf8cf08a106f90fc3eb3441f723cecdbc61331",
