@@ -100,6 +100,11 @@ It is to create private key essentially, returns the information of key. The pri
 
 - `String` - *alias*, name of the key.
 - `String` - *password*, password of the key.
+- `String` - *language*, mnemonic language of the key.
+
+Optional:
+
+- `String` - *mnemonic*, mnemonic of the key, create key by specified mnemonic.
 
 ##### Returns
 
@@ -109,17 +114,38 @@ It is to create private key essentially, returns the information of key. The pri
 - `String` - *xpub*, root pubkey of the key.
 - `String` - *file*, path to the file of key.
 
+Optional:
+
+- `String` - *mnemonic*, mnemonic of the key, exist when the request mnemonic is null.
+
 ##### Example
+
+create key by random pattern:
 
 ```js
 // Request
-curl -X POST create-key -d '{"alias": "alice", "password": "123456"}'
+curl -X POST create-key -d '{"alias": "alice", "password": "123456", "language": "en"}'
 
 // Result
 {
   "alias": "alice",
-  "xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea",
-  "file": "/Path/To/Library/Bytom/keystore/UTC--2018-04-22T06-30-27.609315219Z--0e34293c-8856-4f5f-b934-37456a3820fa"
+  "xpub": "a85e6eccb22f4c5fdade905f9a969003a17b6f35c237183a4313354b819a92689d52da3bcfe55f15a550877e8d789bd2bb9620f46e5049ea36470ab1b588a986",
+  "file": "/home/yang/.bytom/keystore/UTC--2018-10-10T07-09-17.509894697Z--341695b9-9223-470c-a26d-bea210f8e1bb",
+  "mnemonic": "verb smoke glory dentist annual peanut oval dragon fiction current orbit lab load total language female mushroom coyote regular toy slide welcome employ three"
+}
+```
+
+create key by specified mnemonic:
+
+```js
+// Request
+curl -X POST create-key -d '{"alias":"jack", "password":"123456", "mnemonic":"please observe raw beauty blue sea believe then boat float beyond position", "language":"en"}'
+
+// Result
+{
+  "alias": "jack",
+  "xpub": "c7bcb65febd31c6d900bc84c386d95c3d5b047090628d9bf5c51a848945b6986e99ff70388018a7681fa37a240dbd8df39a994c86f9314a61e75feb33563ca72",
+  "file": "/home/yang/.bytom/keystore/UTC--2018-10-10T07-08-51.815030323Z--46ee932e-88d3-4680-a5c1-dd9e63918fcc"
 }
 ```
 
