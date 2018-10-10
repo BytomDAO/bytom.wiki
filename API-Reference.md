@@ -907,7 +907,10 @@ Returns the list of all available account balances.
 
 ##### Parameters
 
-none
+Optional:
+
+- `String` - *account_id*, account id.
+- `String` - *account_alias*, name of account.
 
 ##### Returns
 
@@ -929,20 +932,38 @@ curl -X POST list-balances -d {}
 
 // Result
 [
-    {
-      "account_alias": "default",
-      "account_id": "0BDQ9AP100A02",
-      "amount": 35508000000000,
-      "asset_alias": "BTM",
-      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
-    },
-    {
-      "account_alias": "alice",
-      "account_id": "0BDQARM800A04",
-      "amount": 60000000000,
-      "asset_alias": "BTM",
-      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
-    }
+  {
+    "account_alias": "default",
+    "account_id": "0BDQ9AP100A02",
+    "amount": 35508000000000,
+    "asset_alias": "BTM",
+    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  {
+    "account_alias": "alice",
+    "account_id": "0BDQARM800A04",
+    "amount": 60000000000,
+    "asset_alias": "BTM",
+    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  }
+]
+```
+
+list available account balances by the given account_id:
+
+```js
+// Request
+curl -X POST list-balances -d {"account_id":"0BDQ9AP100A02"}
+
+// Result
+[
+  {
+    "account_alias": "default",
+    "account_id": "0BDQ9AP100A02",
+    "amount": 35508000000000,
+    "asset_alias": "BTM",
+    "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  }
 ]
 ```
 
@@ -958,11 +979,13 @@ Returns the sub list of all available unspent outputs for all accounts in your w
 
 optional:
 
-- `String`  - *id*, id of unspent output.
+- `String` - *id*, id of unspent output.
 - `Boolean` - *unconfirmed*, is include unconfirmed utxo
 - `Boolean` - *smart_contract*, is contract utxo
 - `Integer` - *from*, the start position of first utxo
-- `Integer` - *count*, the number of returned 
+- `Integer` - *count*, the number of returned
+- `String` - *account_id*, account id.
+- `String` - *account_alias*, name of account.
 
 ##### Returns
 
