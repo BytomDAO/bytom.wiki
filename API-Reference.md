@@ -46,6 +46,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`rescan-wallet`](#rescan-wallet)
 * [`wallet-info`](#wallet-info)
 * [`sign-message`](#sign-message)
+* [`decode-program`](#decode-program)
 * [`get-transaction`](#get-transaction)
 * [`list-transactions`](#list-transactions)
 * [`build-transaction`](#build-transaction)
@@ -78,7 +79,6 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`set-mining`](#set-mining)
 * [`gas-rate`](#gas-rate)
 * [`verify-message`](#verify-message)
-* [`decode-program`](#decode-program)
 * [`compile`](#compile)
 * [`list-peers`](#list-peers)
 * [`disconnect-peer`](#disconnect-peer)
@@ -1259,6 +1259,36 @@ curl -X POST sign-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5djs0
 {
   "signature": "74da3d6572233736e3a439166719244dab57dd0047f8751b1efa2da26eeab251d915c1211dcad77e8b013267b86d96e91ae67ff0be520ef4ec326e911410b609",
   "derived_xpub": "6ff8c3d1321ce39a3c3550f57ba70b67dcbcef821e9b85f6150edb7f2f3f91009e67f3075e6e76ed5f657ee4b1a5f4749b7a8c74c8e7e6a1b0e5918ebd5df4d0"
+}
+```
+
+----
+
+#### `decode-program`
+
+Decode program.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *program*, program for account.
+
+##### Returns
+
+`Object`:
+
+- `String` - *instructions*, instructions and data for program.
+
+##### Example
+
+```js
+// Request
+curl -X POST decode-program -d '{"program":"0014a86c83ee12e6d790fb388345cc2e2b87056a0773"}'
+
+// Result
+{
+  "instructions": "DUP \nHASH160 \nDATA_20 a86c83ee12e6d790fb388345cc2e2b87056a0773\nEQUALVERIFY \nTXSIGHASH \nSWAP \nCHECKSIG \n"
 }
 ```
 
@@ -3082,36 +3112,6 @@ curl -X POST verify-message -d '{"address":"bm1qx2qgvvjz734ur8x5lpfdtlau74aaa5dj
 // Result
 {
   "result": true
-}
-```
-
-----
-
-#### `decode-program`
-
-Decode program.
-
-##### Parameters
-
-`Object`:
-
-- `String` - *program*, program for account.
-
-##### Returns
-
-`Object`:
-
-- `String` - *instructions*, instructions and data for program.
-
-##### Example
-
-```js
-// Request
-curl -X POST decode-program -d '{"program":"0014a86c83ee12e6d790fb388345cc2e2b87056a0773"}'
-
-// Result
-{
-  "instructions": "DUP \nHASH160 \nDATA_20 a86c83ee12e6d790fb388345cc2e2b87056a0773\nEQUALVERIFY \nTXSIGHASH \nSWAP \nCHECKSIG \n"
 }
 ```
 
