@@ -4,9 +4,10 @@ The API provides you with a convenient, powerful and simple way to read data fro
 
 Default api host:
 
-Client | URL
+Network | URL
 :----: | :----:
-curl     | https://blockmeta.com/api/v2
+mainnet     | https://blockmeta.com/api/v2
+testnet     | https://blockmeta.com/api/test
 
 A complete request example via `curl`:
 
