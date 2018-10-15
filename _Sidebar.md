@@ -34,7 +34,7 @@
 
 ## Issue
 
-[[FAQ-in-Testnet-Testing]]
+[[How-to-build-BTM-pool]]
 
 [[Command-Line-Options]]
 
