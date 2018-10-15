@@ -7,7 +7,7 @@ Default api host:
 Network | URL
 :----: | :----:
 mainnet     | https://blockmeta.com/api/v2
-testnet     | https://blockmeta.com/api/test
+testnet     | https://blockmeta.com/api/wisdom
 
 A complete request example via `curl`:
 
