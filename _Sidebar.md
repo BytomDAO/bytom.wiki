@@ -8,6 +8,8 @@
 
 [[Network]]
 
+[[Remote-Connection]]
+
 [[CLI-Tool]]
 
 [[Mining]]
