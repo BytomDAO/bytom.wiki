@@ -10,9 +10,21 @@ A complete request example via `curl`:
 
 ### Go
 
+The complete request and response are as follows:
 ```js
 // curl -X POST url/method -d data
-curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password": "123456"}'
+curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password": "123456", "language": "en"}'
+
+// response
+{
+  "status": "success",
+  "data": {
+    "alias": "alice",
+    "xpub": "66008ba54d0fb103e075c0ab403f2ac1527a3b9d23dc16312dede67c85199423f912c4f84c9515e87e14874bd405953abfced87f66926c25ba8c31968094c05b",
+    "file": "/home/.bytom/keystore/UTC--2018-11-01T06-44-28.250301455Z--6c794d3a-53b3-4c79-92d0-7b0e216667ae",
+    "mnemonic": "ocean exotic route sad volume grace knock frame pumpkin fetch december capital orange cake copper exercise elephant sound aware shiver silver donate pool interest"
+  }
+}
 ```
 
 ## API methods
