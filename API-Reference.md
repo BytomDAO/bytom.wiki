@@ -33,11 +33,13 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 
 * [`create-key`](#create-key)
 * [`list-keys`](#list-keys)
+* [`update-key-alias`](#update-key-alias)
 * [`delete-key`](#delete-key)
 * [`check-key-password`](#check-key-password)
 * [`reset-key-password`](#reset-key-password)
 * [`create-account`](#create-account)
 * [`list-accounts`](#list-accounts)
+* [`update-account-alias`](#update-account-alias)
 * [`delete-account`](#delete-account)
 * [`create-account-receiver`](#create-account-receiver)
 * [`list-addresses`](#list-addresses)
@@ -201,6 +203,32 @@ curl -X POST list-keys
     "file": "/Path/To/Library/Bytom/keystore/UTC--2018-04-22T06-30-27.609315219Z--0e34293c-8856-4f5f-b934-37456a3820fa"
   }
 ]
+```
+
+----
+
+#### `update-key-alias`
+
+Update alias for the existed key.
+
+##### Parameters
+
+`Object`:
+
+- `String` - *xpub*, pubkey of the key.
+- `String` - *new_alias*, new alias of the key.
+
+##### Returns
+
+none if the key alias is updated successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST update-key-alias -d '{"xpub": "a7dae957c2d35b42efe7e6871cf5a75ebd2a0d0e51caffe767db42d3e6d69dbe211d1ca492ecf05908fe6fa625ad61b3253375ea744c9442dd5551613ba50aea", "new_alias": "new_key"}'
+
+// Result
 ```
 
 ----
@@ -385,15 +413,50 @@ curl -X POST list-accounts -d '{"alias":"alice"}'
 
 ----
 
+#### `update-account-alias`
+
+Update alias for the existed account.
+
+##### Parameters
+
+`Object`: account_alias | account_id
+- `String` - *new_alias*, new alias of account.
+
+optional:
+
+- `String` - *account_alias*, alias of account.
+- `String` - *account_id*, id of account.
+
+
+##### Returns
+
+none if the account alias is updated successfully.
+
+##### Example
+
+```js
+// Request
+curl -X POST update-account-alias -d '{"account_id": "08FO663C00A02", "new_alias": "new_account"}'
+or
+curl -X POST update-account-alias -d '{"account_alias": "alice", "new_alias": "new_account"}'
+
+// Result
+```
+
+----
+
 #### `delete-account`
 
 Delete existed account, please make sure that there is no balance in the related addresses.
 
 ##### Parameters
 
-`Object`:
+`Object`: account_alias | account_id
 
-- `String` - *account_info*, alias or ID of account.
+optional:
+
+- `String` - *account_alias*, alias of account.
+- `String` - *account_id*, id of account.
 
 ##### Returns
 
@@ -403,9 +466,9 @@ none if the account is deleted successfully.
 
 ```js
 // Request
-curl -X POST delete-account -d '{"account_info": "alice"}'
+curl -X POST delete-account -d '{"account_id": "08FO663C00A02"}'
 or
-curl -X POST delete-account -d '{"account_info": "08FO663C00A02"}'
+curl -X POST delete-account -d '{"account_alias": "alice"}'
 
 // Result
 ```
