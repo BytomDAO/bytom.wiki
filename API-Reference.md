@@ -3549,7 +3549,14 @@ none
     - `String` - *peer_id*, peer id.
     - `String` - *remote_addr*, the address(IP and port) of connected peer.
     - `Integer` - *height*, the current height of connected peer.
-    - `Integer` - *delay*, the delay time of connected peer.
+    - `String` - *ping*, the delay time of connected peer.
+    - `String` - *duration*, the connected time.
+    - `Integer` - *total_sent*, total data sent in byte.
+    - `Integer` - *total_received*, total data received in byte.
+    - `Integer` - *average_sent_rate*, average data sent rate in byte.
+    - `Integer` - *average_received_rate*, average data received rate in byte.
+    - `Integer` - *current_sent_rate*, current data sent rate in byte.
+    - `Integer` - *current_received_rate*, current data received rate in byte.
 
 ##### Example
 
@@ -3558,19 +3565,20 @@ none
 curl -X POST list-peers -d '{}'
 
 // Result
-[
-  {
-    "peer_id": "29661E8BB9A8149F01C6594E49EA80C6B18BF247946A7E2E01D8235BBBFC3594",
-    "remote_addr": "139.198.177.164:46657",
-    "height": 65941,
-    "delay": 0
-  },
-  {
-    "peer_id": "58DBB4EEBDF9A58C20893538BBE93BDE5073732D6A351D70B0B3B1CC1FE2DFFB",
-    "remote_addr": "47.96.124.112:46659",
-    "height": 65941,
-    "delay": 0
-  }
+[  
+   {  
+      "peer_id":"3B58D7139B53066F2031FC1F027D2B3423FA4CE01F1FB1CC2DC4003C78413C24",
+      "remote_addr":"52.83.251.197:46656",
+      "height":84222,
+      "ping":"40ms",
+      "duration":"17.26s",
+      "total_sent":17565,
+      "total_received":3642187,
+      "average_sent_rate":1018,
+      "average_received_rate":211019,
+      "current_sent_rate":2420,
+      "current_received_rate":157087
+   }
 ]
 ```
 
