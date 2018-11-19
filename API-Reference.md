@@ -56,6 +56,7 @@ curl -X POST http://localhost:9888/create-key -d '{"alias": "alice", "password":
 * [`backup-wallet`](#backup-wallet)
 * [`restore-wallet`](#restore-wallet)
 * [`rescan-wallet`](#rescan-wallet)
+* [`recovery-wallet`](#recovery-wallet)
 * [`wallet-info`](#wallet-info)
 * [`sign-message`](#sign-message)
 * [`decode-program`](#decode-program)
@@ -1262,6 +1263,35 @@ curl -X POST rescan-wallet -d '{}'
 // Result
 ```
 
+----
+
+#### `recovery-wallet`
+
+Recovery wallet and accounts from root XPubs.
+All accounts and balances of bip44 multi-account hierarchy for deterministic wallets can be restored via root xpubs.
+
+##### Parameters
+
+`Object`:
+
+- `Object` - *xpubs*, root XPubs.
+
+
+##### Returns
+
+Status of recovery wallet.
+
+##### Example
+
+```js
+// Request
+curl -X POST recovery-wallet -d '{ "xpubs":["c536a2c11fafd8278e02e9393dcbf5aa420eb51a1761a7e5da7f2b9b37969b52a8f8e2b692e7dcaf79dfa0d1e28c63eb9fda42942f20feaa8a71b383d9a4668c"]}'
+
+// Result
+{
+    "status": "success"
+}
+```
 ----
 
 #### `wallet-info`
