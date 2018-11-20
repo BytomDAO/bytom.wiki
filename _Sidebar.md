@@ -44,6 +44,8 @@
 
 [[API-Reference]]
 
+[[WS-Reference]]
+
 ## Explorer
 
 [[Explorer-API]]

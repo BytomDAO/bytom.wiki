@@ -11,6 +11,7 @@ Bytom is software designed to operate and connect to highly scalable blockchain 
 
 - [White Paper](Bytom-White-Paper)
 - [API Reference](API-Reference)
+- [Websocket Reference](WS-Reference)
 - [Command Line Options](Command-Line-Options)
 - [Smart Contract](Smart-Contract-Overview)
 
