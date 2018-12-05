@@ -3552,7 +3552,7 @@ Optional:
 ```js
 // Request
 {
-  "contract": "contract LockWithPublicKey(publicKey: PublicKey) locks locked { clause unlockWithSig(sig: Signature) { verify checkTxSig(publicKey, sig) unlock locked }}",
+  "contract": "contract LockWithPublicKey(publicKey: PublicKey) locks valueAmount of valueAsset { clause unlockWithSig(sig: Signature) { verify checkTxSig(publicKey, sig) unlock valueAmount of valueAsset } }",
   "args": [
     {
       "string": "e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78"
@@ -3563,7 +3563,7 @@ Optional:
 // Result
 {
   "name": "LockWithPublicKey",
-  "source": "contract LockWithPublicKey(publicKey: PublicKey) locks locked { clause unlockWithSig(sig: Signature) { verify checkTxSig(publicKey, sig) unlock locked }}",
+  "source": "contract LockWithPublicKey(publicKey: PublicKey) locks valueAmount of valueAsset { clause unlockWithSig(sig: Signature) { verify checkTxSig(publicKey, sig) unlock valueAmount of valueAsset } }",
   "program": "20e9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e787403ae7cac00c0",
   "params": [
     {
@@ -3571,23 +3571,23 @@ Optional:
       "type": "PublicKey"
     }
   ],
-  "value": "locked",
+  "value": "valueAmount of valueAsset",
   "clause_info": [
     {
       "name": "unlockWithSig",
-      "args": [
+      "params": [
         {
           "name": "sig",
           "type": "Signature"
         }
       ],
-      "value_info": [
+      "values": [
         {
-          "name": "locked"
+          "name": "",
+          "asset": "valueAsset",
+          "amount": "valueAmount"
         }
-      ],
-      "block_heights": [],
-      "hash_calls": null
+      ]
     }
   ],
   "opcodes": "0xe9108d3ca8049800727f6a3505b3a2710dc579405dde03c250f16d9a7e1e6e78 DEPTH 0xae7cac FALSE CHECKPREDICATE",
