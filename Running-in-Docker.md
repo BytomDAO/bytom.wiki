@@ -18,7 +18,7 @@ The default Bytom data directory (on the host) is:
 
 ### Enter the iterative mode
 ```bash
-docker run -it -p 9888:9888 -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest
+docker run -it --net=host -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest
 ```
 
 Then you can use bytomd and bytomcli following [Readme](https://github.com/Bytom/bytom/blob/master/README.md)
@@ -28,7 +28,7 @@ Use `exit` to exit Docker's iterative mode
 ### Daemon mode
 For example,
 ```bash
-docker run -d -p 9888:9888 -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest bytomd node --web.closed --auth.disable
+docker run -d --net=host -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest bytomd node --web.closed --auth.disable
 ```
 
 __To list the running containners and check their container id, image, corresponding command, created time, status, name and ports being used:__
