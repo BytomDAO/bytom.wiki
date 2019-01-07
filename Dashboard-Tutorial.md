@@ -20,10 +20,12 @@ $ ./bytomd init --chain_id testnet
 ##  Launch the node
 
 ```bash
-$ ./bytomd node --mining
+$ ./bytomd node --mining.enable
 ```
 
 ![bytomd node --wallet.enable --mining](http://upload-images.jianshu.io/upload_images/127313-97693a07ac82c06c.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
+(The screenshot above is corresponding to an outdated version of bytom. The `--mining` command has been changed to `--mining.enable`)
 
 Then you could access the dashboard by visiting `http://localhost:9888` via your brower.
 

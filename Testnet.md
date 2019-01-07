@@ -28,7 +28,7 @@ After that, you'll see `config.toml` generated, then launch the node.
 ## launch
 
 ```
-$ ./bytomd node --mining --root "/Users/sheng/Library/Bytom_testnet"
+$ ./bytomd node --mining.enable --root "/Users/sheng/Library/Bytom_testnet"
 ```
 
 available flags for `bytomd node`:
@@ -37,7 +37,8 @@ available flags for `bytomd node`:
       --auth.disable                Disable rpc access authenticate
       --chain_id string             Select network type
   -h, --help                        help for node
-      --mining                      Enable mining
+      --mining.enable               Enable mining
+      --mining.recommit_interval    Set mining pool recomit interval in seconds (default 15)
       --home		   				root directory for config and data
   -r, --root   						DEPRECATED. Use --home (default "/Users/sheng/Library/Bytom")
       --p2p.dial_timeout int        Set dial timeout (default 3)

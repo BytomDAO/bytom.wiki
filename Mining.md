@@ -20,7 +20,7 @@ After that, you'll see `config.toml` generated, then launch the node.
 ## launch and mining
 
 ```
-$ ./bytomd node --mining
+$ ./bytomd node --mining.enable
 ```
 
 # 2. Minning by Api Configuration

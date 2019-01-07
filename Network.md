@@ -61,15 +61,15 @@ seeds = ""
 After initializing the network, start the network:
 
 ```
-$ ./bytomd node --mining --home <config_and_data_path>
+$ ./bytomd node --mining.enable --home <config_and_data_path>
 ```
 
-The `--mining` option specifies that mining is enabled when the node is started. If the network type specified during the initial initialization is mainnet or testnet, there is no need to open mining. If you specify solonet, it is highly recommended to start mining, otherwise it will not be packaged into the block after the transaction test.
+The `--mining.enable` option specifies that mining is enabled when the node is started. If the network type specified during the initial initialization is mainnet or testnet, there is no need to open mining. If you specify solonet, it is highly recommended to start mining, otherwise it will not be packaged into the block after the transaction test.
 
 Take the startup solonet node as an example:
 
 ```
-$ ./bytomd node --mining --home $HOME/bytom/solonet
+$ ./bytomd node --mining.enable --home $HOME/bytom/solonet
 ```
 
 ## 2 main network
@@ -82,7 +82,7 @@ The name of the testnet is the wisdom, and has the ability to communicate with o
 
 There are several ways for developers to obtain the test currency of the consumer:
 
-- Turn on the `--mining` option when starting the node. The current test power of the test network is about 1~2KHash/s. It is difficult for a normal developer to use a personal computer to dig up test coins unless a professional than a raw ore is used.
+- Turn on the `--mining.enable` option when starting the node. The current test power of the test network is about 1~2KHash/s. It is difficult for a normal developer to use a personal computer to dig up test coins unless a professional than a raw ore is used.
 - Contact to obtain test coins from Bytom technology operations.
 - Test coins can be obtained from the <https://matpool.io> website.
 
