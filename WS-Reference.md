@@ -10,12 +10,12 @@ Go     | ws://localhost:9888/websocket-subscribe
 
 #### Method Overview
 
-|  #   |            Topic             |                         Description                          |                       NotificationType                       |
-| :--: | :--------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
-|  1   |      notify_raw_blocks       | Send notifications when a block is connected or disconnected from the best chain. | raw_blocks_connected raw_blocks_disconnected  request_status |
-|  2   |    stop_notify_raw_blocks    | Cancel registered notifications for whenever a block is connected or disconnected from the main (best) chain. |                             None                             |
-|  3   |   notify_new_transactions    | Send notifications for all new transactions as they are accepted into the mempool. |    new_transaction  request_status |
-|  4   | stop_notify_new_transactions | Stop sending either a tx accepted  notification when a new transaction is accepted into the mempool. |                             None                             |
+|  #   |            Topic             |                         Description                          |                       NotificationType                       | NotificationData |
+| :--: | :--------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :-----: |
+|  1   |      notify_raw_blocks       | Send notifications when a block is connected or disconnected from the best chain. | raw_blocks_connected raw_blocks_disconnected  request_status |  raw block |
+|  2   |    stop_notify_raw_blocks    | Cancel registered notifications for whenever a block is connected or disconnected from the main (best) chain. |                             None                             | None |
+|  3   |   notify_new_transactions    | Send notifications for all new transactions as they are accepted into the mempool. |    new_transaction  request_status |  {"transaction": string, "status_fail": bool} |
+|  4   | stop_notify_new_transactions | Stop sending either a tx accepted  notification when a new transaction is accepted into the mempool. |                             None                             | None |
 
 ##### Request json format
 
