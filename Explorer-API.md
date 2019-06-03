@@ -29,6 +29,7 @@ curl -X GET https://blockmeta.com/api/v2/blocks
 * [`rank`](#rank)
 * [`total`](#total)
 * [`transaction`](#transaction)
+* [`transactions`](#transactions)
 * [`utxo`](#utxo)
 
 ----
@@ -1042,6 +1043,259 @@ https://blockmeta.com/api/v2/transaction/88def07e14825e78d552245846fd2b88eb10904
             "io": 1
         }
     ]
+}
+```
+
+
+#### `transactions`
+
+Get latest transactions
+
+##### Method
+
+/transactions
+
+##### Parameters
+
+- `Integer` - *page*, page number of data, page >= 1
+- `Integer` - *limit*, number of date per page, max limit is 200
+
+##### Example
+
+```bash
+// Request
+https://blockmeta.com/api/v2/transactions?page=1&limit=2
+
+// Response
+{
+  "transactions": [
+    {
+      "id": "49362f0fe882d6f2f0497550269f21c2b138706cc7192a37e50d9a598548044b",
+      "version": 1,
+      "size": 82,
+      "time_range": 0,
+      "status_fail": false,
+      "mux_id": "a3b111a5cb2915c8a3e81b8e5a2a121e14ced098ee52a11408da974a5f9027e4",
+      "height": 243653,
+      "timestamp": 1559551478,
+      "chain_status": "mainnet",
+      "coinbase": 1,
+      "fee": 0,
+      "transaction_amount": 41258000000,
+      "confirmations": 1,
+      "details": [
+        {
+          "type": "coinbase",
+          "asset_id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "amount": 0,
+          "arbitrary": "00323433363533",
+          "input_id": "d45562151da84c46f45123fb1cc81084848324bcea6473c2a90119a33e3b8301",
+          "transaction_id": "49362f0fe882d6f2f0497550269f21c2b138706cc7192a37e50d9a598548044b",
+          "status_fail": false,
+          "io": 0
+        },
+        {
+          "type": "control",
+          "id": "bbfeb44d07f338baaf65f54701a4a31f989cab4babde8b62c4a11082b8228830",
+          "position": 0,
+          "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "amount": 41258000000,
+          "control_program": "00148916ad528556048b97437f05a8afa7482afe0b94",
+          "address": "bm1q3yt265592czgh96r0uz63ta8fq40uzu5a8c2h0",
+          "transaction_id": "49362f0fe882d6f2f0497550269f21c2b138706cc7192a37e50d9a598548044b",
+          "status_fail": false,
+          "io": 1,
+          "decode_program": [
+            "DUP",
+            "HASH160",
+            "DATA_20 8916ad528556048b97437f05a8afa7482afe0b94",
+            "EQUALVERIFY",
+            "TXSIGHASH",
+            "SWAP",
+            "CHECKSIG"
+          ],
+          "asset_name": "BTM",
+          "asset_decimals": "8"
+        }
+      ]
+    },
+    {
+      "id": "b8f38f5d5e2ee27a5b041bb61faafec5c507aaa3fc92b731c3c9b6b61e6aaf80",
+      "version": 1,
+      "size": 930,
+      "time_range": 1559551455,
+      "status_fail": false,
+      "mux_id": "c6b8916d63e146e2cccc3477a2f7d716f15d5fd498c5f77160c50a2b957e4996",
+      "height": 243653,
+      "timestamp": 1559551478,
+      "chain_status": "mainnet",
+      "coinbase": 0,
+      "fee": 8000000,
+      "transaction_amount": 50459230073,
+      "confirmations": 1,
+      "details": [
+        {
+          "type": "spend",
+          "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "amount": 27896288081,
+          "control_program": "0014d9a283348ff2ee94905b0011e07a131dc6e7c20a",
+          "address": "bm1qmx3gxdy07thffyzmqqg7q7snrhrw0ss288flcu",
+          "spent_output_id": "51df8e3b88360ec431ce2aed9d190e080625a28d9782e15516f0ccae0a6f8e81",
+          "input_id": "e77366f5702a798538cd6fe1f021b0c800a74f2f3e0d1d169cd51c0eca5abe5d",
+          "witness_arguments": [
+            "bf4a56a6320fa973649a34bcbf115c862a5430e71484c596671c465d00b67a2281d6bee55115015aabc2e081c13f3469d80ecb56de60468c67e0619b7f3a3c08",
+            "8167cfa7199eaa405d8b06f0e39364d2e5ed76b089fd1c86128b942b48fce0cd"
+          ],
+          "transaction_id": "b8f38f5d5e2ee27a5b041bb61faafec5c507aaa3fc92b731c3c9b6b61e6aaf80",
+          "status_fail": false,
+          "io": 0,
+          "decode_program": [
+            "DUP",
+            "HASH160",
+            "DATA_20 d9a283348ff2ee94905b0011e07a131dc6e7c20a",
+            "EQUALVERIFY",
+            "TXSIGHASH",
+            "SWAP",
+            "CHECKSIG"
+          ],
+          "asset_name": "BTM",
+          "asset_decimals": "8"
+        },
+        {
+          "type": "spend",
+          "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "amount": 12213562353,
+          "control_program": "001498f4f39d15d0da7a74b0a9790e2a1ec68d509204",
+          "address": "bm1qnr6088g46rd85a9s49usu2s7c6x4pysyfft9gv",
+          "spent_output_id": "bf8777b87b1793c16267a9ddeb660fe738157897a0c2f23cc528191a9343a8c5",
+          "input_id": "7ad066082839a732e6651d91cd4ac048025a6bc485ad8be1e4542cf28c2c479f",
+          "witness_arguments": [
+            "b9c4e0748d1e4d4d6ea0718a522a2c075373bb430e0e1fe32b17130043146c0d77b2bc79745c068bad4d2a4f0d22563706f39ab4f8d61d8cc0b703ce8e68020b",
+            "5acf8e75a59bad604a4a757356b1fdf5468fa3d54a07c68b69640d6a24d3200f"
+          ],
+          "transaction_id": "b8f38f5d5e2ee27a5b041bb61faafec5c507aaa3fc92b731c3c9b6b61e6aaf80",
+          "status_fail": false,
+          "io": 0,
+          "decode_program": [
+            "DUP",
+            "HASH160",
+            "DATA_20 98f4f39d15d0da7a74b0a9790e2a1ec68d509204",
+            "EQUALVERIFY",
+            "TXSIGHASH",
+            "SWAP",
+            "CHECKSIG"
+          ],
+          "asset_name": "BTM",
+          "asset_decimals": "8"
+        },
+        {
+          "type": "spend",
+          "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "amount": 7399161717,
+          "control_program": "00143dbce80e2110753f5ee4b2ee018ad91bd3b5c36e",
+          "address": "bm1q8k7wsr3pzp6n7hhykthqrzker0fmtsmwwqjsx2",
+          "spent_output_id": "eec00f99f435ecda5f59d319086cb63f41aeeed54f3dbe32087e410f0def0ec5",
+          "input_id": "5273b33e4c87f749c017e65e308b325aaa4e8223f3ce794496675b61e0c7be9c",
+          "witness_arguments": [
+            "e6b5594eb6e083fc7e130ffdfa8f326dfaed439cca9b040e5b22b80f4b02e07c107ed6ab762e27efd48340f317608f64f3cb35ba9d5ae02a937889db6567550a",
+            "c628b33e97881eb3c3916f2c5a992fa8fee476021566386faa8d17a29fbad853"
+          ],
+          "transaction_id": "b8f38f5d5e2ee27a5b041bb61faafec5c507aaa3fc92b731c3c9b6b61e6aaf80",
+          "status_fail": false,
+          "io": 0,
+          "decode_program": [
+            "DUP",
+            "HASH160",
+            "DATA_20 3dbce80e2110753f5ee4b2ee018ad91bd3b5c36e",
+            "EQUALVERIFY",
+            "TXSIGHASH",
+            "SWAP",
+            "CHECKSIG"
+          ],
+          "asset_name": "BTM",
+          "asset_decimals": "8"
+        },
+        {
+          "type": "spend",
+          "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "amount": 2958217922,
+          "control_program": "0014b7c13ae88a97100b537cfc15f37852cfe3cd9c53",
+          "address": "bm1qklqn46y2jugqk5muls2lx7zjel3um8znhfrvsr",
+          "spent_output_id": "799b4efcc17700a20bfc60a6ed7169539849e29336ca9c33fd525f5f2fa343f8",
+          "input_id": "5af25fee3cb0c8052f4a21f6d06dc6e16b28d49ffc03743be2f656ad132166aa",
+          "witness_arguments": [
+            "483ae2e780258d63c0913479c9c37bf20d00130f54e74afd641b2d4b61a00a47bae2aef0195f02aee65d14cc3ecb6f779290ac90b13a0fc3cc714d9deeead90c",
+            "a3297b8e42d58404a34662e71389cc816b863aaaec1ce1375ccb2f35707d1a00"
+          ],
+          "transaction_id": "b8f38f5d5e2ee27a5b041bb61faafec5c507aaa3fc92b731c3c9b6b61e6aaf80",
+          "status_fail": false,
+          "io": 0,
+          "decode_program": [
+            "DUP",
+            "HASH160",
+            "DATA_20 b7c13ae88a97100b537cfc15f37852cfe3cd9c53",
+            "EQUALVERIFY",
+            "TXSIGHASH",
+            "SWAP",
+            "CHECKSIG"
+          ],
+          "asset_name": "BTM",
+          "asset_decimals": "8"
+        },
+        {
+          "type": "control",
+          "id": "da54a32deb7d37723086ce23b75687ad95722eff32075cc80fbc6542df9f2b09",
+          "position": 0,
+          "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "amount": 859230073,
+          "control_program": "0014c7ba9f5a385aebb29bf6973ab2f009410837e8c9",
+          "address": "bm1qc7af7k3ctt4m9xlkjuat9uqfgyyr06xfpnagsv",
+          "transaction_id": "b8f38f5d5e2ee27a5b041bb61faafec5c507aaa3fc92b731c3c9b6b61e6aaf80",
+          "status_fail": false,
+          "io": 1,
+          "decode_program": [
+            "DUP",
+            "HASH160",
+            "DATA_20 c7ba9f5a385aebb29bf6973ab2f009410837e8c9",
+            "EQUALVERIFY",
+            "TXSIGHASH",
+            "SWAP",
+            "CHECKSIG"
+          ],
+          "asset_name": "BTM",
+          "asset_decimals": "8"
+        },
+        {
+          "type": "control",
+          "id": "0e5823d2b3b2bed2125344e4d1b0bfea5e7bb77d648221aa8fb652c496c6d8fc",
+          "position": 1,
+          "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "amount": 49600000000,
+          "control_program": "0014800b6d9b785834179d5e47e5b58818a051801409",
+          "address": "bm1qsq9kmxmctq6p0827gljmtzqc5pgcq9qfp4qr40",
+          "transaction_id": "b8f38f5d5e2ee27a5b041bb61faafec5c507aaa3fc92b731c3c9b6b61e6aaf80",
+          "status_fail": false,
+          "io": 1,
+          "decode_program": [
+            "DUP",
+            "HASH160",
+            "DATA_20 800b6d9b785834179d5e47e5b58818a051801409",
+            "EQUALVERIFY",
+            "TXSIGHASH",
+            "SWAP",
+            "CHECKSIG"
+          ],
+          "asset_name": "BTM",
+          "asset_decimals": "8"
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "current": 1,
+    "limit": 2,
+    "total": 535457
+  }
 }
 ```
 
