@@ -26,6 +26,7 @@ curl -X GET https://blockmeta.com/api/v2/blocks
 * [`difficulty`](#difficulty)
 * [`hash-rate`](#hash-rate)
 * [`miner`](#miner)
+* [`nodes`](#nodes)
 * [`rank`](#rank)
 * [`total`](#total)
 * [`transaction`](#transaction)
@@ -844,6 +845,75 @@ curl -X GET https://blockmeta.com/api/v2/stat/miner?from=1533052800&to=153313920
 ```
 
 
+#### `nodes`
+
+Get information of all bytom nodes.country include cn,sg,jp,es,de,us,kr,ca,ru,uk
+
+##### Method
+
+/nodes
+
+##### Parameters
+
+optional:
+
+- `Integer` - *page*, page number of data, page >= 1
+- `Integer` - *limit*, number of data per page, max limit is 200
+- `String` - * country*, country the node is located
+
+##### Example
+
+```bash
+// Request
+curl -X GET https://blockmeta.com/api/v2/nodes?page=1&limit=2&country=cn
+
+// Response
+{
+  "nodes": [
+    {
+      "address": "47.101.167.203:46657",
+      "status": "active",
+      "height": 243658,
+      "status_time": "2019-06-03T09:03:01Z",
+      "rtt": 50359363,
+      "network": "mainnet",
+      "version": "1.0.9+00f77625",
+      "is_seed": false,
+      "coordinate": {
+        "longitude": 120.1614,
+        "latitude": 30.2936
+      },
+      "country": "China",
+      "symbol": "cn",
+      "name": "iczc"
+    },
+    {
+      "address": "193.112.67.165:46657",
+      "status": "busy",
+      "height": 243656,
+      "status_time": "2019-06-03T09:01:59Z",
+      "rtt": 51971962,
+      "network": "mainnet",
+      "version": "1.0.8+56443ac4",
+      "is_seed": false,
+      "coordinate": {
+        "longitude": 116.3883,
+        "latitude": 39.9289
+      },
+      "country": "China",
+      "symbol": "cn",
+      "name": "EONE"
+    }
+  ],
+  "pagination": {
+    "current": 1,
+    "limit": 2,
+    "total": 37
+  }
+}
+```
+
+
 #### `rank`
 
 Get asset balance rankings of address
@@ -1303,7 +1373,7 @@ https://blockmeta.com/api/v2/transactions?page=1&limit=2
 
 #### `unconfirmed-transactions`
 
-get unconfirmed transactions from bytom node memory pool
+Get unconfirmed transactions from bytom node memory pool
 
 ##### Method
 
