@@ -30,6 +30,7 @@ curl -X GET https://blockmeta.com/api/v2/blocks
 * [`total`](#total)
 * [`transaction`](#transaction)
 * [`transactions`](#transactions)
+* [`unconfirmed-transactions`](#unconfirmed-transactions)
 * [`utxo`](#utxo)
 
 ----
@@ -1297,6 +1298,66 @@ https://blockmeta.com/api/v2/transactions?page=1&limit=2
     "total": 535457
   }
 }
+```
+
+
+#### `unconfirmed-transactions`
+
+get unconfirmed transactions from bytom node memory pool
+
+##### Method
+
+/unconfirmed-transactions
+
+##### Example
+
+```bash
+// Request
+https://blockmeta.com/api/v2/unconfirmed-transactions
+
+// Response
+[
+  {
+    "id": "e1a8f056f69f02be63a82374c3928ae2a49bf4c4e6a8f2ad7d231c1737121070",
+    "version": 1,
+    "size": 611,
+    "time_range": 0,
+    "status_fail": false,
+    "mux_id": "507ab87ae0e6ae078275055d062b3c902e8bf0ac7a1407429778cbd439bc82ad",
+    "fee": 1000000,
+    "transaction_amount": 3546000000
+  },
+  {
+    "id": "738446630c5c7801b39dcced868e5e3f692f68791d85b543c6cf227e53f1082f",
+    "version": 1,
+    "size": 332,
+    "time_range": 260933,
+    "status_fail": false,
+    "mux_id": "6cb8e7c87ae20e09f773036c3bb9f1db0e4116055559d3d4b3f731d010320c3c",
+    "fee": 449000,
+    "transaction_amount": 3800000000
+  },
+  {
+    "id": "52cd5f58b3e7990a693dade6d5aaf6343bc2b970132426edebf8238b34334403",
+    "version": 1,
+    "size": 468,
+    "time_range": 0,
+    "status_fail": false,
+    "mux_id": "67f8abe784022969c1dad75a89c691ba9d7ccf5e3f446c455ed963769f65b440",
+    "fee": 1200000,
+    "transaction_amount": 0
+  },
+  {
+    "id": "abed223d45c9eab5789174064746617132189672d83b04fefb53bf17986d65ea",
+    "version": 1,
+    "size": 339,
+    "time_range": 1559551685,
+    "status_fail": false,
+    "mux_id": "36e4cdf903141e9cd2251a6bc18f05aeef75c23823842c0360c2746554362c43",
+    "fee": 8000000,
+    "transaction_amount": 5941788000000
+  }
+]
 ```
 
 
