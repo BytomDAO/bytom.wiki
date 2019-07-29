@@ -1,11 +1,11 @@
 # Welcome to the Bytom Wiki
 
-This is the community maintained wiki covering all sorts of information about bytom.
+This is the community-maintained wiki covering all sorts of information about Bytom.
 suggestions and contributions are welcome.
 
 ### What is Bytom
 
-Bytom is software designed to operate and connect to highly scalable blockchain networks confirming to the Bytom Blockchain Protocol, which allows partipicants to define, issue and transfer digitial assets on a multi-asset shared ledger.
+Bytom is software designed to operate and connect to highly scalable blockchain networks confirming to the Bytom Blockchain Protocol, which allows participants to define, issue and transfer digital assets on a multi-asset shared ledger.
 
 ### Wiki Navigation
 
