@@ -75,7 +75,7 @@ For example,
 docker run -d -p 9888:9888 -v <Bytom/data/directory/on/host/machine>:/root/.bytom bytom:latest bytomd node --web.closed --auth.disable
 ```
 
-__To list the running containners and check their container id, image, corresponding command, created time, status, name and ports being used:__
+__To list the running containers and check their container id, image, corresponding command, created time, status, name and ports being used:__
 ```bash
 docker container ls
 ```
