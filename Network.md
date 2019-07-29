@@ -33,7 +33,7 @@ If you do not specify a network type, the solonet is started by default.
 
 `--home` specifies the path where the configuration and data files are stored. If you do not specify a storage path, the default path for different platforms is:
 
-- MacOS(darwin): ~/Library/Application Support/Bytom
+- macOS(darwin): ~/Library/Application Support/Bytom
 - Windows(windows): ~/AppData/Roaming/Bytom
 - Others(eg.Linux): ~/.bytom
 
@@ -64,7 +64,7 @@ After initializing the network, start the network:
 $ ./bytomd node --mining.enable --home <config_and_data_path>
 ```
 
-The `--mining.enable` option specifies that mining is enabled when the node is started. If the network type specified during the initial initialization is mainnet or testnet, there is no need to open mining. If you specify solonet, it is highly recommended to start mining, otherwise it will not be packaged into the block after the transaction test.
+The `--mining.enable` option specifies that mining is enabled when the node is started. If the network type specified during the initial initialization is mainnet or testnet, there is no need to open mining. If you specify solonet, it is highly recommended to start mining, otherwise, it will not be packaged into the block after the transaction test.
 
 Take the startup solonet node as an example:
 
@@ -78,7 +78,7 @@ Bytom main net.
 
 ## 3 wisdom test network
 
-The name of the testnet is the wisdom, and has the ability to communicate with other nodes. When developers develop smart contracts, they need to deploy tests on the wisdom test network before they are officially released to the main network. The function of the wisdom test network is consistent with the function of the main network. The debug results obtained by the developer on the wisdom test network will also be the same as those of the main network.
+The name of the testnet is wisdom and has the ability to communicate with other nodes. When developers develop smart contracts, they need to deploy tests on the wisdom test network before they are officially released to the main network. The function of the wisdom test network is consistent with the function of the main network. The debug results obtained by the developer on the wisdom test network will also be the same as those of the main network.
 
 There are several ways for developers to obtain the test currency of the consumer:
 
