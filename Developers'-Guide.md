@@ -36,13 +36,14 @@ First of all, initialize the node:
 
 ```bash
 $ cd ./cmd/bytomd
-$ ./bytomd init --chain_id testnet
+$ ./bytomd init --chain_id mainnet
 ```
 
-There are two options for the flag `--chain_id`:
+There are three options for the flag `--chain_id`:
 
+- `mainnet`: connect to the mainnet.
 - `testnet`: connect to the testnet.
-- `mainnet`: standalone mode.
+- `solonet`: standalone mode.
 
 After that, you'll see `.bytomd` generated in current directory, then launch the node.
 
