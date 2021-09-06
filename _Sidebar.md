@@ -2,66 +2,26 @@
 
 ## Installation Instructions
 
-[[Build and Install]]
+[[Development-Environment]]
 
-[[Developers'-Guide]]
-
-[[Network]]
-
-[[Remote-Connection]]
-
-[[CLI-Tool]]
-
-[[Mining]]
+[[Build-Node]]
 
 ## Usage
 
-[[Set-Network]]
+[[Create-Account-and-Wallet]]
 
-[[Managing-Accounts]]
+[[Node-CLI-Guide]]
 
-[[Normal-Transaction]]
-
-[[Advanced-Transaction]]
+[[Node-GUI-Guide]]
 
 ## Smart contract
 
-[[Smart-Contract-Overview]]
-
-[[Equity-Language]]
-
-[[Smart-Contract-Build]]
-
-[[Smart-Contract-Template]]
-
-## Issue
-
-[[How-to-build-BTM-pool]]
-
-[[Command-Line-Options]]
+Coming soon
 
 ## API
 
 [[API-Reference]]
 
-[[WS-Reference]]
-
 ## Explorer
 
 [[Explorer-API]]
-
-## Design
-
-[[Architecture-Overview]]
-
-[[Key]]
-
-[[Consensus]]
-
-[[Connection]]
-
-[[Peer]]
-
-[[Discovery]]
-
-[[Node]]
